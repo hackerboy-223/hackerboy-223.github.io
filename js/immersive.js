@@ -9,8 +9,8 @@
 
   const home = body.dataset.page === 'home';
   const selectors = home
-    ? '.section-heading, .project-card, .expertise-item, .stack-group, .proof-grid > div, .exploit-feature, .social-card, .about-grid > div, .lab-gateway-card'
-    : '.page-intro, .case-hero, .article-hero, .profile-fact, .case-aside-card, .timeline-item, .course-card, .social-card, .section-action';
+    ? '.section-heading, .project-card, .expertise-item, .stack-group, .proof-grid > div, .exploit-feature, .social-card, .about-grid > div, .lab-gateway-card, .hb3d-heading, .hb3d-project, .home-pillar, .portfolio-about, .proof-strip, .contact-grid, .contact-panel, .section-heading + *, .skills-grid > *, .timeline-item'
+    : '.page-intro, .case-hero, .article-hero, .profile-fact, .case-aside-card, .timeline-item, .course-card, .social-card, .section-action, .project-card, .expertise-item, .about-grid > div, .certificate-gallery, .certificate-stack, .lab-gateway-card, .contact-panel, .skills-grid > *';
 
   const targets = [...new Set([...document.querySelectorAll(selectors)].filter(el => {
     if (el.classList.contains('reveal')) return false;
