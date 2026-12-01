@@ -38,7 +38,12 @@
     'link': ['path', 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'],
     'user': ['circle', '12 8 4', 'path', 'M4 20a8 8 0 0 1 16 0'],
     'folder': ['path', 'M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z'],
-    'compass': ['circle', '12 12 9', 'path', 'm15.5 8.5-2.1 5.6-5.6 2.1 2.1-5.6 5.6-2.1Z']
+    'compass': ['circle', '12 12 9', 'path', 'm15.5 8.5-2.1 5.6-5.6 2.1 2.1-5.6 5.6-2.1Z'],
+    'mail': ['rect', '3 5 18 14 2', 'path', 'm3 7 9 6 9-6'],
+    'map-pin': ['path', 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z', 'circle', '12 10 2.5'],
+    'monitor': ['rect', '3 4 18 13 2', 'path', 'M8 21h8 M12 17v4'],
+    'smartphone': ['rect', '6 2 12 20 2', 'path', 'M11 18h2'],
+    'briefcase': ['rect', '3 7 18 14 2', 'path', 'M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2 M3 12h18 M10 12v2h4v-2']
   };
 
   function makeIcon(name, strokeWidth = '1.85') {
@@ -76,6 +81,33 @@
     if (!parent || parent.querySelector(':scope > .hb-icon')) return;
     if (where === 'end') parent.appendChild(makeIcon(name));
     else parent.prepend(makeIcon(name));
+  }
+
+  // Choose an icon from the meaning of a label, not its position in the page.
+  function iconForText(value, fallback = 'layers') {
+    const label = String(value || '')
+      .normalize('NFD')
+      .replace(/[\\u0300-\\u036f]/g, '')
+      .toLowerCase();
+
+    const rules = [
+      [/zero.?code|terminal|python|\\bcli\\b|\\btui\\b/, 'terminal'],
+      [/diamond|boutique|e.?commerce|catalogue|vente|shopping/, 'shopping-bag'],
+      [/fable|workflow|etapes|processus/, 'layers'],
+      [/hackerboy gpt|hope!?|assistant|intelligence artificielle|\\bia\\b|agent/, 'brain'],
+      [/distinction|medaille|award|certificat|palmares|recompense/, 'award'],
+      [/formation|education|lycee|cours|apprentissage|genie electronique/, 'graduation'],
+      [/securite|cyber|protection|defensif/, 'shield'],
+      [/backend|serveur|api|base de donnees|database/, 'server'],
+      [/frontend|interface|web|react|html|css|javascript/, 'code'],
+      [/competence|stack|technologie|outils/, 'layers'],
+      [/laboratoire|experimentation|test|recherche|atelier/, 'flask'],
+      [/contact|message|courriel|email|mail/, 'mail'],
+      [/localisation|adresse|bamako|mali/, 'map-pin'],
+      [/profil|personnel|parcours|about/, 'user']
+    ];
+
+    return rules.find(([pattern]) => pattern.test(label))?.[1] || fallback;
   }
 
   /* 1) Global navigation, command palette, and circular-ring back-to-top button. */
@@ -339,40 +371,38 @@
       el.replaceChildren(makeIcon('arrow-up-right'));
     });
 
-    document.querySelectorAll('.hb3d-project').forEach((card, index) => {
+    document.querySelectorAll('.hb3d-project').forEach(card => {
       const top = card.querySelector('.hb3d-project-top');
       const label = top?.querySelector('span:first-child');
-      if (label) addIcon(label, ['shopping-bag', 'terminal', 'brain', 'layers'][index % 4]);
+      const title = card.querySelector('h3')?.textContent || label?.textContent || '';
+      if (label) addIcon(label, iconForText(title, 'layers'));
       const arrow = card.querySelector('.hb3d-project-arrow');
       if (arrow) arrow.replaceChildren(makeIcon('arrow-up-right'));
     });
 
-    document.querySelectorAll('.proof-grid > div').forEach((item, index) => {
+    document.querySelectorAll('.proof-grid > div').forEach(item => {
       const label = item.querySelector('.proof-label');
-      if (label) addIcon(label, ['award', 'cpu', 'wrench'][index % 3]);
+      const detail = item.querySelector('strong')?.textContent || '';
+      if (label) addIcon(label, iconForText(label.textContent + ' ' + detail, 'wrench'));
     });
 
-    document.querySelectorAll('.stack-group h3').forEach((title, index) => {
-      addIcon(title, ['code', 'server', 'database', 'git-branch', 'shield'][index % 5]);
+    document.querySelectorAll('.stack-group h3').forEach(title => {
+      addIcon(title, iconForText(title.textContent, 'code'));
     });
 
     document.querySelectorAll('.exploit-badge').forEach(badge => addIcon(badge, 'award'));
     document.querySelectorAll('.featured-work-tag').forEach(tag => addIcon(tag, 'sparkles'));
 
-    document.querySelectorAll('.expertise-item').forEach((item, index) => {
-      const title = item.querySelector('h3');
-      if (title) addIcon(title, ['code', 'brain', 'shield', 'server'][index % 4]);
+    document.querySelectorAll('.expertise-item h3').forEach(title => {
+      addIcon(title, iconForText(title.textContent, 'code'));
     });
 
-    document.querySelectorAll('.cv-section h2').forEach((h2, index) => {
-      addIcon(h2, ['user', 'folder', 'graduation', 'award'][index % 4]);
-    });
-    document.querySelectorAll('.cv-side-card h2').forEach((h2, index) => {
-      addIcon(h2, ['layers', 'compass', 'sparkles'][index % 3]);
+    document.querySelectorAll('.cv-section h2, .cv-side-card h2').forEach(title => {
+      addIcon(title, iconForText(title.textContent, 'folder'));
     });
 
-    document.querySelectorAll('.case-aside-card .footer-label').forEach((label, index) => {
-      addIcon(label, ['layers', 'cpu', 'compass'][index % 3]);
+    document.querySelectorAll('.case-aside-card .footer-label').forEach(label => {
+      addIcon(label, iconForText(label.textContent, 'layers'));
     });
 
     // Wrap <pre><code> inside case studies (.case-main) in macOS-style terminal windows with Copy button
