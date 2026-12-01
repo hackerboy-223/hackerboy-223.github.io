@@ -87,18 +87,20 @@
   function iconForText(value, fallback = 'layers') {
     const label = String(value || '')
       .normalize('NFD')
-      .replace(/[\\u0300-\\u036f]/g, '')
+      .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase();
 
     const rules = [
-      [/zero.?code|terminal|python|\\bcli\\b|\\btui\\b/, 'terminal'],
+      [/zero.?code|terminal|python|cli|tui/, 'terminal'],
       [/diamond|boutique|e.?commerce|catalogue|vente|shopping/, 'shopping-bag'],
       [/fable|workflow|etapes|processus/, 'layers'],
-      [/hackerboy gpt|hope!?|assistant|intelligence artificielle|\\bia\\b|agent/, 'brain'],
+      [/hackerboy gpt|hope!?|assistant|intelligence artificielle|ia|agent/, 'brain'],
       [/distinction|medaille|award|certificat|palmares|recompense/, 'award'],
       [/formation|education|lycee|cours|apprentissage|genie electronique/, 'graduation'],
       [/securite|cyber|protection|defensif/, 'shield'],
-      [/backend|serveur|api|base de donnees|database/, 'server'],
+      [/base de donnees|database|postgres|supabase|sql/, 'database'],
+      [/backend|serveur|api|server/, 'server'],
+      [/git|versionnement|version control/, 'git-branch'],
       [/frontend|interface|web|react|html|css|javascript/, 'code'],
       [/competence|stack|technologie|outils/, 'layers'],
       [/laboratoire|experimentation|test|recherche|atelier/, 'flask'],
@@ -109,7 +111,6 @@
 
     return rules.find(([pattern]) => pattern.test(label))?.[1] || fallback;
   }
-
   /* 1) Global navigation, command palette, and circular-ring back-to-top button. */
   (() => {
     const body = document.body;
