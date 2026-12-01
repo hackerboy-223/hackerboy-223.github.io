@@ -132,7 +132,7 @@
     }
 
     const header = document.querySelector('.header-actions');
-    if (header && 'HTMLDialogElement' in window) {
+    if (header && header.hasAttribute('data-command-palette') && 'HTMLDialogElement' in window) {
       const openerButton = document.createElement('button');
       openerButton.type = 'button';
       openerButton.className = 'command-launch';

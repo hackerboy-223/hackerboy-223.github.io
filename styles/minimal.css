@@ -326,3 +326,22 @@ button { font: inherit; }
   .about-principles { padding-block: 66px; }
   .about-end { align-items: flex-start; flex-direction: column; padding-block: 68px; }
 }
+
+/* Shared chrome for the existing CV, case studies and learning pages. */
+.header-actions { display:flex; align-items:center; gap:8px; margin-left:0; }
+.site-header .theme-toggle, .site-header .icon-button.theme-toggle { display:grid!important; place-items:center; width:40px!important; height:40px!important; min-width:40px!important; min-height:40px!important; padding:0!important; border:1px solid var(--line)!important; border-radius:50%!important; background:transparent!important; color:var(--text)!important; box-shadow:none!important; }
+.site-header .theme-toggle svg { width:18px!important; height:18px!important; }
+.site-header .menu-toggle, .site-header .menu-button.menu-toggle { display:none!important; width:40px!important; height:40px!important; min-width:40px!important; min-height:40px!important; padding:9px!important; margin:0!important; flex-direction:column; justify-content:center; gap:5px; border:1px solid var(--line)!important; border-radius:50%!important; background:transparent!important; color:var(--text)!important; }
+.site-header .menu-toggle span { display:block; width:100%; height:1.5px; border-radius:2px; background:currentColor!important; }
+.site-header .menu-toggle[aria-expanded="true"] span:first-child { transform:translateY(3.25px) rotate(45deg); }
+.site-header .menu-toggle[aria-expanded="true"] span:last-child { transform:translateY(-3.25px) rotate(-45deg); }
+.site-header .site-nav a[aria-current="page"] { color:var(--text); background:var(--surface); }
+.back-to-top, .scroll-progress { display:none!important; }
+@media(max-width:980px) {
+  .site-header .header-inner { gap:12px; }
+  .site-header .menu-toggle, .site-header .menu-button.menu-toggle { display:flex!important; margin-left:auto!important; }
+  .site-header .site-nav { position:absolute!important; top:calc(100% + 8px)!important; left:16px!important; right:16px!important; display:none!important; flex-direction:column!important; align-items:stretch!important; gap:3px!important; width:auto!important; max-height:min(70dvh,520px)!important; padding:10px!important; overflow-y:auto!important; z-index:120!important; border:1px solid var(--line)!important; border-radius:16px!important; background:var(--surface)!important; box-shadow:0 20px 55px rgba(0,0,0,.22)!important; opacity:1!important; transform:none!important; pointer-events:auto!important; }
+  .site-header .site-nav.is-open { display:flex!important; }
+  .site-header .site-nav a { display:flex!important; min-height:42px!important; align-items:center!important; padding:10px 13px!important; border-radius:9px!important; }
+}
+@media(prefers-reduced-motion:reduce) { .site-header .menu-toggle span { transition:none!important; } }
