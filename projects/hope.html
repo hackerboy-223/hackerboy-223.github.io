@@ -89,6 +89,109 @@
         <span class="eyebrow">03 · Objectifs</span>
         <h2>Séparation client/serveur, continuité de l’historique et diagnostic de service.</h2>
         <ul>
+          <li>Faire transiter toutes les requêtes du navigateur par un point d’entrée serveur / fonction serverless afin que les clés et paramètres sensibles restent dans les variables d’environnement serveur.</li>
+          <li>Structurer l’historique des échanges (rôles <code>system</code>, <code>user</code>, <code>assistant</code>) pour conserver le fil logique d’une session de débogage.</li>
+          <li>Afficher un indicateur d’état honnête du service (disponible, en attente, hors ligne ou clé non configurée) plutôt qu’un échec silencieux.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="contribution">
+        <span class="eyebrow">04 · Ma contribution personnelle</span>
+        <h2>Conception de l’interface, du gestionnaire d’état et du relais API.</h2>
+        <p>J’ai conçu et prototypé l’interface utilisateur de HOPE!, la logique de gestion de l’historique de conversation en JavaScript ainsi que le schéma de relais d’API côté serveur (serverless function) chargé de valider la requête entrante et d’interroger le fournisseur de modèle.</p>
+      </section>
+
+      <section class="case-section" id="fonctionnalites">
+        <span class="eyebrow">05 · Fonctionnalités développées &amp; état réel</span>
+        <h2>Transparence sur l’état actuel du prototype.</h2>
+        <div class="case-status-grid">
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-prod">Prototypé</span>
+            <h3>Interface, historique &amp; relais serverless</h3>
+            <ul>
+              <li>Interface conversationnelle orientée programmation avec gestion des fils d’échange et réinitialisation de session.</li>
+              <li>Indicateur visuel d’état du service et traitement structuré des réponses HTTP (200, 400, 429, 500).</li>
+              <li>Architecture de relais API côté serveur isolant les variables d’environnement du navigateur.</li>
+            </ul>
+          </div>
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-regular">Expérimental</span>
+            <h3>Fenêtre de contexte &amp; résumés</h3>
+            <ul>
+              <li>Troncature contrôlée des anciens messages pour éviter de dépasser la limite de tokens sur de longues sessions de code.</li>
+            </ul>
+          </div>
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-explore">Envisagé</span>
+            <h3>Démo publique avec mode bac à sable</h3>
+            <ul>
+              <li>Mise en ligne d’une instance de démonstration publique protégée par limitation de débit (rate-limiting) ou mode de réponses pré-enregistrées.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="architecture">
+        <span class="eyebrow">06 · Architecture technique</span>
+        <h2>Flux de données entre le client navigateur et la fonction serveur.</h2>
+        <ul>
+          <li><strong>Client Web (HTML / CSS / JS)</strong> : gère l’état local de la conversation, affiche l’indicateur de santé du service et envoie uniquement le tableau de messages normalisé à l’endpoint interne <code>/api/...</code>.</li>
+          <li><strong>Fonction Serverless (Relais API)</strong> : vérifie la méthode HTTP et la taille de la charge utile, injecte la consigne système et la clé issue de l’environnement serveur, puis appelle l’API du modèle avec un timeout explicite.</li>
+          <li><strong>Gestionnaire d’erreurs</strong> : traduit les erreurs techniques (quota dépassé, timeout, variable manquante) en états compréhensibles par l’interface utilisateur.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="technologies">
+        <span class="eyebrow">07 · Technologies employées</span>
+        <h2>Briques web standards et fonctions serverless.</h2>
+        <div class="case-proof-list">
+          <span class="case-proof-item">JavaScript ES6+ (Gestion d’état &amp; Fetch)</span>
+          <span class="case-proof-item">HTML5 &amp; CSS3 (Interface orientée code)</span>
+          <span class="case-proof-item">Fonctions Serverless (Relais API)</span>
+          <span class="case-proof-item">Variables d’environnement &amp; sécurité API</span>
+          <span class="case-proof-item">REST / JSON</span>
+        </div>
+      </section>
+
+      
+
+      
+
+      <section class="case-section" id="difficultes">
+        <span class="eyebrow">10 · Difficultés techniques rencontrées</span>
+        <h2>Synchronisation de l’état d’attente et croissance de la charge utile.</h2>
+        <ul>
+          <li><strong>Croissance rapide de l’historique</strong> : renvoyer l’intégralité des messages précédents à chaque tour alourdit la requête HTTP et finit par dépasser la fenêtre de contexte autorisée.</li>
+          <li><strong>États intermédiaires trompeurs</strong> : distinguer une erreur réseau locale (navigateur hors ligne) d’une erreur retournée par la fonction serverless ou par le fournisseur de modèle.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="solutions">
+        <span class="eyebrow">11 · Solutions apportées</span>
+        <h2>Fenêtre glissante de messages et codes d’état explicites.</h2>
+        <ul>
+          <li><strong>Fenêtre d’historique bornée</strong> : conservation de la consigne système et des derniers tours pertinents afin de stabiliser le temps de réponse.</li>
+          <li><strong>Typage des réponses d’erreur</strong> : retour JSON normalisé depuis le relais serveur permettant à l’interface d’indiquer précisément la nature du blocage sans exposer de trace interne sensible.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="tests">
+        <span class="eyebrow">12 · Tests et vérifications</span>
+        <h2>Scénarios d’état dégradé et validation des entrées.</h2>
+        <p>Les vérifications ont porté sur la réaction de l’interface face aux différents états du backend : absence volontaire de clé API côté serveur, simulation de latence élevée, envoi rapide de plusieurs messages consécutifs (prévention du double envoi) et conservation de l’historique lors de la navigation.</p>
+      </section>
+
+      <section class="case-section" id="resultats">
+        <span class="eyebrow">13 · Résultats réellement obtenus</span>
+        <h2>Une brique d’architecture réutilisée dans mes projets suivants.</h2>
+        <p>HOPE! m’a permis de maîtriser la séparation propre entre interface frontale et relais d’API côté serveur ainsi que la gestion d’un historique multi-tours. Ces principes de sécurité (zéro secret dans le client, validation des entrées, visibilité honnête des états d’erreur) ont ensuite été appliqués à plus grande échelle dans mes projets <strong>Fable 5</strong> et <strong>ZeroCode</strong>.</p>
+      </section>
+
+      <section class="case-section" id="ameliorations">
+        <span class="eyebrow">14 · Améliorations futures</span>
+        <h2>Prochaines étapes pour le prototype.</h2>
+        <ul>
+          <li>Ajout d’un mode de démonstration interactif rejouant des scénarios techniques sans consommer de quota API externe.</li>
           
         </ul>
       </section>

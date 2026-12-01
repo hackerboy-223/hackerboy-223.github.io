@@ -89,6 +89,108 @@
         <span class="eyebrow">03 · Objectifs</span>
         <h2>Décomposer un flux d’agent en événements visuels distincts.</h2>
         <ul>
+          <li>Représenter chaque étape d’un flux d’agent sous forme d’événement horodaté ou d’état progressif (en attente, en cours, terminé, erreur).</li>
+          <li>Concevoir une interface sombre à contraste maîtrisé qui hiérarchise les journaux d’actions intermédiaires et la synthèse finale.</li>
+          <li>Tester la communication entre une interface frontale et des fonctions serverless chargées d’orchestrer les étapes.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="contribution">
+        <span class="eyebrow">04 · Ma contribution personnelle</span>
+        <h2>Design d’interface, modélisation des événements et prototypage JavaScript.</h2>
+        <p>J’ai conçu le système visuel de Fable 5, développé le moteur d’affichage des messages progressifs en HTML/CSS/JavaScript et expérimenté le découpage des réponses d’API en étapes structurées via des fonctions serverless.</p>
+      </section>
+
+      <section class="case-section" id="fonctionnalites">
+        <span class="eyebrow">05 · Fonctionnalités développées &amp; état réel</span>
+        <h2>Ce qui a été prototypé et ce que ce travail a permis.</h2>
+        <div class="case-status-grid">
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-prod">Prototypé</span>
+            <h3>Journal d’étapes progressives &amp; UI</h3>
+            <ul>
+              <li>Interface sombre et responsive mettant en scène la chronologie des actions d’un agent (analyse, exécution, synthèse).</li>
+              <li>Composants d’état visuels distinguant les étapes actives, validées ou interrompues.</li>
+              <li>Intégration avec des points d’entrée serverless pour simuler et exécuter des séquences de tâches.</li>
+            </ul>
+          </div>
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-regular">Transféré vers ZeroCode</span>
+            <h3>Patron UX de suivi d’outils</h3>
+            <ul>
+              <li>Les principes d’affichage progressif des étapes testés dans Fable 5 ont directement servi de modèle au panneau d’outils et de statuts de la TUI Textual de <strong>ZeroCode</strong>.</li>
+            </ul>
+          </div>
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-explore">Envisagé</span>
+            <h3>Simulateur interactif dans le navigateur</h3>
+            <ul>
+              <li>Publication d’un mode de démonstration autonome permettant de rejouer un workflow d’agent étape par étape dans le navigateur.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="architecture">
+        <span class="eyebrow">06 · Architecture technique</span>
+        <h2>Modèle orienté événements entre la vue et le contrôleur de workflow.</h2>
+        <ul>
+          <li><strong>Modèle d’événement d’étape</strong> : chaque action de l’agent est représentée par un objet structuré (identifiant d’étape, type d’action, statut, détail technique et résultat).</li>
+          <li><strong>Rendu progressif DOM</strong> : mise à jour incrémentale de la liste d’étapes sans recharger l’ensemble du fil, avec repli automatique des détails intermédiaires une fois l’étape validée.</li>
+          <li><strong>Orchestration Serverless</strong> : découpage des requêtes pour séparer l’intention initiale, les étapes de traitement et la réponse synthétique.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="technologies">
+        <span class="eyebrow">07 · Technologies employées</span>
+        <h2>Fondations web natives et orchestration API.</h2>
+        <div class="case-proof-list">
+          <span class="case-proof-item">HTML5 sémantique</span>
+          <span class="case-proof-item">CSS3 (Grid, Flexbox, animations d’état)</span>
+          <span class="case-proof-item">JavaScript ES6+ (Flux asynchrones)</span>
+          <span class="case-proof-item">Serverless Functions &amp; API JSON</span>
+        </div>
+      </section>
+
+      
+
+      
+
+      <section class="case-section" id="difficultes">
+        <span class="eyebrow">10 · Difficultés techniques rencontrées</span>
+        <h2>Éviter la surcharge visuelle lorsque les étapes se multiplient.</h2>
+        <ul>
+          <li><strong>Bruit visuel</strong> : afficher toutes les traces intermédiaires au même niveau que la réponse finale noie l’information essentielle.</li>
+          <li><strong>Transitions d’état sur petits écrans</strong> : conserver une lecture claire d’un pipeline multi-étapes sur un écran mobile de 360px de large.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="solutions">
+        <span class="eyebrow">11 · Solutions apportées</span>
+        <h2>Hiérarchie typographique stricte et étapes repliables.</h2>
+        <ul>
+          <li><strong>Condensation des étapes terminées</strong> : une étape en cours affiche son détail actif, puis se condense en une ligne de statut discrète dès qu’elle est validée.</li>
+          <li><strong>Grille responsive fluide</strong> : empilement vertical propre sur mobile sans débordement horizontal des blocs de trace.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="tests">
+        <span class="eyebrow">12 · Tests et vérifications</span>
+        <h2>Vérification de la lisibilité, du responsive et des états d’interruption.</h2>
+        <p>Le prototype a été testé sur différentes tailles d’écran (mobile et desktop) en simulant des séquences courtes (2–3 étapes), des séquences longues et des interruptions à mi-parcours pour vérifier que l’étape en échec reste immédiatement identifiable.</p>
+      </section>
+
+      <section class="case-section" id="resultats">
+        <span class="eyebrow">13 · Résultats réellement obtenus</span>
+        <h2>Le chaînon direct entre mes interfaces web et l’agent terminal ZeroCode.</h2>
+        <p>Fable 5 a validé une conviction d’ingénierie essentielle : un bon outil d’assistance au développement doit montrer ce qu’il fait en temps réel et demander confirmation avant les actions critiques. C’est directement à partir de ce prototype que j’ai défini l’expérience utilisateur de <strong>ZeroCode</strong>.</p>
+      </section>
+
+      <section class="case-section" id="ameliorations">
+        <span class="eyebrow">14 · Améliorations futures</span>
+        <h2>Évolutions prévues.</h2>
+        <ul>
+          <li>Intégration d’un lecteur de traces JSON permettant de visualiser dans le navigateur une session exportée depuis <code>zerocode --json</code>.</li>
           
         </ul>
       </section>
