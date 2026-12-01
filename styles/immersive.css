@@ -58,3 +58,66 @@
   pointer-events:none;
   will-change:transform;
 }
+
+
+/* Motion polish — restrained depth, tactile feedback and clear focus states. */
+@media (prefers-reduced-motion: no-preference) {
+  .hb3d-project,
+  .project-card,
+  .expertise-item,
+  .social-card,
+  .home-pillar,
+  .proof-grid > div,
+  .lab-gateway-card,
+  .case-aside-card {
+    transition: transform .42s cubic-bezier(.2,.75,.25,1), border-color .32s ease, box-shadow .42s ease;
+    transform-style: preserve-3d;
+  }
+  .hb3d-project:hover,
+  .project-card:hover,
+  .expertise-item:hover,
+  .social-card:hover,
+  .home-pillar:hover,
+  .proof-grid > div:hover,
+  .lab-gateway-card:hover,
+  .case-aside-card:hover {
+    transform: translate3d(0,-5px,0);
+  }
+  .button,
+  .header-cta,
+  .icon-button,
+  .menu-button,
+  .site-nav a {
+    transition: transform .24s cubic-bezier(.2,.75,.25,1), background-color .24s ease, border-color .24s ease, color .24s ease;
+  }
+  .button:hover,
+  .header-cta:hover { transform: translateY(-2px); }
+  .button:active,
+  .header-cta:active,
+  .icon-button:active { transform: translateY(0) scale(.97); }
+  .button svg,
+  .button span,
+  .social-arrow,
+  .hb3d-project-arrow { transition: transform .28s cubic-bezier(.2,.75,.25,1); }
+  .button:hover span,
+  .social-card:hover .social-arrow,
+  .hb3d-project:hover .hb3d-project-arrow { transform: translate(3px,-2px); }
+  .hero-console { animation: console-float 7s ease-in-out 1.2s infinite; }
+  @keyframes console-float {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -5px; }
+  }
+  .portfolio-hero .status-dot { animation: status-pulse 2.4s ease-out infinite; }
+  @keyframes status-pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 42%, transparent); }
+    70%,100% { box-shadow: 0 0 0 8px transparent; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb3d-project, .project-card, .expertise-item, .social-card,
+  .home-pillar, .proof-grid > div, .lab-gateway-card, .case-aside-card,
+  .button, .header-cta, .icon-button, .menu-button, .site-nav a {
+    transition: none !important;
+    animation: none !important;
+  }
+}
