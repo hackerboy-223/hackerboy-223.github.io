@@ -3,47 +3,330 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Diamond Block — Étude de cas e-commerce de H@CKERBOY</title>
-  <meta name="description" content="Étude de cas Diamond Block par H@CKERBOY : boutique e-commerce Next.js, expérience produit, commande WhatsApp, SEO technique et architecture multi-vendeurs.">
+  <title>Diamond Block — Étude de cas e-commerce Next.js, TypeScript &amp; Supabase | H@CKERBOY</title>
+  <meta name="description" content="Étude de cas complète de Diamond Block par Drissa Diarra (H@CKERBOY) : boutique e-commerce Next.js, TypeScript et Supabase pensée pour Bamako, parcours mobile, commande WhatsApp et SEO technique.">
+  <meta name="author" content="Drissa Diarra (H@CKERBOY)">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hackerboy-223.vercel.app/projects/diamond-block.html">
+  <link rel="alternate" hreflang="fr" href="https://hackerboy-223.vercel.app/projects/diamond-block.html">
+  <link rel="alternate" hreflang="x-default" href="https://hackerboy-223.vercel.app/projects/diamond-block.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Diamond Block — Étude de cas e-commerce de H@CKERBOY">
-  <meta property="og:description" content="Un produit e-commerce réel : UX, catalogue, vendeurs, SEO, Supabase et commande WhatsApp.">
+  <meta property="og:title" content="Diamond Block — Étude de cas e-commerce Next.js &amp; Supabase | H@CKERBOY">
+  <meta property="og:description" content="Un produit e-commerce déployé en production : UX mobile, catalogue, vendeurs, SEO technique, Supabase et commande WhatsApp.">
   <meta property="og:url" content="https://hackerboy-223.vercel.app/projects/diamond-block.html">
   <meta property="og:image" content="https://hackerboy-223.vercel.app/images/diamond-block-product.jpg">
   <meta property="og:image:width" content="1344">
   <meta property="og:image:height" content="768">
   <meta property="og:image:alt" content="Produits Diamond Block : pull beige et sneakers blanches">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Diamond Block — Étude de cas e-commerce | H@CKERBOY">
+  <meta name="twitter:description" content="Conception et déploiement d’une boutique mode Next.js / TypeScript / Supabase adaptée au marché mobile à Bamako.">
   <meta name="twitter:image" content="https://hackerboy-223.vercel.app/images/diamond-block-product.jpg">
   <meta name="twitter:image:alt" content="Produits Diamond Block : pull beige et sneakers blanches">
+  <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="H@CKERBOY">
-  <meta name="theme-color" content="#07110f">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://hackerboy-223.vercel.app/projects/diamond-block.html#project","url":"https://hackerboy-223.vercel.app/projects/diamond-block.html","name":"Diamond Block","description":"Étude de cas d’une boutique e-commerce Next.js conçue par H@CKERBOY.","inLanguage":"fr-FR","image":"https://hackerboy-223.vercel.app/images/diamond-block-product.jpg","creator":{"@type":"Person","name":"H@CKERBOY","url":"https://hackerboy-223.vercel.app/","sameAs":["https://github.com/hackerboy-223","https://drissa-fashion.vercel.app/createur/hackerboy"]},"isBasedOn":"https://drissa-fashion.vercel.app/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://hackerboy-223.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projets","item":"https://hackerboy-223.vercel.app/projects.html"},{"@type":"ListItem","position":3,"name":"Diamond Block"}]}]}</script>
+  <meta name="theme-color" content="#080b10">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://hackerboy-223.vercel.app/projects/diamond-block.html#project","url":"https://hackerboy-223.vercel.app/projects/diamond-block.html","name":"Diamond Block","description":"Étude de cas d’une boutique e-commerce Next.js, TypeScript et Supabase conçue par Drissa Diarra (H@CKERBOY).","inLanguage":"fr-FR","image":"https://hackerboy-223.vercel.app/images/diamond-block-product.jpg","creator":{"@type":"Person","name":"Drissa Diarra","alternateName":"H@CKERBOY","url":"https://hackerboy-223.vercel.app/","sameAs":["https://github.com/hackerboy-223","https://drissa-fashion.vercel.app/createur/hackerboy"]},"isBasedOn":"https://drissa-fashion.vercel.app/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://hackerboy-223.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projets","item":"https://hackerboy-223.vercel.app/projects.html"},{"@type":"ListItem","position":3,"name":"Diamond Block"}]}]}</script>
   <link rel="icon" href="../images/hack8080.png">
-  
-  
-  
   <link rel="stylesheet" href="../styles/styles.css?v=16">
   <link rel="stylesheet" href="../styles/experience.css?v=1">
-  <link rel="stylesheet" href="../styles/immersive.css?v=3">
-  <link rel="stylesheet" href="../styles/diamond-editorial.css?v=8">
+  <link rel="stylesheet" href="../styles/immersive.css?v=4">
+  <link rel="stylesheet" href="../styles/diamond-editorial.css?v=14">
 </head>
 <body data-page="project">
-<header class="site-header"><div class="shell header-inner"><a class="brand" href="../index.html" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>portfolio</small></span></a><nav class="site-nav" id="site-nav" aria-label="Navigation principale"><a href="../index.html#projets">Projets</a><a href="../index.html#expertise">Expertise</a><a href="../index.html#exploits">Exploits</a><a href="../index.html#articles">Journal</a><a href="../about.html">À propos</a><a href="../cv.html">CV</a></nav><div class="header-actions"><a class="header-cta" href="../index.html#contact">Me retrouver <span>↗</span></a><button class="icon-button" id="theme-toggle" type="button" aria-label="Changer de thème">☼</button><button class="menu-button" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button></div></div></header>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../index.html" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+      <a href="../index.html">Accueil</a>
+      <a href="../projects.html" aria-current="page">Projets</a>
+      <a href="../index.html#expertise">Compétences</a>
+      <a href="../exploits.html">Distinctions</a>
+      <a href="../about.html">À propos</a>
+      <a href="../cv.html">CV</a>
+      <a href="../lab.html">Laboratoire</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-cta" href="../index.html#contact">Me contacter <span>↗</span></a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Changer de thème">☼</button>
+      <button class="menu-button" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
 <main class="case-study-page">
-  <section class="shell case-hero"><div class="case-kicker"><a href="../projects.html">← Retour aux projets</a><span class="dot"></span><span>E-commerce</span></div><div class="case-hero-grid"><div><span class="eyebrow">Étude de cas · H@CKERBOY</span><h1>Diamond Block</h1><p class="case-lead">Une expérience e-commerce premium conçue pour transformer un catalogue mode en produit web réellement utilisable, indexable et exploitable sur mobile.</p><div class="case-actions"><a class="button button-primary" href="https://drissa-fashion.vercel.app/" target="_blank" rel="noopener noreferrer">Voir Diamond Block <span>↗</span></a><a class="button button-ghost" href="https://drissa-fashion.vercel.app/createur/hackerboy" target="_blank" rel="noopener noreferrer">Voir ma contribution <span>↗</span></a></div></div><div class="case-cover"><img src="../images/diamond-block-product.jpg" alt="Aperçu des produits Diamond Block : pull beige et sneakers blanches" width="1344" height="768" loading="eager" fetchpriority="high" decoding="async"></div></div></section>
-  <section class="shell case-layout"><article class="case-main">
-    <section class="case-section"><span class="eyebrow">Contribution</span><h2>Ce que j’ai construit.</h2><p>Architecture Next.js, expérience produit, navigation catalogue, pages produit dédiées, parcours panier et commande WhatsApp, espaces vendeurs, SEO technique et intégration avec les services de données et d’images.</p></section>
-    <section class="case-section"><span class="eyebrow">Le problème</span><h2>Transformer une boutique en vrai produit web.</h2><p>Le défi n’était pas seulement d’afficher des vêtements. Il fallait rendre la découverte fluide, garder une interface crédible sur mobile, structurer les pages pour les moteurs de recherche et sécuriser les flux de commande.</p></section>
-    <section class="case-section"><span class="eyebrow">Approche</span><h2>Produit, performance et confiance.</h2><p>J’ai séparé les pages publiques indexables des interactions rapides, centralisé les URLs et métadonnées SEO, ajouté sitemap et données structurées, renforcé la validation des commandes et travaillé une interface plus calme et plus cohérente.</p></section>
-    <section class="case-section case-result"><span class="eyebrow">Résultat actuel</span><h2>Une vitrine publique qui sert aussi de preuve de travail.</h2><p>Diamond Block fonctionne comme boutique, mais aussi comme démonstration concrète de mes compétences en développement web, e-commerce, UX, intégration de services et SEO.</p></section>
-  </article><aside class="case-aside"><div class="case-aside-card"><span class="footer-label">Preuves visibles</span><div class="case-proof-list"><span class="case-proof-item">Site public</span><span class="case-proof-item">Pages produit indexables</span><span class="case-proof-item">Sitemap & robots</span><span class="case-proof-item">Commande WhatsApp</span><span class="case-proof-item">Parcours vendeurs</span></div></div><div class="case-aside-card"><span class="footer-label">Technologies</span><p class="case-stack">Next.js · React · TypeScript · Tailwind CSS · Supabase · ImageKit · Vercel</p></div><div class="case-aside-card"><span class="footer-label">Lien identité</span><p>La boutique référence ma page créateur, et cette étude de cas renvoie vers la boutique : les deux sites se renforcent sans mélanger leurs rôles.</p></div></aside></section>
-  <section class="shell case-next"><div><span class="footer-label">Continuer</span><h2>Voir les autres projets.</h2></div><a class="button button-ghost" href="../projects.html">Retour à la sélection <span>↗</span></a></section>
+  <section class="shell case-hero">
+    <div class="case-kicker"><a href="../projects.html">← Retour aux projets</a><span class="dot"></span><span>Étude de cas 02 · Produit E-commerce · En production</span></div>
+    <div class="case-hero-grid">
+      <div>
+        <span class="eyebrow">Produit web déployé · Drissa Diarra (H@CKERBOY)</span>
+        <h1>Diamond Block</h1>
+        <p class="case-lead">Une plateforme e-commerce dédiée à la mode à Bamako, construite avec Next.js, React, TypeScript et Supabase pour offrir un catalogue rapide sur mobile, des fiches produits indexables et un parcours de commande structuré via WhatsApp.</p>
+        <div class="case-actions">
+          <a class="button button-primary" href="https://drissa-fashion.vercel.app/" target="_blank" rel="noopener noreferrer">Ouvrir la boutique en ligne <span>↗</span></a>
+          <a class="button button-ghost" href="https://drissa-fashion.vercel.app/createur/hackerboy" target="_blank" rel="noopener noreferrer">Page créateur vérifiée <span>↗</span></a>
+          <a class="button button-ghost" href="#captures">Captures &amp; vidéo <span>↓</span></a>
+        </div>
+      </div>
+      <div class="case-cover">
+        <img src="../images/diamond-block-product.jpg" alt="Aperçu des produits Diamond Block : pull beige et sneakers blanches" width="1344" height="768" loading="eager" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section class="shell case-layout">
+    <article class="case-main">
+      <section class="case-section" id="presentation">
+        <span class="eyebrow">01 · Présentation du projet</span>
+        <h2>Concevoir une boutique en ligne adaptée aux usages réels du marché local.</h2>
+        <p><strong>Diamond Block</strong> est une application web e-commerce déployée en production (<code>drissa-fashion.vercel.app</code>) qui structure la présentation d’articles de mode (vêtements, chaussures, accessoires) autour d’un catalogue filtrable, de pages produits dédiées, d’espaces vendeurs et d’un tunnel de commande pensé pour les habitudes d’achat mobiles au Mali.</p>
+      </section>
+
+      <section class="case-section" id="probleme">
+        <span class="eyebrow">02 · Problème identifié</span>
+        <h2>Passer de publications dispersées sur les réseaux sociaux à un catalogue structuré.</h2>
+        <p>À Bamako, la vente de vêtements en ligne repose souvent sur des statuts ou des messages échangés manuellement sans visibilité claire sur les tailles disponibles, les prix ou les références produit. À l’inverse, un tunnel e-commerce bancaire classique échoue lorsque les clients privilégient la confirmation directe sur WhatsApp et naviguent sur smartphone avec une connexion mobile variable.</p>
+      </section>
+
+      <section class="case-section" id="objectifs">
+        <span class="eyebrow">03 · Objectifs</span>
+        <h2>Allier crédibilité visuelle, rapidité mobile et conversion WhatsApp.</h2>
+        <ul>
+          <li>Offrir un catalogue clair et rapide à charger sur smartphone, avec recherche et filtrage par catégories.</li>
+          <li>Donner à chaque produit et à chaque vendeur une URL propre, indexable par les moteurs de recherche et partageable avec un aperçu Open Graph soigné.</li>
+          <li>Structurer le panier pour générer une commande WhatsApp complète et validée (articles, quantités, coordonnées) sans friction inutile.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="contribution">
+        <span class="eyebrow">04 · Ma contribution personnelle</span>
+        <h2>Développement full-stack, de la base de données Supabase au déploiement Vercel.</h2>
+        <p>J’ai assuré la conception UX/UI éditoriale, le développement frontend en <strong>Next.js / React / TypeScript / Tailwind CSS</strong>, la modélisation des tables et des politiques d’accès sur <strong>Supabase (PostgreSQL)</strong>, l’intégration de la gestion d’images avec <strong>ImageKit</strong>, la validation des flux de commande, ainsi que la mise en place du SEO technique (métadonnées dynamiques, données structurées JSON-LD, <code>sitemap.xml</code>, <code>robots.txt</code>) et le déploiement continu sur <strong>Vercel</strong>.</p>
+      </section>
+
+      <section class="case-section" id="fonctionnalites">
+        <span class="eyebrow">05 · Fonctionnalités développées &amp; état réel</span>
+        <h2>Ce qui est en production aujourd’hui et ce qui évolue.</h2>
+        <div class="case-status-grid">
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-prod">Développé &amp; en ligne</span>
+            <h3>Catalogue, pages produit &amp; commande</h3>
+            <ul>
+              <li>Accueil éditorial, catalogue filtrable et pages produit détaillées avec galerie d’images optimisées.</li>
+              <li>Gestion du panier client et génération structurée de la commande vers WhatsApp avec validation des champs.</li>
+              <li>Pages vendeurs/créateurs et SEO technique complet (Open Graph, JSON-LD, sitemap dynamique).</li>
+            </ul>
+          </div>
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-regular">En évolution</span>
+            <h3>Espace vendeurs &amp; suivi</h3>
+            <ul>
+              <li>Amélioration continue des outils d’administration catalogue et du suivi des statuts de commande multi-vendeurs.</li>
+            </ul>
+          </div>
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-explore">Envisagé</span>
+            <h3>Paiement mobile local</h3>
+            <ul>
+              <li>Intégration optionnelle de passerelles de paiement Mobile Money en complément de la confirmation WhatsApp.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="architecture">
+        <span class="eyebrow">06 · Architecture technique</span>
+        <h2>Rendu hybride Next.js, stockage relationnel Supabase et CDN média.</h2>
+        <p>L’architecture sépare clairement les pages publiques à fort besoin SEO (rendues côté serveur / générées avec leurs métadonnées complètes) des composants interactifs côté client (panier persistant, filtres instantanés, sélection de variantes). Les données catalogue et vendeurs sont hébergées dans PostgreSQL via Supabase, tandis que les visuels produits sont servis et redimensionnés via ImageKit pour limiter le poids transféré sur réseau mobile.</p>
+      </section>
+
+      <section class="case-section" id="technologies">
+        <span class="eyebrow">07 · Technologies employées</span>
+        <h2>Stack web moderne orientée production.</h2>
+        <div class="case-proof-list">
+          <span class="case-proof-item">Next.js &amp; React</span>
+          <span class="case-proof-item">TypeScript</span>
+          <span class="case-proof-item">Tailwind CSS</span>
+          <span class="case-proof-item">Supabase (PostgreSQL)</span>
+          <span class="case-proof-item">ImageKit CDN</span>
+          <span class="case-proof-item">Vercel (CI/CD &amp; Edge)</span>
+        </div>
+      </section>
+
+      <section class="case-section" id="captures">
+        <span class="eyebrow">08 · Captures d’écran</span>
+        <h2>Parcours utilisateur : de l’accueil jusqu’à l’expérience mobile.</h2>
+        <p>Quatre emplacements préparés pour accueillir les captures de la boutique dès leur ajout dans <code>media/projects/diamond-block/screenshots/</code> :</p>
+        <div class="media-gallery">
+          <figure class="media-slot" data-media-slot="screenshot" data-media-src="media/projects/diamond-block/screenshots/01-homepage.webp" data-media-alt="Page d’accueil éditoriale de la boutique Diamond Block">
+            <div class="media-slot-frame">
+              <div class="media-slot-placeholder">
+                <span class="media-slot-badge">[ APERÇU DU PROJET ]</span>
+                <strong>Capture d’écran à ajouter</strong>
+                <code>media/projects/diamond-block/screenshots/01-homepage.webp</code>
+              </div>
+            </div>
+            <figcaption class="media-slot-caption"><strong>01 · Accueil de la boutique</strong> — Direction artistique éditoriale, mise en avant des collections et accès rapide au catalogue.</figcaption>
+          </figure>
+
+          <figure class="media-slot" data-media-slot="screenshot" data-media-src="media/projects/diamond-block/screenshots/02-catalogue.webp" data-media-alt="Grille du catalogue produits Diamond Block avec filtres">
+            <div class="media-slot-frame">
+              <div class="media-slot-placeholder">
+                <span class="media-slot-badge">[ APERÇU DU PROJET ]</span>
+                <strong>Capture d’écran à ajouter</strong>
+                <code>media/projects/diamond-block/screenshots/02-catalogue.webp</code>
+              </div>
+            </div>
+            <figcaption class="media-slot-caption"><strong>02 · Catalogue &amp; filtres</strong> — Navigation par catégories, recherche rapide et cartes produits à proportions stables.</figcaption>
+          </figure>
+
+          <figure class="media-slot" data-media-slot="screenshot" data-media-src="media/projects/diamond-block/screenshots/03-product.webp" data-media-alt="Fiche produit détaillée Diamond Block et action de commande">
+            <div class="media-slot-frame">
+              <div class="media-slot-placeholder">
+                <span class="media-slot-badge">[ APERÇU DU PROJET ]</span>
+                <strong>Capture d’écran à ajouter</strong>
+                <code>media/projects/diamond-block/screenshots/03-product.webp</code>
+              </div>
+            </div>
+            <figcaption class="media-slot-caption"><strong>03 · Fiche produit &amp; commande</strong> — Sélection des options, ajout au panier et préparation du récapitulatif WhatsApp.</figcaption>
+          </figure>
+
+          <figure class="media-slot" data-media-slot="screenshot" data-media-src="media/projects/diamond-block/screenshots/04-mobile.webp" data-media-alt="Affichage mobile responsive de Diamond Block sur smartphone">
+            <div class="media-slot-frame">
+              <div class="media-slot-placeholder">
+                <span class="media-slot-badge">[ APERÇU DU PROJET ]</span>
+                <strong>Capture d’écran à ajouter</strong>
+                <code>media/projects/diamond-block/screenshots/04-mobile.webp</code>
+              </div>
+            </div>
+            <figcaption class="media-slot-caption"><strong>04 · Expérience mobile</strong> — Ergonomie tactile pensée pour les écrans de smartphone et la navigation à une main.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" id="video">
+        <span class="eyebrow">09 · Démonstration vidéo</span>
+        <h2>Parcours d’achat complet d’un visiteur.</h2>
+        <figure class="media-slot media-slot-video" data-media-slot="video" data-media-src="media/projects/diamond-block/videos/demo.mp4" data-media-poster="media/projects/diamond-block/videos/demo-poster.webp" data-media-title="Démonstration vidéo du parcours d’achat Diamond Block">
+          <div class="media-slot-frame">
+            <div class="media-slot-placeholder">
+              <span class="media-slot-badge">[ LECTEUR VIDÉO ]</span>
+              <strong>Démonstration à ajouter</strong>
+              <code>media/projects/diamond-block/videos/demo.mp4</code>
+              <small>Aperçu : <code>media/projects/diamond-block/videos/demo-poster.webp</code> · Lecteur HTML5 à chargement différé</small>
+            </div>
+          </div>
+          <figcaption class="media-slot-caption"><strong>Parcours démontré</strong> — Découverte du catalogue, consultation d’une fiche produit, ouverture du panier et déclenchement de la commande.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section" id="difficultes">
+        <span class="eyebrow">10 · Difficultés techniques rencontrées</span>
+        <h2>Performance des visuels mode, cohérence SEO et validation des commandes.</h2>
+        <ul>
+          <li><strong>Poids des images catalogue</strong> : des photos haute résolution non optimisées dégradent fortement le temps de chargement sur réseau mobile 3G/4G.</li>
+          <li><strong>Indexation des routes dynamiques</strong> : garantir que chaque fiche produit et page vendeur possède ses propres balises canoniques et données structurées sans duplication.</li>
+          <li><strong>Fiabilité des données de commande</strong> : éviter les messages WhatsApp incomplets ou mal formatés lors de la validation du panier.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="solutions">
+        <span class="eyebrow">11 · Solutions apportées</span>
+        <h2>Transformation d’images CDN, centralisation SEO et schémas de validation.</h2>
+        <ul>
+          <li><strong>Livraison média adaptative</strong> : intégration d’ImageKit et de dimensions explicites pour servir des visuels compressés au bon ratio sans décalage de mise en page (CLS).</li>
+          <li><strong>Architecture SEO centralisée</strong> : génération automatique du <code>sitemap.xml</code>, balises Open Graph par route et schémas JSON-LD produit/organisation.</li>
+          <li><strong>Validation stricte du panier</strong> : contrôle des quantités, formatage propre du récapitulatif et vérification des paramètres avant redirection.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="tests">
+        <span class="eyebrow">12 · Tests et vérifications</span>
+        <h2>Contrôles de compilation TypeScript, tests responsives et audit SEO.</h2>
+        <p>Le projet est vérifié par la compilation stricte TypeScript lors de chaque build Vercel, par des tests fonctionnels du parcours catalogue → fiche produit → panier sur différentes largeurs d’écran (mobile 360px à desktop 1440px), ainsi que par la validation des balises Open Graph, du fichier <code>robots.txt</code> et du <code>sitemap.xml</code>.</p>
+      </section>
+
+      <section class="case-section" id="resultats">
+        <span class="eyebrow">13 · Résultats réellement obtenus</span>
+        <h2>Une application e-commerce publique, rapide et vérifiable en ligne.</h2>
+        <p>Diamond Block est aujourd’hui déployé et accessible publiquement sur <code>drissa-fashion.vercel.app</code>. Le site démontre concrètement ma capacité à mener un produit web de la modélisation de base de données jusqu’à la mise en production, avec un référencement technique propre et un lien d’attribution vérifiable sur la page créateur (<code>/createur/hackerboy</code>).</p>
+      </section>
+
+      <section class="case-section" id="ameliorations">
+        <span class="eyebrow">14 · Améliorations futures</span>
+        <h2>Prochaines évolutions produit.</h2>
+        <ul>
+          <li>Ajout des quatre captures d’écran et de la vidéo de démonstration du parcours d’achat dans le dossier <code>media/projects/diamond-block/</code>.</li>
+          <li>Enrichissement des filtres multi-critères (taille, couleur, disponibilité immédiate) et des tableaux de bord vendeurs.</li>
+        </ul>
+      </section>
+
+      <section class="case-section case-result" id="ressources">
+        <span class="eyebrow">15 · Liens vers les ressources publiques</span>
+        <h2>Consulter le produit en ligne.</h2>
+        <div class="case-actions">
+          <a class="button button-primary" href="https://drissa-fashion.vercel.app/" target="_blank" rel="noopener noreferrer">Visiter Diamond Block <span>↗</span></a>
+          <a class="button button-ghost" href="https://drissa-fashion.vercel.app/createur/hackerboy" target="_blank" rel="noopener noreferrer">Page créateur H@CKERBOY <span>↗</span></a>
+          <a class="button button-ghost" href="../projects.html">Retour à la sélection <span>→</span></a>
+        </div>
+      </section>
+    </article>
+
+    <aside class="case-aside">
+      <div class="case-aside-card">
+        <span class="footer-label">Preuves visibles</span>
+        <div class="case-proof-list">
+          <span class="case-proof-item">Rôle : Développeur Full-Stack</span>
+          <span class="case-proof-item">Statut : En production sur Vercel</span>
+          <span class="case-proof-item">Pages produit indexables &amp; Sitemap</span>
+          <span class="case-proof-item">Tunnel panier &amp; commande WhatsApp</span>
+          <span class="case-proof-item">Architecture multi-vendeurs Supabase</span>
+        </div>
+      </div>
+      <div class="case-aside-card">
+        <span class="footer-label">Technologies</span>
+        <p class="case-stack">Next.js · React · TypeScript · Tailwind CSS · Supabase (PostgreSQL) · ImageKit · Vercel</p>
+      </div>
+      <div class="case-aside-card">
+        <span class="footer-label">Sommaire de l’étude</span>
+        <nav class="case-toc" aria-label="Sections de l’étude de cas">
+          <a href="#presentation">01. Présentation</a>
+          <a href="#probleme">02. Problème</a>
+          <a href="#objectifs">03. Objectifs</a>
+          <a href="#contribution">04. Contribution</a>
+          <a href="#fonctionnalites">05. Fonctionnalités &amp; état</a>
+          <a href="#architecture">06. Architecture</a>
+          <a href="#captures">08. Captures (4)</a>
+          <a href="#video">09. Vidéo</a>
+          <a href="#difficultes">10–11. Défis &amp; solutions</a>
+          <a href="#tests">12. Tests &amp; SEO</a>
+          <a href="#resultats">13. Résultats obtenus</a>
+        </nav>
+      </div>
+    </aside>
+  </section>
+
+  <section class="shell case-next">
+    <div><span class="footer-label">Étude de cas suivante</span><h2>H@CKERBOY GPT — Interface conversationnelle &amp; prototype IA.</h2></div>
+    <a class="button button-primary" href="./hackerboy-gpt.html">Lire l’étude H@CKERBOY GPT <span>→</span></a>
+  </section>
 </main>
-<footer class="site-footer"><div class="shell footer-grid"><div><a class="brand brand-footer" href="../index.html" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a><p class="footer-note">Drissa Diarra · H@CKERBOY — développeur web &amp; mobile, IA et cybersécurité. Bamako, Mali.</p></div><div class="footer-column"><span class="footer-label">Navigation</span><a href="../index.html#projets">Projets</a><a href="../index.html#expertise">Expertise</a><a href="../index.html#articles">Journal</a><a href="../exploits.html">Exploits</a></div><div class="footer-column"><span class="footer-label">Me retrouver</span><a href="https://www.linkedin.com/in/drissa-diarra-4171ab430" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/hackerboy-223" target="_blank" rel="me noopener noreferrer">GitHub</a><a href="https://wa.me/22384122222" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/hacker.boy.223" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://snapchat.com/add/lehackerboyduml" target="_blank" rel="noopener noreferrer">Snapchat</a></div></div><div class="shell footer-bottom"><span>© 2026 H@CKERBOY</span><span>Think. Build. Break. Learn. Repeat.</span></div></footer>
-<script src="../js/site.js?v=11" defer></script>
-<script src="../js/experience.js?v=5" defer></script>
-<script src="../js/immersive.js?v=4" defer></script>
-</body></html>
+
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div>
+      <a class="brand brand-footer" href="../index.html" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
+      <p class="footer-note">Drissa Diarra · H@CKERBOY — développeur web full-stack, outils logiciels, IA et cybersécurité éthique. Bamako, Mali.</p>
+    </div>
+    <div class="footer-column"><span class="footer-label">Navigation</span><a href="../index.html">Accueil</a><a href="../projects.html">Projets</a><a href="../index.html#expertise">Compétences</a><a href="../exploits.html">Distinctions</a><a href="../about.html">À propos</a><a href="../cv.html">CV</a><a href="../lab.html">Laboratoire</a></div>
+    <div class="footer-column"><span class="footer-label">Me retrouver</span><a href="https://www.linkedin.com/in/drissa-diarra-4171ab430" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/hackerboy-223" target="_blank" rel="me noopener noreferrer">GitHub</a><a href="https://wa.me/22384122222" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/hacker.boy.223" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+  </div>
+  <div class="shell footer-bottom"><span>© 2026 Drissa Diarra (H@CKERBOY)</span><span>Think. Build. Break. Learn. Repeat.</span></div>
+</footer>
+
+<script src="../js/site.js?v=14" defer></script>
+<script src="../js/experience.js?v=8" defer></script>
+<script src="../js/immersive.js?v=5" defer></script>
+</body>
+</html>

@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HOPE! — Étude de cas de Drissa Diarra (H@CKERBOY)</title>
-  <meta name="description" content="Étude de cas du projet HOPE! par Drissa Diarra (H@CKERBOY) : rôle, problème, approche, technologies, preuves et prochaine étape.">
+  <title>HOPE! — Étude de cas d’assistant de programmation &amp; relais API | H@CKERBOY</title>
+  <meta name="description" content="Étude de cas du projet HOPE! par Drissa Diarra (H@CKERBOY) : assistant conversationnel orienté programmation avec historique structuré, état réel du service et appels API côté serveur.">
   <meta name="author" content="Drissa Diarra (H@CKERBOY)">
   <meta name="google-site-verification" content="PR2fKKHa4FpIDKVB-IGChjsu4pq1GVkNEIyTa2tWZVE">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hackerboy-223.vercel.app/projects/hope.html">
   <link rel="alternate" hreflang="fr" href="https://hackerboy-223.vercel.app/projects/hope.html">
   <link rel="alternate" hreflang="x-default" href="https://hackerboy-223.vercel.app/projects/hope.html">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="HOPE! — Étude de cas de Drissa Diarra (H@CKERBOY)">
-  <meta property="og:description" content="Étude de cas du projet HOPE! par Drissa Diarra (H@CKERBOY) : rôle, problème, approche, technologies, preuves et prochaine étape.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="HOPE! — Assistant conversationnel orienté programmation | H@CKERBOY">
+  <meta property="og:description" content="Étude de cas : séparation client/serveur pour protéger les clés API, gestion de l’historique de conversation et indicateur honnête de l’état du service.">
   <meta property="og:url" content="https://hackerboy-223.vercel.app/projects/hope.html">
   <meta property="og:image" content="https://hackerboy-223.vercel.app/images/project-hope.jpg">
   <meta property="og:image:width" content="1600">
@@ -22,61 +22,290 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="H@CKERBOY">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="HOPE! — Étude de cas de Drissa Diarra (H@CKERBOY)">
-  <meta name="twitter:description" content="Étude de cas du projet HOPE! par Drissa Diarra (H@CKERBOY) : rôle, problème, approche, technologies, preuves et prochaine étape.">
+  <meta name="twitter:title" content="HOPE! — Étude de cas technique | H@CKERBOY">
+  <meta name="twitter:description" content="Prototype d’assistant de programmation avec historique et appels API côté serveur.">
   <meta name="twitter:image" content="https://hackerboy-223.vercel.app/images/project-hope.jpg">
   <meta name="twitter:image:alt" content="Illustration : HOPE! — Étude de cas de Drissa Diarra (H@CKERBOY)">
-  <meta name="theme-color" content="#07110f">
-
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://hackerboy-223.vercel.app/projects/hope.html#project","url":"https://hackerboy-223.vercel.app/projects/hope.html","name":"HOPE! — Étude de cas de Drissa Diarra (H@CKERBOY)","description":"Étude de cas du projet HOPE! par Drissa Diarra (H@CKERBOY) : rôle, problème, approche, technologies, preuves et prochaine étape.","inLanguage":"fr-FR","image":["https://hackerboy-223.vercel.app/images/project-hope.jpg"],"creator":{"@id":"https://hackerboy-223.vercel.app/posts/hackerboy.html#person"},"about":{"@id":"https://hackerboy-223.vercel.app/posts/hackerboy.html#person"}},{"@type":"Person","@id":"https://hackerboy-223.vercel.app/posts/hackerboy.html#person","name":"Drissa Diarra","alternateName":["H@CKERBOY","hackerboy-223"],"url":"https://hackerboy-223.vercel.app/posts/hackerboy.html","description":"Drissa Diarra, connu sous le pseudonyme H@CKERBOY, est un développeur web et mobile malien basé à Bamako. Il crée des projets autour de l’intelligence artificielle et de la cybersécurité éthique.","jobTitle":"Développeur web et mobile","homeLocation":{"@type":"Place","name":"Bamako, Mali"},"sameAs":["https://github.com/hackerboy-223","https://www.linkedin.com/in/drissa-diarra-4171ab430","https://www.instagram.com/hacker.boy.223","https://snapchat.com/add/lehackerboyduml"],"knowsAbout":["Développement web","Développement mobile","Intelligence artificielle","Cybersécurité éthique","Linux et cloud"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://hackerboy-223.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projets","item":"https://hackerboy-223.vercel.app/projects.html"},{"@type":"ListItem","position":3,"name":"HOPE!"}]}]}</script>
+  <meta name="theme-color" content="#080b10">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://hackerboy-223.vercel.app/projects/hope.html#project","url":"https://hackerboy-223.vercel.app/projects/hope.html","name":"HOPE! — Étude de cas de Drissa Diarra (H@CKERBOY)","description":"Assistant conversationnel orienté programmation avec historique, état réel du service et appels API côté serveur.","inLanguage":"fr-FR","image":["https://hackerboy-223.vercel.app/images/project-hope.jpg"],"creator":{"@type":"Person","name":"Drissa Diarra","alternateName":"H@CKERBOY","url":"https://hackerboy-223.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://hackerboy-223.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projets","item":"https://hackerboy-223.vercel.app/projects.html"},{"@type":"ListItem","position":3,"name":"HOPE!"}]}]}</script>
   <link rel="icon" href="../images/hack8080.png">
-  
-  
-  
   <link rel="stylesheet" href="../styles/styles.css?v=16">
   <link rel="stylesheet" href="../styles/experience.css?v=1">
-  <link rel="stylesheet" href="../styles/immersive.css?v=3">
-  <link rel="stylesheet" href="../styles/diamond-editorial.css?v=8">
+  <link rel="stylesheet" href="../styles/immersive.css?v=4">
+  <link rel="stylesheet" href="../styles/diamond-editorial.css?v=14">
 </head>
 <body data-page="project">
-
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="../index.html" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
+    <a class="brand" href="../" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
     <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
-      <a href="../index.html#projets">Projets</a>
-      <a href="../index.html#expertise">Expertise</a>
-      <a href="../index.html#exploits">Exploits</a>
-      <a href="../index.html#articles">Journal</a>
-      <a href="../about.html">À propos</a><a href="../cv.html">CV</a>
+      <a href="../">Accueil</a>
+      <a href="../projects.html" aria-current="page">Projets</a>
+      <a href="../#expertise">Compétences</a>
+      <a href="../exploits.html">Distinctions</a>
+      <a href="../about.html">À propos</a>
+      <a href="../cv.html">CV</a>
+      <a href="../lab.html">Laboratoire</a>
+      <a href="../#contact">Contact</a>
     </nav>
     <div class="header-actions">
-      <a class="header-cta" href="../index.html#contact">Me retrouver <span>↗</span></a>
-      <button class="icon-button" id="theme-toggle" type="button" aria-label="Activer le thème clair" title="Changer de thème">☼</button>
+      <a class="header-cta" href="../#contact">Me contacter <span>↗</span></a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Changer de thème">☼</button>
       <button class="menu-button" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <main class="case-study-page">
-  <section class="shell case-hero"><div class="case-kicker"><a href="../projects.html">← Retour aux projets</a><span class="dot"></span><span>Assistant IA</span></div><div class="case-hero-grid"><div><span class="eyebrow">Étude de cas · Drissa Diarra / H@CKERBOY</span><h1>HOPE!</h1><p class="case-lead">Assistant conversationnel orienté programmation avec historique, état réel du service et appels API côté serveur.</p><div class="case-actions"><span class="button button-ghost button-disabled" aria-disabled="true">Démo publique à venir</span></div></div><div class="case-cover"><img src="../images/project-hope.jpg" alt="Interface conversationnelle et flux API lumineux représentant le projet HOPE!" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async"></div></div></section>
-  <section class="shell case-layout"><article class="case-main"><section class="case-section"><span class="eyebrow">Contribution</span><h2>Ce que j’ai construit.</h2><p>Conception de l’interface et exploration de l’architecture d’un assistant orienté programmation.</p></section><section class="case-section"><span class="eyebrow">Le problème</span><h2>Pourquoi ce projet existe.</h2><p>Rendre l’expérimentation avec un assistant de programmation plus lisible, tout en donnant une indication honnête sur l’état du service.</p></section><section class="case-section"><span class="eyebrow">Approche</span><h2>Comment j’ai travaillé.</h2><p>Travailler l’historique des échanges, la gestion de l’état et la séparation entre l’interface publique et les appels API côté serveur.</p></section><section class="case-section case-result"><span class="eyebrow">Résultat actuel</span><h2>Ce que le projet démontre.</h2><p>Une base de démonstration qui permet d’étudier les parcours conversationnels, les états de chargement et les contraintes d’un service IA.</p></section></article><aside class="case-aside"><div class="case-aside-card"><span class="footer-label">Preuves visibles</span><div class="case-proof-list"><span class="case-proof-item">Assistant orienté code</span><span class="case-proof-item">Historique</span><span class="case-proof-item">API côté serveur</span></div></div><div class="case-aside-card"><span class="footer-label">Technologies</span><p class="case-stack">JavaScript · API · Serverless</p></div><div class="case-aside-card"><span class="footer-label">Prochaine étape</span><p>Publier une démo accessible et documenter les scénarios de test.</p></div></aside></section>
-  <section class="shell case-next"><div><span class="footer-label">Continuer l’exploration</span><h2>Voir les autres projets.</h2></div><a class="button button-ghost" href="../projects.html">Retour à la sélection <span>↗</span></a></section>
+  <section class="shell case-hero">
+    <div class="case-kicker"><a href="../projects.html">← Retour aux projets</a><span class="dot"></span><span>Étude de cas 04 · Exploration IA · Architecture Client / Serverless</span></div>
+    <div class="case-hero-grid">
+      <div>
+        <span class="eyebrow">Prototype &amp; laboratoire · Drissa Diarra (H@CKERBOY)</span>
+        <h1>HOPE!</h1>
+        <p class="case-lead">Un prototype d’assistant conversationnel orienté programmation conçu pour résoudre un problème concret d’architecture web : isoler les appels d’API IA côté serveur (serverless), maintenir un historique de session cohérent et afficher honnêtement l’état de disponibilité du service.</p>
+        <div class="case-actions">
+          <a class="button button-primary" href="#architecture">Explorer l’architecture <span>↓</span></a>
+          <a class="button button-ghost" href="#captures">Captures &amp; démo <span>↓</span></a>
+          <span class="button button-ghost button-disabled" aria-disabled="true">Prototype de laboratoire</span>
+        </div>
+      </div>
+      <div class="case-cover">
+        <img src="../images/project-hope.jpg" alt="Interface conversationnelle et flux API lumineux représentant le projet HOPE!" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section class="shell case-layout">
+    <article class="case-main">
+      <section class="case-section" id="presentation">
+        <span class="eyebrow">01 · Présentation du projet</span>
+        <h2>Un assistant orienté code conçu autour de la transparence de l’état système.</h2>
+        <p><strong>HOPE!</strong> est un projet de laboratoire faisant suite à mes premières expérimentations web avec les modèles de langage. Là où un premier prototype client se heurte rapidement à la gestion des clés d’API et aux erreurs silencieuses, HOPE! explore une architecture plus rigoureuse séparant l’interface utilisateur des appels API exécutés côté serveur, tout en offrant un historique de discussion dédié aux questions de programmation.</p>
+      </section>
+
+      <section class="case-section" id="probleme">
+        <span class="eyebrow">02 · Problème identifié</span>
+        <h2>Pourquoi ne jamais exposer de secret API côté client ni masquer les pannes.</h2>
+        <p>Dans une application web utilisant une API externe, deux défauts reviennent fréquemment chez les débutants : stocker une clé API dans le code JavaScript livré au navigateur (ce qui permet à n’importe qui de l’extraire via les DevTools) et afficher une boîte de chat qui semble active alors que le backend ou le quota API est indisponible. Pour un assistant orienté code, la perte du contexte entre deux messages rend également l’outil inutilisable.</p>
+      </section>
+
+      <section class="case-section" id="objectifs">
+        <span class="eyebrow">03 · Objectifs</span>
+        <h2>Séparation client/serveur, continuité de l’historique et diagnostic de service.</h2>
+        <ul>
+          <li>Faire transiter toutes les requêtes du navigateur par un point d’entrée serveur / fonction serverless afin que les clés et paramètres sensibles restent dans les variables d’environnement serveur.</li>
+          <li>Structurer l’historique des échanges (rôles <code>system</code>, <code>user</code>, <code>assistant</code>) pour conserver le fil logique d’une session de débogage.</li>
+          <li>Afficher un indicateur d’état honnête du service (disponible, en attente, hors ligne ou clé non configurée) plutôt qu’un échec silencieux.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="contribution">
+        <span class="eyebrow">04 · Ma contribution personnelle</span>
+        <h2>Conception de l’interface, du gestionnaire d’état et du relais API.</h2>
+        <p>J’ai conçu et prototypé l’interface utilisateur de HOPE!, la logique de gestion de l’historique de conversation en JavaScript ainsi que le schéma de relais d’API côté serveur (serverless function) chargé de valider la requête entrante et d’interroger le fournisseur de modèle.</p>
+      </section>
+
+      <section class="case-section" id="fonctionnalites">
+        <span class="eyebrow">05 · Fonctionnalités développées &amp; état réel</span>
+        <h2>Transparence sur l’état actuel du prototype.</h2>
+        <div class="case-status-grid">
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-prod">Prototypé</span>
+            <h3>Interface, historique &amp; relais serverless</h3>
+            <ul>
+              <li>Interface conversationnelle orientée programmation avec gestion des fils d’échange et réinitialisation de session.</li>
+              <li>Indicateur visuel d’état du service et traitement structuré des réponses HTTP (200, 400, 429, 500).</li>
+              <li>Architecture de relais API côté serveur isolant les variables d’environnement du navigateur.</li>
+            </ul>
+          </div>
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-regular">Expérimental</span>
+            <h3>Fenêtre de contexte &amp; résumés</h3>
+            <ul>
+              <li>Troncature contrôlée des anciens messages pour éviter de dépasser la limite de tokens sur de longues sessions de code.</li>
+            </ul>
+          </div>
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-explore">Envisagé</span>
+            <h3>Démo publique avec mode bac à sable</h3>
+            <ul>
+              <li>Mise en ligne d’une instance de démonstration publique protégée par limitation de débit (rate-limiting) ou mode de réponses pré-enregistrées.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="architecture">
+        <span class="eyebrow">06 · Architecture technique</span>
+        <h2>Flux de données entre le client navigateur et la fonction serveur.</h2>
+        <ul>
+          <li><strong>Client Web (HTML / CSS / JS)</strong> : gère l’état local de la conversation, affiche l’indicateur de santé du service et envoie uniquement le tableau de messages normalisé à l’endpoint interne <code>/api/...</code>.</li>
+          <li><strong>Fonction Serverless (Relais API)</strong> : vérifie la méthode HTTP et la taille de la charge utile, injecte la consigne système et la clé issue de l’environnement serveur, puis appelle l’API du modèle avec un timeout explicite.</li>
+          <li><strong>Gestionnaire d’erreurs</strong> : traduit les erreurs techniques (quota dépassé, timeout, variable manquante) en états compréhensibles par l’interface utilisateur.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="technologies">
+        <span class="eyebrow">07 · Technologies employées</span>
+        <h2>Briques web standards et fonctions serverless.</h2>
+        <div class="case-proof-list">
+          <span class="case-proof-item">JavaScript ES6+ (Gestion d’état &amp; Fetch)</span>
+          <span class="case-proof-item">HTML5 &amp; CSS3 (Interface orientée code)</span>
+          <span class="case-proof-item">Fonctions Serverless (Relais API)</span>
+          <span class="case-proof-item">Variables d’environnement &amp; sécurité API</span>
+          <span class="case-proof-item">REST / JSON</span>
+        </div>
+      </section>
+
+      <section class="case-section" id="captures">
+        <span class="eyebrow">08 · Captures d’écran</span>
+        <h2>Vues de l’interface et du suivi d’état du service.</h2>
+        <p>Emplacements prêts à afficher automatiquement les captures dès leur ajout dans <code>media/projects/hope/screenshots/</code> (clic pour agrandir) :</p>
+        <div class="media-gallery">
+          <figure class="media-slot" data-media-slot="screenshot" data-media-src="media/projects/hope/screenshots/01-interface.webp" data-media-alt="Interface principale de l’assistant HOPE! avec indicateur d’état du service">
+            <div class="media-slot-frame">
+              <div class="media-slot-placeholder">
+                <span class="media-slot-badge">[ APERÇU DU PROJET ]</span>
+                <strong>Capture d’écran à ajouter</strong>
+                <code>media/projects/hope/screenshots/01-interface.webp</code>
+              </div>
+            </div>
+            <figcaption class="media-slot-caption"><strong>01 · Interface &amp; statut du service</strong> — Vue de l’espace de travail avec indicateur d’état du relais API et historique des sessions.</figcaption>
+          </figure>
+
+          <figure class="media-slot" data-media-slot="screenshot" data-media-src="media/projects/hope/screenshots/02-conversation.webp" data-media-alt="Échange technique et analyse de code dans HOPE!">
+            <div class="media-slot-frame">
+              <div class="media-slot-placeholder">
+                <span class="media-slot-badge">[ APERÇU DU PROJET ]</span>
+                <strong>Capture d’écran à ajouter</strong>
+                <code>media/projects/hope/screenshots/02-conversation.webp</code>
+              </div>
+            </div>
+            <figcaption class="media-slot-caption"><strong>02 · Conversation multi-tours</strong> — Maintien du contexte entre plusieurs questions successives sur un extrait de code.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" id="video">
+        <span class="eyebrow">09 · Démonstration vidéo</span>
+        <h2>Présentation du flux conversationnel et de la gestion des états.</h2>
+        <figure class="media-slot media-slot-video" data-media-slot="video" data-media-src="media/projects/hope/videos/demo.mp4" data-media-poster="media/projects/hope/videos/demo-poster.webp" data-media-title="Démonstration vidéo du prototype HOPE!">
+          <div class="media-slot-frame">
+            <div class="media-slot-placeholder">
+              <span class="media-slot-badge">[ LECTEUR VIDÉO ]</span>
+              <strong>Démonstration à ajouter</strong>
+              <code>media/projects/hope/videos/demo.mp4</code>
+              <small>Aperçu : <code>media/projects/hope/videos/demo-poster.webp</code> · Lecteur HTML5 à chargement différé</small>
+            </div>
+          </div>
+          <figcaption class="media-slot-caption"><strong>Parcours démontré</strong> — Vérification de l’état du service, envoi d’une séquence de questions de programmation et gestion de l’historique.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section" id="difficultes">
+        <span class="eyebrow">10 · Difficultés techniques rencontrées</span>
+        <h2>Synchronisation de l’état d’attente et croissance de la charge utile.</h2>
+        <ul>
+          <li><strong>Croissance rapide de l’historique</strong> : renvoyer l’intégralité des messages précédents à chaque tour alourdit la requête HTTP et finit par dépasser la fenêtre de contexte autorisée.</li>
+          <li><strong>États intermédiaires trompeurs</strong> : distinguer une erreur réseau locale (navigateur hors ligne) d’une erreur retournée par la fonction serverless ou par le fournisseur de modèle.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="solutions">
+        <span class="eyebrow">11 · Solutions apportées</span>
+        <h2>Fenêtre glissante de messages et codes d’état explicites.</h2>
+        <ul>
+          <li><strong>Fenêtre d’historique bornée</strong> : conservation de la consigne système et des derniers tours pertinents afin de stabiliser le temps de réponse.</li>
+          <li><strong>Typage des réponses d’erreur</strong> : retour JSON normalisé depuis le relais serveur permettant à l’interface d’indiquer précisément la nature du blocage sans exposer de trace interne sensible.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="tests">
+        <span class="eyebrow">12 · Tests et vérifications</span>
+        <h2>Scénarios d’état dégradé et validation des entrées.</h2>
+        <p>Les vérifications ont porté sur la réaction de l’interface face aux différents états du backend : absence volontaire de clé API côté serveur, simulation de latence élevée, envoi rapide de plusieurs messages consécutifs (prévention du double envoi) et conservation de l’historique lors de la navigation.</p>
+      </section>
+
+      <section class="case-section" id="resultats">
+        <span class="eyebrow">13 · Résultats réellement obtenus</span>
+        <h2>Une brique d’architecture réutilisée dans mes projets suivants.</h2>
+        <p>HOPE! m’a permis de maîtriser la séparation propre entre interface frontale et relais d’API côté serveur ainsi que la gestion d’un historique multi-tours. Ces principes de sécurité (zéro secret dans le client, validation des entrées, visibilité honnête des états d’erreur) ont ensuite été appliqués à plus grande échelle dans mes projets <strong>Fable 5</strong> et <strong>ZeroCode</strong>.</p>
+      </section>
+
+      <section class="case-section" id="ameliorations">
+        <span class="eyebrow">14 · Améliorations futures</span>
+        <h2>Prochaines étapes pour le prototype.</h2>
+        <ul>
+          <li>Ajout d’un mode de démonstration interactif rejouant des scénarios techniques sans consommer de quota API externe.</li>
+          <li>Ajout des captures d’écran et de la vidéo de démonstration dans le dossier <code>media/projects/hope/</code>.</li>
+        </ul>
+      </section>
+
+      <section class="case-section case-result" id="ressources">
+        <span class="eyebrow">15 · Liens vers les ressources publiques</span>
+        <h2>Explorer les projets liés dans le portfolio.</h2>
+        <div class="case-actions">
+          <a class="button button-primary" href="./zerocode.html">Voir l’aboutissement : ZeroCode <span>→</span></a>
+          <a class="button button-ghost" href="../lab.html">Voir le Laboratoire Technique <span>↗</span></a>
+          <a class="button button-ghost" href="../projects.html">Tous les projets <span>→</span></a>
+        </div>
+      </section>
+    </article>
+
+    <aside class="case-aside">
+      <div class="case-aside-card">
+        <span class="footer-label">Fiche technique</span>
+        <div class="case-proof-list">
+          <span class="case-proof-item">Rôle : Conception &amp; prototypage</span>
+          <span class="case-proof-item">Statut : Prototype de laboratoire</span>
+          <span class="case-proof-item">Relais API côté serveur (zéro clé exposée)</span>
+          <span class="case-proof-item">Historique multi-tours &amp; état du service</span>
+        </div>
+      </div>
+      <div class="case-aside-card">
+        <span class="footer-label">Technologies</span>
+        <p class="case-stack">JavaScript ES6+ · HTML5 · CSS3 · Serverless Functions · REST API</p>
+      </div>
+      <div class="case-aside-card">
+        <span class="footer-label">Sommaire de l’étude</span>
+        <nav class="case-toc" aria-label="Sections de l’étude de cas">
+          <a href="#presentation">01. Présentation</a>
+          <a href="#probleme">02. Problème</a>
+          <a href="#objectifs">03. Objectifs</a>
+          <a href="#contribution">04. Contribution</a>
+          <a href="#fonctionnalites">05. Fonctionnalités &amp; état</a>
+          <a href="#architecture">06. Architecture</a>
+          <a href="#captures">08. Captures (2)</a>
+          <a href="#video">09. Vidéo</a>
+          <a href="#difficultes">10–11. Défis &amp; solutions</a>
+          <a href="#tests">12. Vérifications</a>
+          <a href="#resultats">13. Résultats obtenus</a>
+        </nav>
+      </div>
+    </aside>
+  </section>
+
+  <section class="shell case-next">
+    <div><span class="footer-label">Étude de cas suivante</span><h2>Fable 5 — Interface d’observation pour agents de programmation.</h2></div>
+    <a class="button button-primary" href="./fable-5.html">Lire l’étude Fable 5 <span>→</span></a>
+  </section>
 </main>
 
 <footer class="site-footer">
   <div class="shell footer-grid">
     <div>
-      <a class="brand brand-footer" href="../index.html" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
-      <p class="footer-note">Drissa Diarra · H@CKERBOY — développeur web & mobile, IA et cybersécurité. Bamako, Mali.</p>
+      <a class="brand brand-footer" href="../" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
+      <p class="footer-note">Drissa Diarra · H@CKERBOY — développeur web full-stack, outils logiciels, IA et cybersécurité éthique. Bamako, Mali.</p>
     </div>
-    <div class="footer-column"><span class="footer-label">Navigation</span><a href="../index.html#projets">Projets</a><a href="../index.html#expertise">Expertise</a><a href="../index.html#articles">Journal</a><a href="../exploits.html">Exploits</a></div>
-    <div class="footer-column"><span class="footer-label">Me retrouver</span><a href="https://www.linkedin.com/in/drissa-diarra-4171ab430" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/hackerboy-223" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://wa.me/22384122222" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/hacker.boy.223" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://snapchat.com/add/lehackerboyduml" target="_blank" rel="noopener noreferrer">Snapchat</a></div>
+    <div class="footer-column"><span class="footer-label">Navigation</span><a href="../">Accueil</a><a href="../projects.html">Projets</a><a href="../#expertise">Compétences</a><a href="../exploits.html">Distinctions</a><a href="../about.html">À propos</a><a href="../cv.html">CV</a><a href="../lab.html">Laboratoire</a></div>
+    <div class="footer-column"><span class="footer-label">Me retrouver</span><a href="https://www.linkedin.com/in/drissa-diarra-4171ab430" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/hackerboy-223" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://wa.me/22384122222" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/hacker.boy.223" target="_blank" rel="noopener noreferrer">Instagram</a></div>
   </div>
-  <div class="shell footer-bottom"><span>© 2026 H@CKERBOY</span><span>Think. Build. Break. Learn. Repeat.</span></div>
+  <div class="shell footer-bottom"><span>© 2026 Drissa Diarra (H@CKERBOY)</span><span>Think. Build. Break. Learn. Repeat.</span></div>
 </footer>
 
-<script src="../js/site.js?v=11" defer></script>
-<script src="../js/experience.js?v=5" defer></script>
-<script src="../js/immersive.js?v=4" defer></script>
-</body></html>
+<script src="../js/site.js?v=14" defer></script>
+<script src="../js/experience.js?v=8" defer></script>
+<script src="../js/immersive.js?v=5" defer></script>
+</body>
+</html>

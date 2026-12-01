@@ -3,89 +3,357 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZeroCode — Agent de programmation pour le terminal | H@CKERBOY</title>
-  <meta name="description" content="ZeroCode est un agent de programmation Python pour le terminal, avec interface TUI, outils de projet, permissions configurables et routage multi-fournisseurs.">
+  <title>ZeroCode — Étude de cas d’architecture logicielle (Python CLI/TUI) | H@CKERBOY</title>
+  <meta name="description" content="Étude de cas technique de ZeroCode par Drissa Diarra (H@CKERBOY) : agent de programmation Python pour le terminal, interface Textual TUI, 18 outils, routage multi-fournisseurs, permissions et tests pytest.">
+  <meta name="author" content="Drissa Diarra (H@CKERBOY)">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hackerboy-223.vercel.app/projects/zerocode.html">
+  <link rel="alternate" hreflang="fr" href="https://hackerboy-223.vercel.app/projects/zerocode.html">
+  <link rel="alternate" hreflang="x-default" href="https://hackerboy-223.vercel.app/projects/zerocode.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="ZeroCode — Agent de programmation pour le terminal">
-  <meta property="og:description" content="Un agent de code Python pensé pour travailler dans les projets, vérifier les changements et utiliser plusieurs fournisseurs de modèles.">
+  <meta property="og:title" content="ZeroCode — Agent de programmation Python pour le terminal | H@CKERBOY">
+  <meta property="og:description" content="Étude de cas complète : architecture modulaire Python, 18 outils de projet, routage multi-fournisseurs, permissions contrôlées et suite de tests pytest.">
   <meta property="og:url" content="https://hackerboy-223.vercel.app/projects/zerocode.html">
   <meta property="og:image" content="https://hackerboy-223.vercel.app/images/portfolio-ai.jpg">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="1200">
   <meta property="og:image:alt" content="Illustration d’intelligence artificielle et de flux de code pour ZeroCode">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ZeroCode — Étude de cas technique | H@CKERBOY">
+  <meta name="twitter:description" content="Agent de codage Python CLI/TUI : architecture, 18 outils, sécurité des permissions et routage multi-modèles.">
   <meta name="twitter:image" content="https://hackerboy-223.vercel.app/images/portfolio-ai.jpg">
   <meta name="twitter:image:alt" content="Illustration d’intelligence artificielle et de flux de code pour ZeroCode">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="H@CKERBOY">
-  <meta name="theme-color" content="#07110f">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ZeroCode","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","description":"Agent de programmation Python pour le terminal avec interface TUI, outils de projet, permissions configurables et routage multi-fournisseurs.","author":{"@type":"Person","name":"Drissa Diarra","alternateName":"H@CKERBOY","url":"https://hackerboy-223.vercel.app/"},"codeRepository":"https://github.com/hackerboy-223/zerocode","programmingLanguage":"Python","license":"https://opensource.org/license/mit/"}</script>
+  <meta name="theme-color" content="#080b10">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ZeroCode","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","softwareVersion":"1.0.0","description":"Agent de programmation Python pour le terminal avec interface TUI Textual, 18 outils de projet, permissions configurables, hooks PreToolUse/PostToolUse et routage multi-fournisseurs.","author":{"@type":"Person","name":"Drissa Diarra","alternateName":"H@CKERBOY","url":"https://hackerboy-223.vercel.app/"},"codeRepository":"https://github.com/hackerboy-223/zerocode","programmingLanguage":"Python","license":"https://opensource.org/license/mit/"}</script>
   <link rel="icon" href="../images/hack8080.png">
-  
-  
-  
   <link rel="stylesheet" href="../styles/styles.css?v=16">
   <link rel="stylesheet" href="../styles/experience.css?v=1">
-  <link rel="stylesheet" href="../styles/immersive.css?v=3">
-  <link rel="stylesheet" href="../styles/diamond-editorial.css?v=8">
+  <link rel="stylesheet" href="../styles/immersive.css?v=4">
+  <link rel="stylesheet" href="../styles/diamond-editorial.css?v=14">
 </head>
 <body data-page="project">
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href="../" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
-    <nav class="site-nav" id="site-nav" aria-label="Navigation principale"><a href="../#projets">Projets</a><a href="../#expertise">Expertise</a><a href="../#exploits">Exploits</a><a href="../#articles">Journal</a><a href="../about.html">À propos</a><a href="../cv.html">CV</a></nav>
-    <div class="header-actions"><a class="header-cta" href="../#contact">Me retrouver <span>↗</span></a><button class="icon-button" id="theme-toggle" type="button" aria-label="Changer de thème">☼</button><button class="menu-button" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button></div>
+    <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+      <a href="../">Accueil</a>
+      <a href="../projects.html" aria-current="page">Projets</a>
+      <a href="../#expertise">Compétences</a>
+      <a href="../exploits.html">Distinctions</a>
+      <a href="../about.html">À propos</a>
+      <a href="../cv.html">CV</a>
+      <a href="../lab.html">Laboratoire</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-cta" href="../#contact">Me contacter <span>↗</span></a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Changer de thème">☼</button>
+      <button class="menu-button" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    </div>
   </div>
 </header>
+
 <main class="case-study-page">
-  <section class="shell case-hero"><div class="case-kicker"><a href="../projects.html">← Retour aux projets</a><span class="dot"></span><span>Projet phare · Agent de programmation</span></div><div class="case-hero-grid"><div><span class="eyebrow">Étude de cas · Drissa Diarra / H@CKERBOY</span><h1>ZeroCode</h1><p class="case-lead">Un agent de codage pour le terminal qui travaille dans le projet réel : il explore les fichiers, propose des modifications, lance des commandes et peut s’appuyer sur plusieurs fournisseurs de modèles.</p><div class="case-actions"><a class="button button-primary" href="https://github.com/hackerboy-223/zerocode" target="_blank" rel="noopener noreferrer">Voir le dépôt GitHub <span>↗</span></a><a class="button button-ghost" href="#installation">Installation <span>↓</span></a></div></div><div class="case-cover"><div class="zerocode-art" role="img" aria-label="Illustration de l’interface terminal ZeroCode">
-  <div class="zerocode-window">
-    <div class="zerocode-titlebar"><span class="zerocode-dots"><i></i><i></i><i></i></span><span>ZeroCode / session</span><span class="zerocode-titlebar-label">APERÇU ILLUSTRATIF</span></div>
-    <div class="zerocode-terminal-layout">
-      <aside class="zerocode-sidebar"><span class="is-current">workspace</span><span>sessions</span><span>providers</span><span>tools</span></aside>
-      <div class="zerocode-terminal">
-        <div class="zerocode-command"><b>$</b><span>zerocode --classic</span></div>
-        <div class="zerocode-command-meta">mode: <span>assisted</span> · route: <span>auto</span></div>
-        <div class="zerocode-command"><b>›</b><span>inspect project structure</span></div>
-        <div class="zerocode-command-meta"><span>read</span> · <span>grep</span> · <span>symbols</span></div>
-        <div class="zerocode-command"><b>›</b><span>prepare a controlled edit</span></div>
-        <div class="zerocode-consent"><i></i>approval required for write actions</div>
+  <section class="shell case-hero">
+    <div class="case-kicker"><a href="../projects.html">← Retour aux projets</a><span class="dot"></span><span>Étude de cas 01 · Outils développeur · Python CLI / TUI</span></div>
+    <div class="case-hero-grid">
+      <div>
+        <span class="eyebrow">Projet prioritaire · Drissa Diarra (H@CKERBOY)</span>
+        <h1>ZeroCode</h1>
+        <p class="case-lead">Un agent de programmation autonome pour le terminal écrit en Python 3.10+, capable d’explorer un dépôt local, d’exécuter 18 outils spécialisés, de vérifier la syntaxe après chaque édition et de basculer entre plusieurs fournisseurs de modèles avec un contrôle explicite des permissions.</p>
+        <div class="case-actions">
+          <a class="button button-primary" href="https://github.com/hackerboy-223/zerocode" target="_blank" rel="noopener noreferrer">Voir le dépôt GitHub <span>↗</span></a>
+          <a class="button button-ghost" href="#captures">Captures &amp; démo <span>↓</span></a>
+          <a class="button button-ghost" href="#installation">Installation <span>↓</span></a>
+        </div>
+      </div>
+      <div class="case-cover">
+        <div class="zerocode-art" role="img" aria-label="Illustration de l’interface terminal ZeroCode">
+          <div class="zerocode-window">
+            <div class="zerocode-titlebar"><span class="zerocode-dots"><i></i><i></i><i></i></span><span>ZeroCode / session</span><span class="zerocode-titlebar-label">APERÇU ILLUSTRATIF</span></div>
+            <div class="zerocode-terminal-layout">
+              <aside class="zerocode-sidebar"><span class="is-current">workspace</span><span>sessions</span><span>providers</span><span>tools (18)</span></aside>
+              <div class="zerocode-terminal">
+                <div class="zerocode-command"><b>$</b><span>zerocode --classic</span></div>
+                <div class="zerocode-command-meta">mode: <span>assisted</span> · route: <span>auto</span></div>
+                <div class="zerocode-command"><b>›</b><span>inspect project structure</span></div>
+                <div class="zerocode-command-meta"><span>read</span> · <span>grep</span> · <span>symbols</span> · <span>security_audit</span></div>
+                <div class="zerocode-command"><b>›</b><span>prepare a controlled edit</span></div>
+                <div class="zerocode-consent"><i></i>approval required for write actions</div>
+              </div>
+            </div>
+            <div class="zerocode-statusbar"><span>Python 3.10+ · CLI / TUI</span><span>Multi-provider agent · MIT</span></div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="zerocode-statusbar"><span>Python · CLI / TUI</span><span>Multi-provider agent</span></div>
-  </div>
-</div></div></div></section>
-  <section class="shell case-layout"><article class="case-main">
-    <section class="case-section"><span class="eyebrow">Le problème</span><h2>Passer du chat au travail concret.</h2><p>Un assistant de programmation devient réellement utile lorsqu’il peut comprendre la structure d’un dépôt, lire des fichiers ciblés, proposer une modification, exécuter les tests et présenter le résultat. ZeroCode rassemble ces étapes dans une expérience terminale.</p></section>
-    <section class="case-section"><span class="eyebrow">Fonctionnement</span><h2>Un agent, plusieurs fournisseurs.</h2><p>Une architecture modulaire sépare l’agent, le routeur, les clients compatibles avec l’API OpenAI, les outils de projet et la gestion des sessions. Le mécanisme de repli permet d’essayer d’autres fournisseurs lorsque le modèle sélectionné est indisponible ou limité.</p><div class="case-proof-list"><span class="case-proof-item">Python · CLI et TUI</span><span class="case-proof-item">Streaming et appels d’outils</span><span class="case-proof-item">Sessions reprenables</span><span class="case-proof-item">Catalogue multi-fournisseurs</span></div></section>
-    <section class="case-section"><span class="eyebrow">Sécurité</span><h2>Des permissions visibles avant l’autonomie.</h2><p>Les actions de lecture sont séparées des mutations. Les écritures et les commandes shell demandent une autorisation dans le mode normal, tandis que les chemins sont contrôlés et que les sorties de commande sont limitées. Le mode autonome reste plus risqué : il faut l’utiliser uniquement dans un dépôt de confiance et relire les changements.</p></section>
-    <section class="case-section"><span class="eyebrow">Technologies</span><h2>Un outil Python installable.</h2><p>Le projet utilise Python 3.10 ou plus récent, un paquet déclaratif via <code>pyproject.toml</code>, une commande console <code>zerocode</code> et des dépendances explicites. Les tests automatisés et Ruff font partie du flux de développement documenté.</p><p>Les modèles et quotas gratuits dépendent de fournisseurs tiers et peuvent changer. ZeroCode n’inclut pas de garantie de gratuité permanente pour un modèle précis.</p></section>
-    <section class="case-section" id="installation"><span class="eyebrow">Installation</span><h2>Prêt à l’essayer sur sa machine.</h2><p>Prérequis : Python 3.10+ et Git. La publication du dépôt en accès public est nécessaire avant que ces commandes puissent fonctionner pour tout le monde.</p><h3>Linux et macOS</h3><pre><code>python3 -m pip install --user pipx
+  </section>
+
+  <section class="shell case-layout">
+    <article class="case-main">
+      <section class="case-section" id="presentation">
+        <span class="eyebrow">01 · Présentation du projet</span>
+        <h2>Un assistant de développement qui travaille directement dans le dépôt.</h2>
+        <p><strong>ZeroCode</strong> est un outil en ligne de commande (CLI) et à interface textuelle (TUI basée sur <code>Textual</code>) conçu pour assister un développeur directement dans son terminal. Contrairement à une simple interface de discussion isolée du code, ZeroCode inspecte l’arborescence réelle d’un projet, lit et modifie des fichiers, analyse les symboles AST, lance les tests et permet d’annuler atomiquement les changements via un système de checkpoints (<code>/undo</code>).</p>
+      </section>
+
+      <section class="case-section" id="probleme">
+        <span class="eyebrow">02 · Problème identifié</span>
+        <h2>Sortir du copier-coller manuel et de la dépendance à un fournisseur unique.</h2>
+        <p>Lorsqu’un développeur utilise un modèle de langage dans un navigateur, il perd du temps à copier-coller des extraits de fichiers sans contexte complet, ne dispose d’aucune vérification syntaxique immédiate et se retrouve bloqué dès qu’une API unique atteint une limite de quota. Inversement, laisser un script modifier un dépôt sans garde-fou présente un risque réel d’écrasement de fichiers ou d’exécution de commandes dangereuses.</p>
+      </section>
+
+      <section class="case-section" id="objectifs">
+        <span class="eyebrow">03 · Objectifs</span>
+        <h2>Accessibilité, contrôle explicite et résilience multi-modèles.</h2>
+        <ul>
+          <li>Permettre une utilisation immédiate dans le terminal avec un routage automatique (mode <code>auto</code>) et une chaîne de repli entre plusieurs fournisseurs compatibles OpenAI.</li>
+          <li>Fournir des outils de lecture, de recherche et d’analyse statique rapides, exécutables en parallèle sans bloquer l’interface.</li>
+          <li>Séparer strictement les opérations de lecture (automatiques) des opérations d’écriture ou de shell (soumises à permission en mode assisté).</li>
+          <li>Garantir la qualité du code généré par des diagnostics syntaxiques automatiques après chaque édition et par une suite de tests <code>pytest</code>.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="contribution">
+        <span class="eyebrow">04 · Ma contribution personnelle</span>
+        <h2>Conception et développement intégral de l’architecture Python.</h2>
+        <p>J’ai conçu et développé l’intégralité du paquet Python <code>zerocode</code> : définition de l’architecture modulaire (<code>src/zerocode/</code>), implémentation de la boucle d’agent et du routeur multi-fournisseurs, création des 18 outils intégrés, développement des deux interfaces (TUI <code>Textual</code> et CLI <code>Rich</code>/<code>prompt-toolkit</code>), système de permissions et hooks, écriture des 17 fichiers de tests unitaires et d’intégration <code>pytest</code>, scripts d’installation multi-plateformes (<code>install.sh</code>, <code>install.ps1</code>) et documentation de sécurité (<code>SECURITY.md</code>).</p>
+      </section>
+
+      <section class="case-section" id="fonctionnalites">
+        <span class="eyebrow">05 · Fonctionnalités développées &amp; état réel</span>
+        <h2>Distinction claire entre fonctionnalités vérifiées, expérimentales et envisagées.</h2>
+        <div class="case-status-grid">
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-prod">Développé &amp; testé</span>
+            <h3>Noyau CLI/TUI, 18 outils &amp; sécurité</h3>
+            <ul>
+              <li>18 outils intégrés : <code>read</code>, <code>write</code>, <code>edit</code>, <code>multi_edit</code>, <code>list</code>, <code>grep</code>, <code>symbols</code> (AST), <code>git_status</code>, <code>git_diff</code>, <code>security_audit</code> (SAST), <code>sys_diag</code>, <code>project_map</code>, <code>project_verify</code>, <code>bash</code>, <code>fetch</code>, <code>web_search</code>, <code>subagent</code>, <code>todo_write</code>.</li>
+              <li>Checkpoints atomiques (<code>/undo</code>) et diagnostics syntaxiques instantanés (Python AST, JSON, TOML, Bash, JS).</li>
+              <li>6 profils de Skills intégrés (<code>ultra-dev</code>, <code>cyber-sec</code>, <code>sys-tech</code>, <code>review</code>, <code>perf</code>, <code>sec-hardening</code>) et hooks <code>PreToolUse</code> / <code>PostToolUse</code>.</li>
+            </ul>
+          </div>
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-regular">Expérimental</span>
+            <h3>Pont Desktop &amp; connecteurs MCP</h3>
+            <ul>
+              <li>Connecteur client MCP dynamique (<code>mcp.py</code>) pour étendre les outils locaux selon la configuration de l’utilisateur.</li>
+              <li>Pont de communication local (<code>desktop_bridge.py</code> et dossier <code>desktop/</code>) explorant une interface graphique compagnon.</li>
+            </ul>
+          </div>
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-explore">Envisagé</span>
+            <h3>Publication PyPI &amp; distribution</h3>
+            <ul>
+              <li>Ouverture publique complète du dépôt GitHub et publication de paquets pré-compilés sur PyPI / GitHub Releases.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="architecture">
+        <span class="eyebrow">06 · Architecture technique</span>
+        <h2>Découpage modulaire en couches indépendantes.</h2>
+        <p>Le paquet <code>src/zerocode/</code> est structuré pour isoler chaque responsabilité :</p>
+        <ul>
+          <li><strong>Orchestration &amp; session (<code>agent.py</code>, <code>session.py</code>, <code>checkpoints.py</code>, <code>tokens.py</code>)</strong> : gestion de la boucle d’appels d’outils, exécution parallèle des lectures via <code>ThreadPoolExecutor</code>, compaction du contexte et sauvegarde locale des sessions.</li>
+          <li><strong>Routage &amp; fournisseurs (<code>router.py</code>, <code>providers.py</code>, <code>catalog.py</code>)</strong> : sélection automatique du modèle selon la tâche et bascule transparente en cas d’erreur HTTP, de timeout ou de limite de débit.</li>
+          <li><strong>Sécurité &amp; cycle de vie (<code>security.py</code>, <code>hooks.py</code>)</strong> : contrôle des chemins dans l’espace de travail, filtrage des commandes sensibles et exécution sans shell des hooks utilisateur.</li>
+          <li><strong>Interfaces utilisateur (<code>cli.py</code>, <code>ui.py</code>, <code>tui/</code>)</strong> : interface plein écran Textual avec barre latérale ou mode terminal classique léger (<code>--classic</code>) et sortie JSON Lines (<code>--json</code>).</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="technologies">
+        <span class="eyebrow">07 · Technologies employées</span>
+        <h2>Stack Python standardisée et reproductible.</h2>
+        <div class="case-proof-list">
+          <span class="case-proof-item">Python 3.10+ (typage &amp; AST)</span>
+          <span class="case-proof-item">Textual 8.0+ (interface TUI)</span>
+          <span class="case-proof-item">Rich 13.9+ &amp; Prompt Toolkit 3.0+</span>
+          <span class="case-proof-item">httpx 0.27+ (streaming HTTP/SSE)</span>
+          <span class="case-proof-item">Hatchling (pyproject.toml PEP 621)</span>
+          <span class="case-proof-item">pytest 8.3+ &amp; Ruff 0.9+</span>
+        </div>
+      </section>
+
+      <section class="case-section" id="captures">
+        <span class="eyebrow">08 · Captures d’écran</span>
+        <h2>Vues de l’interface et du contrôle des permissions.</h2>
+        <p>Emplacements prêts à afficher automatiquement les captures haute résolution dès leur ajout dans <code>media/projects/zerocode/screenshots/</code> (clic pour agrandir) :</p>
+        <div class="media-gallery">
+          <figure class="media-slot" data-media-slot="screenshot" data-media-src="media/projects/zerocode/screenshots/01-workspace.webp" data-media-alt="Interface TUI Textual de ZeroCode avec explorateur de dépôt et sessions">
+            <div class="media-slot-frame">
+              <div class="media-slot-placeholder">
+                <span class="media-slot-badge">[ APERÇU DU PROJET ]</span>
+                <strong>Capture d’écran à ajouter</strong>
+                <code>media/projects/zerocode/screenshots/01-workspace.webp</code>
+              </div>
+            </div>
+            <figcaption class="media-slot-caption"><strong>01 · Espace de travail TUI</strong> — Vue principale Textual avec arborescence du projet, sessions actives et routeur de modèles.</figcaption>
+          </figure>
+
+          <figure class="media-slot" data-media-slot="screenshot" data-media-src="media/projects/zerocode/screenshots/02-terminal.webp" data-media-alt="Session CLI ZeroCode exécutant les outils d’inspection et d’audit">
+            <div class="media-slot-frame">
+              <div class="media-slot-placeholder">
+                <span class="media-slot-badge">[ APERÇU DU PROJET ]</span>
+                <strong>Capture d’écran à ajouter</strong>
+                <code>media/projects/zerocode/screenshots/02-terminal.webp</code>
+              </div>
+            </div>
+            <figcaption class="media-slot-caption"><strong>02 · Session CLI &amp; outils</strong> — Exécution parallèle des outils de lecture (<code>read</code>, <code>grep</code>, <code>symbols</code>) et vérification syntaxique.</figcaption>
+          </figure>
+
+          <figure class="media-slot" data-media-slot="screenshot" data-media-src="media/projects/zerocode/screenshots/03-permissions.webp" data-media-alt="Boîte de dialogue d’approbation des permissions d’écriture dans ZeroCode">
+            <div class="media-slot-frame">
+              <div class="media-slot-placeholder">
+                <span class="media-slot-badge">[ APERÇU DU PROJET ]</span>
+                <strong>Capture d’écran à ajouter</strong>
+                <code>media/projects/zerocode/screenshots/03-permissions.webp</code>
+              </div>
+            </div>
+            <figcaption class="media-slot-caption"><strong>03 · Contrôle des permissions</strong> — Confirmation explicite demandée avant toute modification de fichier ou commande shell et retour arrière <code>/undo</code>.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" id="video">
+        <span class="eyebrow">09 · Démonstration vidéo</span>
+        <h2>Session de travail complète dans le terminal.</h2>
+        <figure class="media-slot media-slot-video" data-media-slot="video" data-media-src="media/projects/zerocode/videos/demo.mp4" data-media-poster="media/projects/zerocode/videos/demo-poster.webp" data-media-title="Démonstration vidéo d’une session ZeroCode">
+          <div class="media-slot-frame">
+            <div class="media-slot-placeholder">
+              <span class="media-slot-badge">[ LECTEUR VIDÉO ]</span>
+              <strong>Démonstration à ajouter</strong>
+              <code>media/projects/zerocode/videos/demo.mp4</code>
+              <small>Aperçu : <code>media/projects/zerocode/videos/demo-poster.webp</code> · Lecteur HTML5 à chargement différé</small>
+            </div>
+          </div>
+          <figcaption class="media-slot-caption"><strong>Parcours démontré</strong> — Lancement de ZeroCode, exploration d’un dépôt, édition contrôlée avec diagnostic AST et exécution de <code>pytest</code>.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section" id="difficultes">
+        <span class="eyebrow">10 · Difficultés techniques rencontrées</span>
+        <h2>Fiabilité des appels d’outils, hétérogénéité des API et sécurité locale.</h2>
+        <ul>
+          <li><strong>Réponses de modèles hétérogènes</strong> : tous les fournisseurs ne gèrent pas le streaming SSE et les appels d’outils JSON avec la même rigueur, provoquant parfois des arguments tronqués ou des erreurs 429/503.</li>
+          <li><strong>Risque d’éditions destructrices</strong> : une modification partielle mal ciblée peut corrompre la syntaxe d’un fichier source ou sortir du répertoire du projet.</li>
+          <li><strong>Réactivité du terminal</strong> : lancer plusieurs lectures de fichiers ou recherches séquentiellement ralentit fortement la boucle d’interaction.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="solutions">
+        <span class="eyebrow">11 · Solutions apportées</span>
+        <h2>Checkpoints atomiques, validation AST post-édition et parallélisme.</h2>
+        <ul>
+          <li><strong>Chaîne de repli &amp; normalisation (<code>router.py</code>, <code>providers.py</code>)</strong> : détection automatique des erreurs transitoires et bascule vers le fournisseur suivant sans interrompre la session.</li>
+          <li><strong>Garde-fous d’édition &amp; <code>/undo</code> (<code>checkpoints.py</code>, <code>security.py</code>)</strong> : création d’un instantané avant toute mutation, validation des chemins relatifs au workspace et vérification syntaxique immédiate (<code>ast.parse</code>, <code>json.loads</code>, <code>bash -n</code>, <code>node --check</code>).</li>
+          <li><strong>Exécution parallèle (<code>ThreadPoolExecutor</code>)</strong> : regroupement automatique des appels d’outils en lecture seule et pré-injection directe des fichiers mentionnés avec <code>@chemin</code>.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="tests">
+        <span class="eyebrow">12 · Tests et vérifications</span>
+        <h2>Suite automatisée pytest (17 modules de test) et analyse statique Ruff.</h2>
+        <p>Le dépôt comprend une suite de tests dédiée dans <code>tests/</code> couvrant chaque sous-système : <code>test_agent.py</code>, <code>test_router.py</code>, <code>test_providers.py</code>, <code>test_catalog.py</code>, <code>test_tools.py</code>, <code>test_project_tools.py</code>, <code>test_checkpoints.py</code>, <code>test_session.py</code>, <code>test_config.py</code>, <code>test_tokens.py</code>, <code>test_prompts.py</code>, <code>test_full_stack_skills.py</code>, <code>test_mcp.py</code>, <code>test_cli.py</code>, <code>test_ui.py</code>, <code>test_tui.py</code> et <code>test_desktop_bridge.py</code>, complétée par le linter <code>ruff check src tests</code>.</p>
+      </section>
+
+      <section class="case-section" id="installation">
+        <span class="eyebrow">13 · Résultats réellement obtenus &amp; installation</span>
+        <h2>Un paquet Python 1.0.0 complet, installable et documenté.</h2>
+        <p>ZeroCode fonctionne aujourd’hui comme un paquet Python complet doté de son point d’entrée console <code>zerocode</code>, de ses 18 outils, de son interface TUI et de sa suite de tests. L’ouverture publique du dépôt GitHub permet d’exécuter directement les commandes d’installation :</p>
+        <h3>Installation avec pipx (Linux, macOS, Windows)</h3>
+        <pre><code>python3 -m pip install --user pipx
 python3 -m pipx ensurepath
 pipx install git+https://github.com/hackerboy-223/zerocode.git
 zerocode --version
-zerocode doctor</code></pre><h3>Windows · PowerShell</h3><pre><code>py -m pip install --user pipx
-py -m pipx ensurepath
-pipx install git+https://github.com/hackerboy-223/zerocode.git
-zerocode --version
-zerocode doctor</code></pre><p>Pour travailler depuis le code source ou contribuer :</p><pre><code>git clone https://github.com/hackerboy-223/zerocode.git
+zerocode doctor</code></pre>
+        <h3>Développement et exécution des tests depuis la source</h3>
+        <pre><code>git clone https://github.com/hackerboy-223/zerocode.git
 cd zerocode
-python -m venv .venv
-# Linux / macOS
+python3 -m venv .venv
 source .venv/bin/activate
-# Windows PowerShell : .venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
 pytest
-ruff check src tests</code></pre><p>Après installation, lance <code>zerocode setup</code> pour configurer les fournisseurs, ou utilise un fournisseur anonyme disponible. Ne place jamais de clé API dans le dépôt. Les offres gratuites ont des limites et leurs conditions peuvent changer.</p></section>
-    <section class="case-section case-result"><span class="eyebrow">Résultat actuel</span><h2>Un projet logiciel complet, pas seulement une maquette.</h2><p>ZeroCode possède une architecture modulaire, des outils de fichiers et de shell, un routeur multi-fournisseurs, une interface terminale et une suite de tests. Les prochaines priorités sont de valider l’installation sur plusieurs systèmes, publier les versions et continuer le durcissement des permissions.</p></section>
-  </article><aside class="case-aside"><div class="case-aside-card"><span class="footer-label">Résumé</span><div class="case-proof-list"><span class="case-proof-item">Agent de codage</span><span class="case-proof-item">Terminal interactif</span><span class="case-proof-item">Multi-fournisseurs</span><span class="case-proof-item">Open source · MIT</span></div></div><div class="case-aside-card"><span class="footer-label">Stack</span><p class="case-stack">Python · Textual · httpx · Rich · pytest · Ruff</p></div><div class="case-aside-card"><span class="footer-label">Accès au code</span><p>Le dépôt source est actuellement privé. Son ouverture publique est nécessaire pour que les visiteurs puissent le cloner et l’installer.</p><a class="project-link" href="https://github.com/hackerboy-223/zerocode" target="_blank" rel="noopener noreferrer">Ouvrir GitHub <span>↗</span></a></div></aside></section>
-  <section class="shell case-next"><div><span class="footer-label">Projet phare</span><h2>Explorer ZeroCode et suivre son évolution.</h2></div><a class="button button-primary" href="https://github.com/hackerboy-223/zerocode" target="_blank" rel="noopener noreferrer">Dépôt GitHub <span>↗</span></a></section>
+ruff check src tests</code></pre>
+      </section>
+
+      <section class="case-section" id="ameliorations">
+        <span class="eyebrow">14 · Améliorations futures</span>
+        <h2>Feuille de route technique.</h2>
+        <ul>
+          <li>Publication officielle du paquet sur PyPI pour permettre <code>pipx install zerocode</code> sans passer par l’URL Git.</li>
+          <li>Ajout de captures et d’une démonstration vidéo enregistrées sur des scénarios réels de refactoring et d’audit SAST.</li>
+          <li>Renforcement de l’isolation sandbox pour l’exécution des commandes de test dans des environnements conteneurisés.</li>
+        </ul>
+      </section>
+
+      <section class="case-section case-result" id="ressources">
+        <span class="eyebrow">15 · Liens vers les ressources publiques</span>
+        <h2>Accès au dépôt et à la documentation.</h2>
+        <div class="case-actions">
+          <a class="button button-primary" href="https://github.com/hackerboy-223/zerocode" target="_blank" rel="noopener noreferrer">Dépôt GitHub ZeroCode <span>↗</span></a>
+          <a class="button button-ghost" href="../cv.html">Voir dans mon CV <span>↗</span></a>
+          <a class="button button-ghost" href="../projects.html">Tous les projets <span>→</span></a>
+        </div>
+      </section>
+    </article>
+
+    <aside class="case-aside">
+      <div class="case-aside-card">
+        <span class="footer-label">Fiche technique</span>
+        <div class="case-proof-list">
+          <span class="case-proof-item">Rôle : Créateur &amp; développeur unique</span>
+          <span class="case-proof-item">Statut : Version 1.0.0 · Open source (MIT)</span>
+          <span class="case-proof-item">18 outils intégrés + support MCP</span>
+          <span class="case-proof-item">17 fichiers de tests pytest</span>
+        </div>
+      </div>
+      <div class="case-aside-card">
+        <span class="footer-label">Technologies</span>
+        <p class="case-stack">Python 3.10+ · Textual · Rich · Prompt Toolkit · httpx · Hatchling · pytest · Ruff</p>
+      </div>
+      <div class="case-aside-card">
+        <span class="footer-label">Sommaire de l’étude</span>
+        <nav class="case-toc" aria-label="Sections de l’étude de cas">
+          <a href="#presentation">01. Présentation</a>
+          <a href="#probleme">02. Problème</a>
+          <a href="#objectifs">03. Objectifs</a>
+          <a href="#contribution">04. Contribution</a>
+          <a href="#fonctionnalites">05. Fonctionnalités &amp; état</a>
+          <a href="#architecture">06. Architecture</a>
+          <a href="#captures">08. Captures (3)</a>
+          <a href="#video">09. Vidéo</a>
+          <a href="#difficultes">10–11. Défis &amp; solutions</a>
+          <a href="#tests">12. Tests pytest</a>
+          <a href="#installation">13. Résultats &amp; installation</a>
+        </nav>
+      </div>
+    </aside>
+  </section>
+
+  <section class="shell case-next">
+    <div><span class="footer-label">Étude de cas suivante</span><h2>Diamond Block — Plateforme e-commerce Next.js &amp; Supabase.</h2></div>
+    <a class="button button-primary" href="./diamond-block.html">Lire l’étude Diamond Block <span>→</span></a>
+  </section>
 </main>
-<footer class="site-footer"><div class="shell footer-grid"><div><a class="brand brand-footer" href="../" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a><p class="footer-note">Drissa Diarra · H@CKERBOY — développeur web &amp; mobile, IA et cybersécurité. Bamako, Mali.</p></div><div class="footer-column"><span class="footer-label">Navigation</span><a href="../#projets">Projets</a><a href="../#expertise">Expertise</a><a href="../#articles">Journal</a><a href="../exploits.html">Exploits</a></div><div class="footer-column"><span class="footer-label">Me retrouver</span><a href="https://www.linkedin.com/in/drissa-diarra-4171ab430" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/hackerboy-223" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://wa.me/22384122222" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/hacker.boy.223" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://snapchat.com/add/lehackerboyduml" target="_blank" rel="noopener noreferrer">Snapchat</a></div></div><div class="shell footer-bottom"><span>© 2026 H@CKERBOY</span><span>Think. Build. Break. Learn. Repeat.</span></div></footer>
-<script src="../js/site.js?v=11" defer></script>
-<script src="../js/experience.js?v=5" defer></script>
-<script src="../js/immersive.js?v=4" defer></script>
+
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div>
+      <a class="brand brand-footer" href="../" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
+      <p class="footer-note">Drissa Diarra · H@CKERBOY — développeur web full-stack, outils logiciels, IA et cybersécurité éthique. Bamako, Mali.</p>
+    </div>
+    <div class="footer-column"><span class="footer-label">Navigation</span><a href="../">Accueil</a><a href="../projects.html">Projets</a><a href="../#expertise">Compétences</a><a href="../exploits.html">Distinctions</a><a href="../about.html">À propos</a><a href="../cv.html">CV</a><a href="../lab.html">Laboratoire</a></div>
+    <div class="footer-column"><span class="footer-label">Me retrouver</span><a href="https://www.linkedin.com/in/drissa-diarra-4171ab430" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/hackerboy-223" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://wa.me/22384122222" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/hacker.boy.223" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+  </div>
+  <div class="shell footer-bottom"><span>© 2026 Drissa Diarra (H@CKERBOY)</span><span>Think. Build. Break. Learn. Repeat.</span></div>
+</footer>
+
+<script src="../js/site.js?v=14" defer></script>
+<script src="../js/experience.js?v=8" defer></script>
+<script src="../js/immersive.js?v=5" defer></script>
 </body>
 </html>

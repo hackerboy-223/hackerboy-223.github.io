@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>H@CKERBOY GPT — Étude de cas de Drissa Diarra (H@CKERBOY)</title>
-  <meta name="description" content="Étude de cas du projet H@CKERBOY GPT par Drissa Diarra (H@CKERBOY) : rôle, problème, approche, technologies, preuves et prochaine étape.">
+  <title>H@CKERBOY GPT — Étude de cas d’interface IA &amp; PWA | H@CKERBOY</title>
+  <meta name="description" content="Étude de cas de H@CKERBOY GPT par Drissa Diarra (H@CKERBOY) : prototype d’assistant conversationnel web &amp; PWA déployé sur Netlify pour l’aide au code, la traduction et l’éducation.">
   <meta name="author" content="Drissa Diarra (H@CKERBOY)">
   <meta name="google-site-verification" content="PR2fKKHa4FpIDKVB-IGChjsu4pq1GVkNEIyTa2tWZVE">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hackerboy-223.vercel.app/projects/hackerboy-gpt.html">
   <link rel="alternate" hreflang="fr" href="https://hackerboy-223.vercel.app/projects/hackerboy-gpt.html">
   <link rel="alternate" hreflang="x-default" href="https://hackerboy-223.vercel.app/projects/hackerboy-gpt.html">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="H@CKERBOY GPT — Étude de cas de Drissa Diarra (H@CKERBOY)">
-  <meta property="og:description" content="Étude de cas du projet H@CKERBOY GPT par Drissa Diarra (H@CKERBOY) : rôle, problème, approche, technologies, preuves et prochaine étape.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="H@CKERBOY GPT — Étude de cas d’assistant IA web &amp; PWA | H@CKERBOY">
+  <meta property="og:description" content="Conception d’une interface conversationnelle orientée apprentissage et développement, intégration d’API d’IA et déploiement sur Netlify.">
   <meta property="og:url" content="https://hackerboy-223.vercel.app/projects/hackerboy-gpt.html">
   <meta property="og:image" content="https://hackerboy-223.vercel.app/images/portfolio-ai.jpg">
   <meta property="og:image:width" content="1600">
@@ -22,61 +22,296 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="H@CKERBOY">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="H@CKERBOY GPT — Étude de cas de Drissa Diarra (H@CKERBOY)">
-  <meta name="twitter:description" content="Étude de cas du projet H@CKERBOY GPT par Drissa Diarra (H@CKERBOY) : rôle, problème, approche, technologies, preuves et prochaine étape.">
+  <meta name="twitter:title" content="H@CKERBOY GPT — Étude de cas | H@CKERBOY">
+  <meta name="twitter:description" content="Prototype public d’assistant IA web &amp; PWA conçu par Drissa Diarra (H@CKERBOY).">
   <meta name="twitter:image" content="https://hackerboy-223.vercel.app/images/portfolio-ai.jpg">
   <meta name="twitter:image:alt" content="Illustration : H@CKERBOY GPT — Étude de cas de Drissa Diarra (H@CKERBOY)">
-  <meta name="theme-color" content="#07110f">
-
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://hackerboy-223.vercel.app/projects/hackerboy-gpt.html#project","url":"https://hackerboy-223.vercel.app/projects/hackerboy-gpt.html","name":"H@CKERBOY GPT — Étude de cas de Drissa Diarra (H@CKERBOY)","description":"Étude de cas du projet H@CKERBOY GPT par Drissa Diarra (H@CKERBOY) : rôle, problème, approche, technologies, preuves et prochaine étape.","inLanguage":"fr-FR","image":["https://hackerboy-223.vercel.app/images/portfolio-ai.jpg"],"creator":{"@id":"https://hackerboy-223.vercel.app/posts/hackerboy.html#person"},"about":{"@id":"https://hackerboy-223.vercel.app/posts/hackerboy.html#person"}},{"@type":"Person","@id":"https://hackerboy-223.vercel.app/posts/hackerboy.html#person","name":"Drissa Diarra","alternateName":["H@CKERBOY","hackerboy-223"],"url":"https://hackerboy-223.vercel.app/posts/hackerboy.html","description":"Drissa Diarra, connu sous le pseudonyme H@CKERBOY, est un développeur web et mobile malien basé à Bamako. Il crée des projets autour de l’intelligence artificielle et de la cybersécurité éthique.","jobTitle":"Développeur web et mobile","homeLocation":{"@type":"Place","name":"Bamako, Mali"},"sameAs":["https://github.com/hackerboy-223","https://www.linkedin.com/in/drissa-diarra-4171ab430","https://www.instagram.com/hacker.boy.223","https://snapchat.com/add/lehackerboyduml"],"knowsAbout":["Développement web","Développement mobile","Intelligence artificielle","Cybersécurité éthique","Linux et cloud"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://hackerboy-223.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projets","item":"https://hackerboy-223.vercel.app/projects.html"},{"@type":"ListItem","position":3,"name":"H@CKERBOY GPT"}]}]}</script>
+  <meta name="theme-color" content="#080b10">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://hackerboy-223.vercel.app/projects/hackerboy-gpt.html#project","url":"https://hackerboy-gpt.netlify.app","name":"H@CKERBOY GPT","applicationCategory":"DeveloperApplication","operatingSystem":"Web, PWA","description":"Interface conversationnelle pensée pour l’assistance au développement, l’éducation, la traduction et l’expérimentation autour des API d’IA.","inLanguage":"fr-FR","image":["https://hackerboy-223.vercel.app/images/portfolio-ai.jpg"],"creator":{"@type":"Person","name":"Drissa Diarra","alternateName":"H@CKERBOY","url":"https://hackerboy-223.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://hackerboy-223.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projets","item":"https://hackerboy-223.vercel.app/projects.html"},{"@type":"ListItem","position":3,"name":"H@CKERBOY GPT"}]}]}</script>
   <link rel="icon" href="../images/hack8080.png">
-  
-  
-  
   <link rel="stylesheet" href="../styles/styles.css?v=16">
   <link rel="stylesheet" href="../styles/experience.css?v=1">
-  <link rel="stylesheet" href="../styles/immersive.css?v=3">
-  <link rel="stylesheet" href="../styles/diamond-editorial.css?v=8">
+  <link rel="stylesheet" href="../styles/immersive.css?v=4">
+  <link rel="stylesheet" href="../styles/diamond-editorial.css?v=14">
 </head>
 <body data-page="project">
-
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="../index.html" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
+    <a class="brand" href="../" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
     <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
-      <a href="../index.html#projets">Projets</a>
-      <a href="../index.html#expertise">Expertise</a>
-      <a href="../index.html#exploits">Exploits</a>
-      <a href="../index.html#articles">Journal</a>
-      <a href="../about.html">À propos</a><a href="../cv.html">CV</a>
+      <a href="../">Accueil</a>
+      <a href="../projects.html" aria-current="page">Projets</a>
+      <a href="../#expertise">Compétences</a>
+      <a href="../exploits.html">Distinctions</a>
+      <a href="../about.html">À propos</a>
+      <a href="../cv.html">CV</a>
+      <a href="../lab.html">Laboratoire</a>
+      <a href="../#contact">Contact</a>
     </nav>
     <div class="header-actions">
-      <a class="header-cta" href="../index.html#contact">Me retrouver <span>↗</span></a>
-      <button class="icon-button" id="theme-toggle" type="button" aria-label="Activer le thème clair" title="Changer de thème">☼</button>
+      <a class="header-cta" href="../#contact">Me contacter <span>↗</span></a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Changer de thème">☼</button>
       <button class="menu-button" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <main class="case-study-page">
-  <section class="shell case-hero"><div class="case-kicker"><a href="../projects.html">← Retour aux projets</a><span class="dot"></span><span>Intelligence artificielle</span></div><div class="case-hero-grid"><div><span class="eyebrow">Étude de cas · Drissa Diarra / H@CKERBOY</span><h1>H@CKERBOY GPT</h1><p class="case-lead">Interface conversationnelle pensée pour l’assistance au développement, l’éducation, la traduction et l’expérimentation autour des API d’IA.</p><div class="case-actions"><a class="button button-primary" href="https://hackerboy-gpt.netlify.app" target="_blank" rel="noopener noreferrer">Ouvrir la démo <span>↗</span></a></div></div><div class="case-cover"><img src="../images/portfolio-ai.jpg" alt="Réseau conversationnel et code lumineux représentant H@CKERBOY GPT" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async"></div></div></section>
-  <section class="shell case-layout"><article class="case-main"><section class="case-section"><span class="eyebrow">Contribution</span><h2>Ce que j’ai construit.</h2><p>Conception de l’expérience, intégration des flux IA et mise en ligne du prototype.</p></section><section class="case-section"><span class="eyebrow">Le problème</span><h2>Pourquoi ce projet existe.</h2><p>Explorer une interface d’assistance capable de rendre l’IA utile dans un contexte d’apprentissage et de développement.</p></section><section class="case-section"><span class="eyebrow">Approche</span><h2>Comment j’ai travaillé.</h2><p>Construire une interface conversationnelle, relier les appels API et organiser une expérience lisible autour du texte, du code et de l’expérimentation.</p></section><section class="case-section case-result"><span class="eyebrow">Résultat actuel</span><h2>Ce que le projet démontre.</h2><p>Un prototype public qui matérialise une première expérience de produit IA et sert de terrain pour tester les parcours, les réponses et l’intégration web.</p></section></article><aside class="case-aside"><div class="case-aside-card"><span class="footer-label">Preuves visibles</span><div class="case-proof-list"><span class="case-proof-item">Prototype public</span><span class="case-proof-item">API IA intégrée</span><span class="case-proof-item">Déployé</span></div></div><div class="case-aside-card"><span class="footer-label">Technologies</span><p class="case-stack">IA · PWA · API · Web</p></div><div class="case-aside-card"><span class="footer-label">Prochaine étape</span><p>Documenter davantage les cas d’usage et les limites du prototype.</p></div></aside></section>
-  <section class="shell case-next"><div><span class="footer-label">Continuer l’exploration</span><h2>Voir les autres projets.</h2></div><a class="button button-ghost" href="../projects.html">Retour à la sélection <span>↗</span></a></section>
+  <section class="shell case-hero">
+    <div class="case-kicker"><a href="../projects.html">← Retour aux projets</a><span class="dot"></span><span>Étude de cas 03 · Intelligence artificielle · Prototype Web &amp; PWA</span></div>
+    <div class="case-hero-grid">
+      <div>
+        <span class="eyebrow">Projet prioritaire · Drissa Diarra (H@CKERBOY)</span>
+        <h1>H@CKERBOY GPT</h1>
+        <p class="case-lead">Une interface conversationnelle web et PWA conçue pour expérimenter l’intégration des API de modèles de langage autour de trois usages quotidiens : l’explication de code, l’apprentissage technique et l’aide à la rédaction/traduction.</p>
+        <div class="case-actions">
+          <a class="button button-primary" href="https://hackerboy-gpt.netlify.app" target="_blank" rel="noopener noreferrer">Ouvrir la démo publique <span>↗</span></a>
+          <a class="button button-ghost" href="#captures">Captures &amp; démo <span>↓</span></a>
+          <a class="button button-ghost" href="#architecture">Architecture <span>↓</span></a>
+        </div>
+      </div>
+      <div class="case-cover">
+        <img src="../images/portfolio-ai.jpg" alt="Réseau conversationnel et code lumineux représentant H@CKERBOY GPT" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section class="shell case-layout">
+    <article class="case-main">
+      <section class="case-section" id="presentation">
+        <span class="eyebrow">01 · Présentation du projet</span>
+        <h2>Un prototype public pour maîtriser l’intégration d’API conversationnelles.</h2>
+        <p><strong>H@CKERBOY GPT</strong> est un prototype d’application web conversationnelle déployé publiquement sur Netlify (<a href="https://hackerboy-gpt.netlify.app" target="_blank" rel="noopener noreferrer">hackerboy-gpt.netlify.app</a>). Il a été conçu comme un terrain d’expérimentation concret pour comprendre comment structurer un client web capable d’envoyer des requêtes à une API d’intelligence artificielle, de formater proprement les réponses contenant du code ou du Markdown, et d’offrir une expérience fluide sur smartphone comme sur ordinateur.</p>
+      </section>
+
+      <section class="case-section" id="probleme">
+        <span class="eyebrow">02 · Problème identifié</span>
+        <h2>Passer de la simple consommation d’IA à la compréhension de son intégration web.</h2>
+        <p>Beaucoup d’étudiants et de développeurs débutants utilisent des assistants IA sans savoir comment fonctionnent réellement les échanges HTTP sous-jacents, la gestion de l’historique de conversation, le rendu sécurisé des blocs de code ou les états d’attente et d’erreur réseau. Par ailleurs, sur mobile avec une connexion variable, une interface lourde devient vite frustrante.</p>
+      </section>
+
+      <section class="case-section" id="objectifs">
+        <span class="eyebrow">03 · Objectifs</span>
+        <h2>Construire une interface légère, réactive et orientée usages pédagogiques.</h2>
+        <ul>
+          <li>Créer une interface de discussion épurée permettant de poser des questions de programmation, de demander des explications pas à pas ou de traduire des contenus techniques.</li>
+          <li>Distinguer visuellement le texte explicatif et les extraits de code dans les réponses retournées par l’API.</li>
+          <li>Gérer explicitement les états asynchrones : envoi de la requête, indicateur de génération, erreur réseau ou dépassement de délai.</li>
+          <li>Fournir une expérience installable et adaptée aux écrans mobiles (approche PWA) et la déployer sur une URL publique vérifiable.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="contribution">
+        <span class="eyebrow">04 · Ma contribution personnelle</span>
+        <h2>Conception UX/UI, développement frontend, intégration API et mise en ligne.</h2>
+        <p>J’ai réalisé ce prototype de bout en bout : conception de l’interface conversationnelle responsive, implémentation JavaScript de la logique d’envoi et de réception des messages, formatage des blocs de réponse, configuration progressive web app (PWA) et déploiement sur Netlify.</p>
+      </section>
+
+      <section class="case-section" id="fonctionnalites">
+        <span class="eyebrow">05 · Fonctionnalités développées &amp; état réel</span>
+        <h2>État vérifiable du prototype public et pistes d’évolution.</h2>
+        <div class="case-status-grid">
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-prod">Développé &amp; en ligne</span>
+            <h3>Interface conversationnelle &amp; déploiement Netlify</h3>
+            <ul>
+              <li>Interface de discussion responsive avec zone de saisie, historique de la session courante et distinction utilisateur / assistant.</li>
+              <li>Connexion aux flux d’API IA pour la génération de réponses textuelles et d’extraits de code.</li>
+              <li>Adaptation mobile et configuration Web App déployée sur <code>hackerboy-gpt.netlify.app</code>.</li>
+            </ul>
+          </div>
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-regular">Expérimental</span>
+            <h3>Modèles d’invites &amp; modes d’assistance</h3>
+            <ul>
+              <li>Expérimentation de consignes système orientées explication pédagogique, débogage de code et traduction français / anglais.</li>
+            </ul>
+          </div>
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-explore">Envisagé</span>
+            <h3>Streaming token par token &amp; export</h3>
+            <ul>
+              <li>Affichage progressif par Server-Sent Events (SSE), bouton de copie rapide sur chaque bloc de code et export Markdown d’une conversation.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="architecture">
+        <span class="eyebrow">06 · Architecture technique</span>
+        <h2>Cycle requête-réponse asynchrone et rendu DOM sécurisé.</h2>
+        <ul>
+          <li><strong>Couche interface (HTML5 / CSS3)</strong> : mise en page flexible avec fil de messages déroulant, barre de saisie fixe en bas d’écran et adaptation aux claviers virtuels mobiles.</li>
+          <li><strong>Contrôleur conversationnel (JavaScript ES6+)</strong> : capture des événements de soumission, validation de l’entrée, maintien du tableau de messages en mémoire et déclenchement asynchrone via <code>fetch()</code>.</li>
+          <li><strong>Traitement des réponses &amp; erreurs</strong> : analyse de la charge utile JSON renvoyée par l’API, nettoyage du contenu avant insertion dans le DOM et affichage d’un message explicite en cas d’indisponibilité du service distant.</li>
+          <li><strong>Hébergement &amp; distribution</strong> : déploiement continu sur Netlify avec livraison HTTPS.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="technologies">
+        <span class="eyebrow">07 · Technologies employées</span>
+        <h2>Stack web légère et accessible.</h2>
+        <div class="case-proof-list">
+          <span class="case-proof-item">HTML5 sémantique</span>
+          <span class="case-proof-item">CSS3 Responsive UI</span>
+          <span class="case-proof-item">JavaScript (Fetch API / Async-Await)</span>
+          <span class="case-proof-item">Intégration API IA (JSON / REST)</span>
+          <span class="case-proof-item">Progressive Web App (PWA)</span>
+          <span class="case-proof-item">Netlify (Déploiement HTTPS)</span>
+        </div>
+      </section>
+
+      <section class="case-section" id="captures">
+        <span class="eyebrow">08 · Captures d’écran</span>
+        <h2>Aperçus de l’interface d’accueil et d’une session conversationnelle.</h2>
+        <p>Emplacements prêts à afficher automatiquement les captures dès leur ajout dans <code>media/projects/hackerboy-gpt/screenshots/</code> (clic pour agrandir) :</p>
+        <div class="media-gallery">
+          <figure class="media-slot" data-media-slot="screenshot" data-media-src="media/projects/hackerboy-gpt/screenshots/01-interface.webp" data-media-alt="Écran principal de l’interface H@CKERBOY GPT">
+            <div class="media-slot-frame">
+              <div class="media-slot-placeholder">
+                <span class="media-slot-badge">[ APERÇU DU PROJET ]</span>
+                <strong>Capture d’écran à ajouter</strong>
+                <code>media/projects/hackerboy-gpt/screenshots/01-interface.webp</code>
+              </div>
+            </div>
+            <figcaption class="media-slot-caption"><strong>01 · Interface principale</strong> — Vue d’accueil de H@CKERBOY GPT avec zone d’invite et suggestions d’usages.</figcaption>
+          </figure>
+
+          <figure class="media-slot" data-media-slot="screenshot" data-media-src="media/projects/hackerboy-gpt/screenshots/02-conversation.webp" data-media-alt="Exemple de conversation et d’explication de code dans H@CKERBOY GPT">
+            <div class="media-slot-frame">
+              <div class="media-slot-placeholder">
+                <span class="media-slot-badge">[ APERÇU DU PROJET ]</span>
+                <strong>Capture d’écran à ajouter</strong>
+                <code>media/projects/hackerboy-gpt/screenshots/02-conversation.webp</code>
+              </div>
+            </div>
+            <figcaption class="media-slot-caption"><strong>02 · Fil de conversation</strong> — Échange autour d’un problème de programmation avec réponse structurée.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" id="video">
+        <span class="eyebrow">09 · Démonstration vidéo</span>
+        <h2>Parcours d’utilisation en conditions réelles.</h2>
+        <figure class="media-slot media-slot-video" data-media-slot="video" data-media-src="media/projects/hackerboy-gpt/videos/demo.mp4" data-media-poster="media/projects/hackerboy-gpt/videos/demo-poster.webp" data-media-title="Démonstration vidéo de H@CKERBOY GPT">
+          <div class="media-slot-frame">
+            <div class="media-slot-placeholder">
+              <span class="media-slot-badge">[ LECTEUR VIDÉO ]</span>
+              <strong>Démonstration à ajouter</strong>
+              <code>media/projects/hackerboy-gpt/videos/demo.mp4</code>
+              <small>Aperçu : <code>media/projects/hackerboy-gpt/videos/demo-poster.webp</code> · Lecteur HTML5 à chargement différé</small>
+            </div>
+          </div>
+          <figcaption class="media-slot-caption"><strong>Parcours démontré</strong> — Saisie d’une question technique, état de chargement et affichage de la réponse dans l’interface.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section" id="difficultes">
+        <span class="eyebrow">10 · Difficultés techniques rencontrées</span>
+        <h2>Latence des réponses IA, sécurité d’affichage et ergonomie mobile.</h2>
+        <ul>
+          <li><strong>Temps de réponse variable des modèles</strong> : un appel à une API de génération peut prendre plusieurs secondes, donnant l’impression que l’interface est figée si aucun retour visuel n’est fourni.</li>
+          <li><strong>Formatage du code dans le navigateur</strong> : injecter directement une réponse brute en HTML expose à des erreurs d’affichage ou à des problèmes XSS si les balises ne sont pas échappées.</li>
+          <li><strong>Adaptation à l’écran mobile</strong> : l’ouverture du clavier virtuel réduit fortement la hauteur visible du fil de discussion.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="solutions">
+        <span class="eyebrow">11 · Solutions apportées</span>
+        <h2>Indicateurs d’état explicites, défilement contrôlé et nettoyage des sorties.</h2>
+        <ul>
+          <li><strong>Feedback visuel immédiat</strong> : désactivation temporaire du bouton d’envoi pendant la requête, indicateur d’attente clair et réactivation automatique dans le bloc <code>finally</code>.</li>
+          <li><strong>Échappement et structuration</strong> : traitement sécurisé du texte retourné pour préserver la lisibilité des blocs de code et éviter toute interprétation HTML non désirée.</li>
+          <li><strong>Mise en page adaptative</strong> : gestion souple des hauteurs d’écran et défilement automatique vers le dernier message reçu.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="tests">
+        <span class="eyebrow">12 · Tests et vérifications</span>
+        <h2>Vérification des scénarios d’échange et de la résilience réseau.</h2>
+        <p>Le prototype a été vérifié sur navigateurs desktop et mobiles autour de scénarios concrets : soumission d’invites vides (bloquée côté client), questions contenant des caractères spéciaux ou des balises HTML, comportement lors d’une coupure réseau ou d’une erreur d’API, et lisibilité des réponses longues.</p>
+      </section>
+
+      <section class="case-section" id="resultats">
+        <span class="eyebrow">13 · Résultats réellement obtenus</span>
+        <h2>Une première expérience produit IA accessible en ligne et fondatrice pour la suite.</h2>
+        <p>H@CKERBOY GPT est en ligne sur <a href="https://hackerboy-gpt.netlify.app" target="_blank" rel="noopener noreferrer">hackerboy-gpt.netlify.app</a>. Surtout, les enseignements tirés de ce premier prototype web (limites d’une interface purement navigateur, gestion des quotas d’API et besoin d’outils locaux) ont directement nourri mes travaux suivants sur <strong>HOPE!</strong>, <strong>Fable 5</strong> puis l’agent terminal <strong>ZeroCode</strong>.</p>
+      </section>
+
+      <section class="case-section" id="ameliorations">
+        <span class="eyebrow">14 · Améliorations futures</span>
+        <h2>Pistes d’évolution identifiées.</h2>
+        <ul>
+          <li>Ajout de la coloration syntaxique complète et d’un bouton « Copier le code » sur chaque bloc généré.</li>
+          <li>Sauvegarde locale optionnelle des sessions dans <code>localStorage</code> avec possibilité d’effacement en un clic.</li>
+          <li>Documentation intégrée expliquant aux utilisateurs comment formuler des questions techniques précises.</li>
+        </ul>
+      </section>
+
+      <section class="case-section case-result" id="ressources">
+        <span class="eyebrow">15 · Liens vers les ressources publiques</span>
+        <h2>Accès direct au prototype déployé.</h2>
+        <div class="case-actions">
+          <a class="button button-primary" href="https://hackerboy-gpt.netlify.app" target="_blank" rel="noopener noreferrer">Ouvrir H@CKERBOY GPT (Netlify) <span>↗</span></a>
+          <a class="button button-ghost" href="../cv.html">Voir dans mon CV <span>↗</span></a>
+          <a class="button button-ghost" href="../projects.html">Tous les projets <span>→</span></a>
+        </div>
+      </section>
+    </article>
+
+    <aside class="case-aside">
+      <div class="case-aside-card">
+        <span class="footer-label">Fiche technique</span>
+        <div class="case-proof-list">
+          <span class="case-proof-item">Rôle : Conception &amp; développement</span>
+          <span class="case-proof-item">Statut : Prototype public déployé (Netlify)</span>
+          <span class="case-proof-item">Intégration d’API IA conversationnelle</span>
+          <span class="case-proof-item">Interface responsive Web &amp; PWA</span>
+        </div>
+      </div>
+      <div class="case-aside-card">
+        <span class="footer-label">Technologies</span>
+        <p class="case-stack">JavaScript ES6+ · HTML5 · CSS3 · API IA · PWA · Netlify</p>
+      </div>
+      <div class="case-aside-card">
+        <span class="footer-label">Sommaire de l’étude</span>
+        <nav class="case-toc" aria-label="Sections de l’étude de cas">
+          <a href="#presentation">01. Présentation</a>
+          <a href="#probleme">02. Problème</a>
+          <a href="#objectifs">03. Objectifs</a>
+          <a href="#contribution">04. Contribution</a>
+          <a href="#fonctionnalites">05. Fonctionnalités &amp; état</a>
+          <a href="#architecture">06. Architecture</a>
+          <a href="#captures">08. Captures (2)</a>
+          <a href="#video">09. Vidéo</a>
+          <a href="#difficultes">10–11. Défis &amp; solutions</a>
+          <a href="#tests">12. Vérifications</a>
+          <a href="#resultats">13. Résultats obtenus</a>
+        </nav>
+      </div>
+    </aside>
+  </section>
+
+  <section class="shell case-next">
+    <div><span class="footer-label">Étude de cas suivante</span><h2>HOPE! — Assistant de programmation avec historique et API côté serveur.</h2></div>
+    <a class="button button-primary" href="./hope.html">Lire l’étude HOPE! <span>→</span></a>
+  </section>
 </main>
 
 <footer class="site-footer">
   <div class="shell footer-grid">
     <div>
-      <a class="brand brand-footer" href="../index.html" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
-      <p class="footer-note">Drissa Diarra · H@CKERBOY — développeur web & mobile, IA et cybersécurité. Bamako, Mali.</p>
+      <a class="brand brand-footer" href="../" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
+      <p class="footer-note">Drissa Diarra · H@CKERBOY — développeur web full-stack, outils logiciels, IA et cybersécurité éthique. Bamako, Mali.</p>
     </div>
-    <div class="footer-column"><span class="footer-label">Navigation</span><a href="../index.html#projets">Projets</a><a href="../index.html#expertise">Expertise</a><a href="../index.html#articles">Journal</a><a href="../exploits.html">Exploits</a></div>
-    <div class="footer-column"><span class="footer-label">Me retrouver</span><a href="https://www.linkedin.com/in/drissa-diarra-4171ab430" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/hackerboy-223" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://wa.me/22384122222" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/hacker.boy.223" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://snapchat.com/add/lehackerboyduml" target="_blank" rel="noopener noreferrer">Snapchat</a></div>
+    <div class="footer-column"><span class="footer-label">Navigation</span><a href="../">Accueil</a><a href="../projects.html">Projets</a><a href="../#expertise">Compétences</a><a href="../exploits.html">Distinctions</a><a href="../about.html">À propos</a><a href="../cv.html">CV</a><a href="../lab.html">Laboratoire</a></div>
+    <div class="footer-column"><span class="footer-label">Me retrouver</span><a href="https://www.linkedin.com/in/drissa-diarra-4171ab430" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/hackerboy-223" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://wa.me/22384122222" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/hacker.boy.223" target="_blank" rel="noopener noreferrer">Instagram</a></div>
   </div>
-  <div class="shell footer-bottom"><span>© 2026 H@CKERBOY</span><span>Think. Build. Break. Learn. Repeat.</span></div>
+  <div class="shell footer-bottom"><span>© 2026 Drissa Diarra (H@CKERBOY)</span><span>Think. Build. Break. Learn. Repeat.</span></div>
 </footer>
 
-<script src="../js/site.js?v=11" defer></script>
-<script src="../js/experience.js?v=5" defer></script>
-<script src="../js/immersive.js?v=4" defer></script>
-</body></html>
+<script src="../js/site.js?v=14" defer></script>
+<script src="../js/experience.js?v=8" defer></script>
+<script src="../js/immersive.js?v=5" defer></script>
+</body>
+</html>

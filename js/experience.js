@@ -119,13 +119,17 @@
       header.insertBefore(openerButton, header.querySelector('#theme-toggle'));
 
       const pages = [
-        { name: 'Accueil', detail: 'Retour au début', url: '/', keywords: 'home' },
-        { name: 'ZeroCode', detail: 'Agent de codage terminal · Étude de cas', url: '/projects/zerocode.html', keywords: 'python cli tui agent ia open source' },
-        { name: 'Diamond Block', detail: 'Boutique e-commerce · Étude de cas', url: '/projects/diamond-block.html', keywords: 'nextjs supabase vente ecommerce' },
-        { name: 'Projets', detail: 'Applications, produits et expérimentations', url: '/projects.html', keywords: 'portfolio code developpement' },
-        { name: 'MaliBots Challenge', detail: 'Médaille d’or 2025 · Développement Web', url: '/exploits.html', keywords: 'exploits concours victoire' },
-        { name: 'Expertise', detail: 'Web, IA, cybersécurité et cloud', url: '/#expertise', keywords: 'competences skills' },
-        { name: 'Parcours débutant', detail: 'Huit cours progressifs, ateliers et quiz', url: '/#apprendre', keywords: 'apprendre debutant apprendre bases formations cours html css javascript python' },
+        { name: 'Accueil', detail: 'Espace A — Portfolio professionnel', url: '/', keywords: 'home accueil' },
+        { name: 'ZeroCode', detail: 'Agent de codage terminal Python · Étude de cas (15 sections)', url: '/projects/zerocode.html', keywords: 'python cli tui agent ia open source textual pytest' },
+        { name: 'Diamond Block', detail: 'Plateforme e-commerce Next.js & Supabase · Étude de cas', url: '/projects/diamond-block.html', keywords: 'nextjs supabase vente ecommerce typescript' },
+        { name: 'H@CKERBOY GPT', detail: 'Interface IA web & PWA · Étude de cas', url: '/projects/hackerboy-gpt.html', keywords: 'gpt ia assistant netlify pwa' },
+        { name: 'HOPE!', detail: 'Assistant de programmation & relais API · Étude de cas', url: '/projects/hope.html', keywords: 'hope ia api serverless' },
+        { name: 'Fable 5', detail: 'Interface pour agents de programmation · Étude de cas', url: '/projects/fable-5.html', keywords: 'fable agent workflow' },
+        { name: 'Projets', detail: 'Tous les projets, produits et prototypes documentés', url: '/projects.html', keywords: 'portfolio code developpement' },
+        { name: 'Laboratoire Technique (Espace B)', detail: '8 modules pédagogiques, mini-labs, quiz et 9 articles', url: '/lab.html', keywords: 'laboratoire lab apprendre cours ateliers quiz' },
+        { name: 'MaliBots Challenge 2025', detail: 'Médaille d’or · Développement Web & certificats', url: '/exploits.html', keywords: 'exploits distinctions concours victoire' },
+        { name: 'Compétences techniques', detail: 'Frontend, Backend, Bases de données, Outils & Sécurité', url: '/#expertise', keywords: 'competences skills expertise' },
+        { name: 'Parcours débutant (8 modules)', detail: 'Huit cours progressifs, ateliers et quiz', url: '/lab.html#apprendre', keywords: 'apprendre debutant bases formations cours html css javascript python' },
         { name: 'Cours : Bases informatiques', detail: 'Comprendre matériel, système et réseau', url: '/posts/post1.html', keywords: 'informatique bits octets dns systeme' },
         { name: 'Cours : HTML', detail: 'Créer un contenu sémantique et accessible', url: '/posts/post3.html', keywords: 'balises html site formulaire' },
         { name: 'Cours : CSS', detail: 'Concevoir un responsive élégant', url: '/posts/post4.html', keywords: 'grille flexbox cascade' },
@@ -134,10 +138,10 @@
         { name: 'Cours : Git et publication', detail: 'Versionner et déployer un site', url: '/posts/post7.html', keywords: 'git github pages commits' },
         { name: 'Cours : Éthique numérique', detail: 'Responsabilité et analyse défensive', url: '/posts/post2.html', keywords: 'hacking autorisation ethique' },
         { name: 'Cours : Sécurité Web', detail: 'Défendre une application dès la conception', url: '/posts/post8.html', keywords: 'securite owasp defense' },
-        { name: 'Journal', detail: 'Articles et découvertes techniques', url: '/#articles', keywords: 'blog tutoriels cours' },
-        { name: 'À propos', detail: 'Parcours, formation et vision', url: '/about.html', keywords: 'profil biographie' },
-        { name: 'CV', detail: 'Compétences, formation et projets sélectionnés', url: '/cv.html', keywords: 'curriculum vitae experience compétences recrutement' },
-        { name: 'Contact', detail: 'Liens et réseaux professionnels', url: '/#contact', keywords: 'linkedin whatsapp' },
+        { name: 'À propos', detail: 'Parcours, Lycée Technique de Bamako et vision', url: '/about.html', keywords: 'profil biographie' },
+        { name: 'CV (Page dédiée)', detail: 'Compétences, formation, projets et impression A4', url: '/cv.html', keywords: 'curriculum vitae experience compétences recrutement' },
+        { name: 'Télécharger le CV (PDF A4)', detail: 'Fichier PDF A4 vérifié prêt à télécharger', url: '/cv-drissa-diarra.pdf', keywords: 'pdf cv telecharger download' },
+        { name: 'Contact', detail: 'Liens et réseaux professionnels', url: '/#contact', keywords: 'linkedin whatsapp email' },
         { name: 'GitHub', detail: 'Code et projets publics', url: 'https://github.com/hackerboy-223', keywords: 'repository depot source' }
       ];
       const dialog = document.createElement('dialog');
@@ -279,15 +283,28 @@
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     up.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduced.matches ? 'instant' : 'smooth' }));
+    let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     let raf = false;
+    let shown = false;
+    const measureMax = () => {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    };
     const update = () => {
-      up.classList.toggle('is-visible', window.scrollY > 650);
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
-      arc.style.strokeDashoffset = (circumference * (1 - ratio)).toFixed(2);
+      const y = window.scrollY;
+      const shouldShow = y > 650;
+      if (shouldShow !== shown) {
+        shown = shouldShow;
+        up.classList.toggle('is-visible', shown);
+      }
+      if (shown) {
+        const ratio = Math.min(1, Math.max(0, y / maxScroll));
+        arc.style.strokeDashoffset = (circumference * (1 - ratio)).toFixed(1);
+      }
       raf = false;
     };
     window.addEventListener('scroll', () => { if (raf) return; raf = true; requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', () => { measureMax(); update(); }, { passive: true });
+    window.addEventListener('load', () => { measureMax(); update(); }, { once: true });
     update();
   })();
 
@@ -336,7 +353,7 @@
     });
 
     document.querySelectorAll('.stack-group h3').forEach((title, index) => {
-      addIcon(title, ['code', 'server', 'database', 'git-branch'][index % 4]);
+      addIcon(title, ['code', 'server', 'database', 'git-branch', 'shield'][index % 5]);
     });
 
     document.querySelectorAll('.exploit-badge').forEach(badge => addIcon(badge, 'award'));
@@ -352,6 +369,48 @@
     });
     document.querySelectorAll('.cv-side-card h2').forEach((h2, index) => {
       addIcon(h2, ['layers', 'compass', 'sparkles'][index % 3]);
+    });
+
+    document.querySelectorAll('.case-aside-card .footer-label').forEach((label, index) => {
+      addIcon(label, ['layers', 'cpu', 'compass'][index % 3]);
+    });
+
+    // Wrap <pre><code> inside case studies (.case-main) in macOS-style terminal windows with Copy button
+    document.querySelectorAll('.case-main pre').forEach(pre => {
+      if (pre.closest('.code-window')) return;
+      const code = pre.querySelector('code');
+      if (!code) return;
+      const win = document.createElement('div');
+      win.className = 'code-window';
+      const top = document.createElement('div');
+      top.className = 'code-window-top';
+      const title = document.createElement('span');
+      title.className = 'code-window-title';
+      title.textContent = 'Terminal · Commandes';
+      const copy = document.createElement('button');
+      copy.className = 'code-copy';
+      copy.type = 'button';
+      const setCopyLabel = (iconName, txt) => {
+        const s = document.createElement('span');
+        s.textContent = txt;
+        copy.replaceChildren(makeIcon(iconName), s);
+      };
+      setCopyLabel('copy', 'Copier');
+      copy.setAttribute('aria-label', 'Copier ces commandes');
+      copy.addEventListener('click', async () => {
+        let ok = false;
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(code.textContent || '');
+            ok = true;
+          }
+        } catch (_) {}
+        setCopyLabel(ok ? 'check' : 'copy', ok ? 'Copié' : 'Copie indisponible');
+        window.setTimeout(() => setCopyLabel('copy', 'Copier'), 2000);
+      });
+      top.append(title, copy);
+      pre.parentNode.insertBefore(win, pre);
+      win.append(top, pre);
     });
 
     document.querySelectorAll('.course-objectives h2').forEach(el => addIcon(el, 'target'));
@@ -373,10 +432,10 @@
 
     const order = ['post1', 'post3', 'post4', 'post5', 'post6', 'post7', 'post2', 'post8'];
     const siteNav = document.querySelector('.site-nav');
-    if (siteNav && !siteNav.querySelector('a[href$="#apprendre"]')) {
+    if (siteNav && !siteNav.querySelector('a[href$="#apprendre"]') && !siteNav.querySelector('a[href*="lab.html"]')) {
       const training = document.createElement('a');
-      training.href = '/#apprendre';
-      training.textContent = 'Apprendre';
+      training.href = '/lab.html';
+      training.textContent = 'Laboratoire';
       const articles = [...siteNav.querySelectorAll('a')].find(a => a.getAttribute('href')?.includes('#articles'));
       siteNav.insertBefore(training, articles || null);
     }
@@ -608,22 +667,6 @@
       const cards = [...learning.querySelectorAll('.learning-item[data-learning-item]')];
       const grid = learning.querySelector('.learning-grid');
       if (grid) grid.classList.add('quest-path');
-      const intro = learning.querySelector('.learning-header');
-      if (intro) {
-        const mascot = document.createElement('div');
-        mascot.className = 'quest-companion';
-        mascot.setAttribute('aria-hidden', 'true');
-        const face = document.createElement('div'); face.className = 'quest-companion-face';
-        for (let i = 0; i < 2; i++) { const eye = document.createElement('span'); eye.className = 'quest-eye'; face.append(eye); }
-        const smile = document.createElement('span'); smile.className = 'quest-smile'; face.append(smile);
-        const sparkle = document.createElement('span'); sparkle.className = 'quest-sparkle';
-        sparkle.appendChild(makeIcon('sparkles', '2'));
-        mascot.append(face, sparkle);
-        const bubble = document.createElement('div'); bubble.className = 'quest-companion-bubble';
-        bubble.textContent = 'Ton prochain niveau t’attend !';
-        mascot.append(bubble);
-        intro.append(mascot);
-      }
       cards.forEach((card, index) => {
         const node = document.createElement('span');
         node.className = 'quest-node';
@@ -650,8 +693,6 @@
           if (card === active) card.setAttribute('aria-label', 'Prochaine étape : ' + (card.querySelector('h3')?.textContent || 'cours'));
           else card.removeAttribute('aria-label');
         });
-        const bubble = learning.querySelector('.quest-companion-bubble');
-        if (bubble) bubble.textContent = active ? 'Ta prochaine étape : ' + (active.querySelector('h3')?.textContent || 'apprendre') : 'Parcours terminé ! Bravo';
         const counter = learning.querySelector('[data-learning-count]');
         if (counter) counter.textContent = String(cards.filter(card => done.includes(card.dataset.learningItem)).length) + ' / ' + String(cards.length);
       }
@@ -684,7 +725,7 @@
     const shell = document.createElement('div'); shell.className = 'quest-lesson-shell';
     const meta = document.createElement('div'); meta.className = 'quest-lesson-meta';
     const homeLink = document.createElement('a'); homeLink.className = 'quest-lesson-home';
-    homeLink.href = '../index.html#apprendre'; homeLink.textContent = '← Parcours';
+    homeLink.href = '../lab.html#apprendre'; homeLink.textContent = '← Laboratoire (Parcours)';
     const label = document.createElement('span'); label.className = 'quest-lesson-step-label';
     meta.append(homeLink, label);
     const rail = document.createElement('div'); rail.className = 'quest-lesson-rail';

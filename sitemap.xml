@@ -2,47 +2,52 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hackerboy-223.vercel.app/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
+    <image:image><image:loc>https://hackerboy-223.vercel.app/images/portfolio-hero.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://hackerboy-223.vercel.app/lab.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <image:image><image:loc>https://hackerboy-223.vercel.app/images/portfolio-hero.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://hackerboy-223.vercel.app/cv.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://hackerboy-223.vercel.app/about.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <image:image><image:loc>https://hackerboy-223.vercel.app/images/portfolio-africa-tech.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://hackerboy-223.vercel.app/projects/zerocode.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <image:image><image:loc>https://hackerboy-223.vercel.app/images/portfolio-ai.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://hackerboy-223.vercel.app/projects.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <image:image><image:loc>https://hackerboy-223.vercel.app/images/portfolio-ai.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://hackerboy-223.vercel.app/exploits.html</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://hackerboy-223.vercel.app/exploits.html</loc><lastmod>2026-11-28</lastmod></url>
   <url>
     <loc>https://hackerboy-223.vercel.app/projects/diamond-block.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <image:image><image:loc>https://hackerboy-223.vercel.app/images/diamond-block-product.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://hackerboy-223.vercel.app/projects/hackerboy-gpt.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <image:image><image:loc>https://hackerboy-223.vercel.app/images/portfolio-ai.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://hackerboy-223.vercel.app/projects/hope.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <image:image><image:loc>https://hackerboy-223.vercel.app/images/project-hope.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://hackerboy-223.vercel.app/projects/fable-5.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <image:image><image:loc>https://hackerboy-223.vercel.app/images/project-fable-5.jpg</image:loc></image:image>
   </url>
   <url>

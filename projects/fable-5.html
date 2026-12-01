@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fable 5 — Étude de cas de Drissa Diarra (H@CKERBOY)</title>
-  <meta name="description" content="Étude de cas du projet Fable 5 par Drissa Diarra (H@CKERBOY) : rôle, problème, approche, technologies, preuves et prochaine étape.">
+  <title>Fable 5 — Étude de cas d’interface pour agents de programmation | H@CKERBOY</title>
+  <meta name="description" content="Étude de cas du projet Fable 5 par Drissa Diarra (H@CKERBOY) : interface sombre et responsive explorant les étapes intermédiaires d’un agent de programmation, les messages progressifs et les fonctions serverless.">
   <meta name="author" content="Drissa Diarra (H@CKERBOY)">
   <meta name="google-site-verification" content="PR2fKKHa4FpIDKVB-IGChjsu4pq1GVkNEIyTa2tWZVE">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hackerboy-223.vercel.app/projects/fable-5.html">
   <link rel="alternate" hreflang="fr" href="https://hackerboy-223.vercel.app/projects/fable-5.html">
   <link rel="alternate" hreflang="x-default" href="https://hackerboy-223.vercel.app/projects/fable-5.html">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Fable 5 — Étude de cas de Drissa Diarra (H@CKERBOY)">
-  <meta property="og:description" content="Étude de cas du projet Fable 5 par Drissa Diarra (H@CKERBOY) : rôle, problème, approche, technologies, preuves et prochaine étape.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fable 5 — Interface d’observation pour agents de programmation | H@CKERBOY">
+  <meta property="og:description" content="Rendre lisibles les étapes intermédiaires d’un agent logiciel : messages progressifs, états d’exécution et fonctions serverless.">
   <meta property="og:url" content="https://hackerboy-223.vercel.app/projects/fable-5.html">
   <meta property="og:image" content="https://hackerboy-223.vercel.app/images/project-fable-5.jpg">
   <meta property="og:image:width" content="1600">
@@ -22,61 +22,289 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="H@CKERBOY">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Fable 5 — Étude de cas de Drissa Diarra (H@CKERBOY)">
-  <meta name="twitter:description" content="Étude de cas du projet Fable 5 par Drissa Diarra (H@CKERBOY) : rôle, problème, approche, technologies, preuves et prochaine étape.">
+  <meta name="twitter:title" content="Fable 5 — Étude de cas technique | H@CKERBOY">
+  <meta name="twitter:description" content="Exploration UX et technique autour des agents de programmation et des messages progressifs.">
   <meta name="twitter:image" content="https://hackerboy-223.vercel.app/images/project-fable-5.jpg">
   <meta name="twitter:image:alt" content="Illustration : Fable 5 — Étude de cas de Drissa Diarra (H@CKERBOY)">
-  <meta name="theme-color" content="#07110f">
-
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://hackerboy-223.vercel.app/projects/fable-5.html#project","url":"https://hackerboy-223.vercel.app/projects/fable-5.html","name":"Fable 5 — Étude de cas de Drissa Diarra (H@CKERBOY)","description":"Étude de cas du projet Fable 5 par Drissa Diarra (H@CKERBOY) : rôle, problème, approche, technologies, preuves et prochaine étape.","inLanguage":"fr-FR","image":["https://hackerboy-223.vercel.app/images/project-fable-5.jpg"],"creator":{"@id":"https://hackerboy-223.vercel.app/posts/hackerboy.html#person"},"about":{"@id":"https://hackerboy-223.vercel.app/posts/hackerboy.html#person"}},{"@type":"Person","@id":"https://hackerboy-223.vercel.app/posts/hackerboy.html#person","name":"Drissa Diarra","alternateName":["H@CKERBOY","hackerboy-223"],"url":"https://hackerboy-223.vercel.app/posts/hackerboy.html","description":"Drissa Diarra, connu sous le pseudonyme H@CKERBOY, est un développeur web et mobile malien basé à Bamako. Il crée des projets autour de l’intelligence artificielle et de la cybersécurité éthique.","jobTitle":"Développeur web et mobile","homeLocation":{"@type":"Place","name":"Bamako, Mali"},"sameAs":["https://github.com/hackerboy-223","https://www.linkedin.com/in/drissa-diarra-4171ab430","https://www.instagram.com/hacker.boy.223","https://snapchat.com/add/lehackerboyduml"],"knowsAbout":["Développement web","Développement mobile","Intelligence artificielle","Cybersécurité éthique","Linux et cloud"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://hackerboy-223.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projets","item":"https://hackerboy-223.vercel.app/projects.html"},{"@type":"ListItem","position":3,"name":"Fable 5"}]}]}</script>
+  <meta name="theme-color" content="#080b10">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://hackerboy-223.vercel.app/projects/fable-5.html#project","url":"https://hackerboy-223.vercel.app/projects/fable-5.html","name":"Fable 5 — Étude de cas de Drissa Diarra (H@CKERBOY)","description":"Interface sombre et responsive qui explore les agents de programmation, les messages progressifs et les fonctions serverless.","inLanguage":"fr-FR","image":["https://hackerboy-223.vercel.app/images/project-fable-5.jpg"],"creator":{"@type":"Person","name":"Drissa Diarra","alternateName":"H@CKERBOY","url":"https://hackerboy-223.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://hackerboy-223.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projets","item":"https://hackerboy-223.vercel.app/projects.html"},{"@type":"ListItem","position":3,"name":"Fable 5"}]}]}</script>
   <link rel="icon" href="../images/hack8080.png">
-  
-  
-  
   <link rel="stylesheet" href="../styles/styles.css?v=16">
   <link rel="stylesheet" href="../styles/experience.css?v=1">
-  <link rel="stylesheet" href="../styles/immersive.css?v=3">
-  <link rel="stylesheet" href="../styles/diamond-editorial.css?v=8">
+  <link rel="stylesheet" href="../styles/immersive.css?v=4">
+  <link rel="stylesheet" href="../styles/diamond-editorial.css?v=14">
 </head>
 <body data-page="project">
-
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="../index.html" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
+    <a class="brand" href="../" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
     <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
-      <a href="../index.html#projets">Projets</a>
-      <a href="../index.html#expertise">Expertise</a>
-      <a href="../index.html#exploits">Exploits</a>
-      <a href="../index.html#articles">Journal</a>
-      <a href="../about.html">À propos</a><a href="../cv.html">CV</a>
+      <a href="../">Accueil</a>
+      <a href="../projects.html" aria-current="page">Projets</a>
+      <a href="../#expertise">Compétences</a>
+      <a href="../exploits.html">Distinctions</a>
+      <a href="../about.html">À propos</a>
+      <a href="../cv.html">CV</a>
+      <a href="../lab.html">Laboratoire</a>
+      <a href="../#contact">Contact</a>
     </nav>
     <div class="header-actions">
-      <a class="header-cta" href="../index.html#contact">Me retrouver <span>↗</span></a>
-      <button class="icon-button" id="theme-toggle" type="button" aria-label="Activer le thème clair" title="Changer de thème">☼</button>
+      <a class="header-cta" href="../#contact">Me contacter <span>↗</span></a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Changer de thème">☼</button>
       <button class="menu-button" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <main class="case-study-page">
-  <section class="shell case-hero"><div class="case-kicker"><a href="../projects.html">← Retour aux projets</a><span class="dot"></span><span>Agent de programmation</span></div><div class="case-hero-grid"><div><span class="eyebrow">Étude de cas · Drissa Diarra / H@CKERBOY</span><h1>Fable 5</h1><p class="case-lead">Interface sombre et responsive qui explore les agents de programmation, les messages progressifs et les fonctions serverless.</p><div class="case-actions"><span class="button button-ghost button-disabled" aria-disabled="true">Démo publique à venir</span></div></div><div class="case-cover"><img src="../images/project-fable-5.jpg" alt="Chemins de logique et nœuds d’automatisation représentant Fable 5" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async"></div></div></section>
-  <section class="shell case-layout"><article class="case-main"><section class="case-section"><span class="eyebrow">Contribution</span><h2>Ce que j’ai construit.</h2><p>Conception de l’interface et prototypage d’une expérience autour des agents de programmation.</p></section><section class="case-section"><span class="eyebrow">Le problème</span><h2>Pourquoi ce projet existe.</h2><p>Donner une forme claire aux étapes intermédiaires d’un agent au lieu de réduire l’expérience à une réponse finale.</p></section><section class="case-section"><span class="eyebrow">Approche</span><h2>Comment j’ai travaillé.</h2><p>Utiliser une interface sombre, des messages progressifs et une organisation responsive pour rendre le raisonnement observable.</p></section><section class="case-section case-result"><span class="eyebrow">Résultat actuel</span><h2>Ce que le projet démontre.</h2><p>Un prototype d’interface qui explore la lisibilité des états, des événements et des fonctions serverless dans un parcours d’agent.</p></section></article><aside class="case-aside"><div class="case-aside-card"><span class="footer-label">Preuves visibles</span><div class="case-proof-list"><span class="case-proof-item">Interface responsive</span><span class="case-proof-item">Messages progressifs</span><span class="case-proof-item">Exploration serverless</span></div></div><div class="case-aside-card"><span class="footer-label">Technologies</span><p class="case-stack">HTML · CSS · JavaScript · API</p></div><div class="case-aside-card"><span class="footer-label">Prochaine étape</span><p>Ajouter une étude de cas avec captures et scénario de démonstration.</p></div></aside></section>
-  <section class="shell case-next"><div><span class="footer-label">Continuer l’exploration</span><h2>Voir les autres projets.</h2></div><a class="button button-ghost" href="../projects.html">Retour à la sélection <span>↗</span></a></section>
+  <section class="shell case-hero">
+    <div class="case-kicker"><a href="../projects.html">← Retour aux projets</a><span class="dot"></span><span>Étude de cas 05 · UX d’agents IA · Messages progressifs &amp; Serverless</span></div>
+    <div class="case-hero-grid">
+      <div>
+        <span class="eyebrow">Prototype &amp; laboratoire · Drissa Diarra (H@CKERBOY)</span>
+        <h1>Fable 5</h1>
+        <p class="case-lead">Un prototype d’interface sombre et responsive qui explore comment représenter visuellement les étapes intermédiaires d’un agent de programmation (analyse, planification, exécution d’actions, vérification) au lieu de réduire l’interaction à un simple bloc de réponse finale.</p>
+        <div class="case-actions">
+          <a class="button button-primary" href="#architecture">Explorer l’approche UX <span>↓</span></a>
+          <a class="button button-ghost" href="#captures">Captures &amp; démo <span>↓</span></a>
+          <span class="button button-ghost button-disabled" aria-disabled="true">Prototype de laboratoire</span>
+        </div>
+      </div>
+      <div class="case-cover">
+        <img src="../images/project-fable-5.jpg" alt="Chemins de logique et nœuds d’automatisation représentant Fable 5" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section class="shell case-layout">
+    <article class="case-main">
+      <section class="case-section" id="presentation">
+        <span class="eyebrow">01 · Présentation du projet</span>
+        <h2>Rendre le raisonnement et les étapes d’un agent logiciel observables.</h2>
+        <p><strong>Fable 5</strong> est une étude pratique d’interface et d’architecture menée avant la conception de l’interface TUI de <strong>ZeroCode</strong>. L’idée centrale est qu’un agent de programmation n’est pas un simple chatbot : il enchaîne des étapes (lecture du problème, découpage en sous-tâches, génération ou modification, contrôle du résultat). Fable 5 explore comment présenter ces messages progressifs dans une interface claire, lisible sur ordinateur comme sur mobile.</p>
+      </section>
+
+      <section class="case-section" id="probleme">
+        <span class="eyebrow">02 · Problème identifié</span>
+        <h2>L’effet « boîte noire » des interfaces conversationnelles classiques.</h2>
+        <p>Lorsqu’un système automatisé exécute une tâche complexe en plusieurs étapes, une interface qui se contente d’afficher un spinner d’attente puis un bloc final ne permet pas au développeur de comprendre ce qui a été vérifié, à quelle étape une erreur s’est produite, ni pourquoi une décision technique a été prise.</p>
+      </section>
+
+      <section class="case-section" id="objectifs">
+        <span class="eyebrow">03 · Objectifs</span>
+        <h2>Décomposer un flux d’agent en événements visuels distincts.</h2>
+        <ul>
+          <li>Représenter chaque étape d’un flux d’agent sous forme d’événement horodaté ou d’état progressif (en attente, en cours, terminé, erreur).</li>
+          <li>Concevoir une interface sombre à contraste maîtrisé qui hiérarchise les journaux d’actions intermédiaires et la synthèse finale.</li>
+          <li>Tester la communication entre une interface frontale et des fonctions serverless chargées d’orchestrer les étapes.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="contribution">
+        <span class="eyebrow">04 · Ma contribution personnelle</span>
+        <h2>Design d’interface, modélisation des événements et prototypage JavaScript.</h2>
+        <p>J’ai conçu le système visuel de Fable 5, développé le moteur d’affichage des messages progressifs en HTML/CSS/JavaScript et expérimenté le découpage des réponses d’API en étapes structurées via des fonctions serverless.</p>
+      </section>
+
+      <section class="case-section" id="fonctionnalites">
+        <span class="eyebrow">05 · Fonctionnalités développées &amp; état réel</span>
+        <h2>Ce qui a été prototypé et ce que ce travail a permis.</h2>
+        <div class="case-status-grid">
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-prod">Prototypé</span>
+            <h3>Journal d’étapes progressives &amp; UI</h3>
+            <ul>
+              <li>Interface sombre et responsive mettant en scène la chronologie des actions d’un agent (analyse, exécution, synthèse).</li>
+              <li>Composants d’état visuels distinguant les étapes actives, validées ou interrompues.</li>
+              <li>Intégration avec des points d’entrée serverless pour simuler et exécuter des séquences de tâches.</li>
+            </ul>
+          </div>
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-regular">Transféré vers ZeroCode</span>
+            <h3>Patron UX de suivi d’outils</h3>
+            <ul>
+              <li>Les principes d’affichage progressif des étapes testés dans Fable 5 ont directement servi de modèle au panneau d’outils et de statuts de la TUI Textual de <strong>ZeroCode</strong>.</li>
+            </ul>
+          </div>
+          <div class="case-status-card">
+            <span class="skill-level-badge skill-level-explore">Envisagé</span>
+            <h3>Simulateur interactif dans le navigateur</h3>
+            <ul>
+              <li>Publication d’un mode de démonstration autonome permettant de rejouer un workflow d’agent étape par étape dans le navigateur.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="architecture">
+        <span class="eyebrow">06 · Architecture technique</span>
+        <h2>Modèle orienté événements entre la vue et le contrôleur de workflow.</h2>
+        <ul>
+          <li><strong>Modèle d’événement d’étape</strong> : chaque action de l’agent est représentée par un objet structuré (identifiant d’étape, type d’action, statut, détail technique et résultat).</li>
+          <li><strong>Rendu progressif DOM</strong> : mise à jour incrémentale de la liste d’étapes sans recharger l’ensemble du fil, avec repli automatique des détails intermédiaires une fois l’étape validée.</li>
+          <li><strong>Orchestration Serverless</strong> : découpage des requêtes pour séparer l’intention initiale, les étapes de traitement et la réponse synthétique.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="technologies">
+        <span class="eyebrow">07 · Technologies employées</span>
+        <h2>Fondations web natives et orchestration API.</h2>
+        <div class="case-proof-list">
+          <span class="case-proof-item">HTML5 sémantique</span>
+          <span class="case-proof-item">CSS3 (Grid, Flexbox, animations d’état)</span>
+          <span class="case-proof-item">JavaScript ES6+ (Flux asynchrones)</span>
+          <span class="case-proof-item">Serverless Functions &amp; API JSON</span>
+        </div>
+      </section>
+
+      <section class="case-section" id="captures">
+        <span class="eyebrow">08 · Captures d’écran</span>
+        <h2>Vues de l’interface et du suivi d’un workflow d’agent.</h2>
+        <p>Emplacements prêts à afficher automatiquement les captures dès leur ajout dans <code>media/projects/fable-5/screenshots/</code> (clic pour agrandir) :</p>
+        <div class="media-gallery">
+          <figure class="media-slot" data-media-slot="screenshot" data-media-src="media/projects/fable-5/screenshots/01-interface.webp" data-media-alt="Vue d’ensemble de l’interface sombre de Fable 5">
+            <div class="media-slot-frame">
+              <div class="media-slot-placeholder">
+                <span class="media-slot-badge">[ APERÇU DU PROJET ]</span>
+                <strong>Capture d’écran à ajouter</strong>
+                <code>media/projects/fable-5/screenshots/01-interface.webp</code>
+              </div>
+            </div>
+            <figcaption class="media-slot-caption"><strong>01 · Interface Fable 5</strong> — Organisation de l’espace de travail avec panneau de commandes et fil d’exécution.</figcaption>
+          </figure>
+
+          <figure class="media-slot" data-media-slot="screenshot" data-media-src="media/projects/fable-5/screenshots/02-workflow.webp" data-media-alt="Affichage des messages progressifs et des étapes d’un agent dans Fable 5">
+            <div class="media-slot-frame">
+              <div class="media-slot-placeholder">
+                <span class="media-slot-badge">[ APERÇU DU PROJET ]</span>
+                <strong>Capture d’écran à ajouter</strong>
+                <code>media/projects/fable-5/screenshots/02-workflow.webp</code>
+              </div>
+            </div>
+            <figcaption class="media-slot-caption"><strong>02 · Messages progressifs</strong> — Visualisation étape par étape du raisonnement et des appels d’un agent.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" id="video">
+        <span class="eyebrow">09 · Démonstration vidéo</span>
+        <h2>Exécution d’un workflow progressif.</h2>
+        <figure class="media-slot media-slot-video" data-media-slot="video" data-media-src="media/projects/fable-5/videos/demo.mp4" data-media-poster="media/projects/fable-5/videos/demo-poster.webp" data-media-title="Démonstration vidéo de Fable 5">
+          <div class="media-slot-frame">
+            <div class="media-slot-placeholder">
+              <span class="media-slot-badge">[ LECTEUR VIDÉO ]</span>
+              <strong>Démonstration à ajouter</strong>
+              <code>media/projects/fable-5/videos/demo.mp4</code>
+              <small>Aperçu : <code>media/projects/fable-5/videos/demo-poster.webp</code> · Lecteur HTML5 à chargement différé</small>
+            </div>
+          </div>
+          <figcaption class="media-slot-caption"><strong>Parcours démontré</strong> — Déclenchement d’une tâche, affichage séquentiel des étapes intermédiaires et restitution du résultat.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section" id="difficultes">
+        <span class="eyebrow">10 · Difficultés techniques rencontrées</span>
+        <h2>Éviter la surcharge visuelle lorsque les étapes se multiplient.</h2>
+        <ul>
+          <li><strong>Bruit visuel</strong> : afficher toutes les traces intermédiaires au même niveau que la réponse finale noie l’information essentielle.</li>
+          <li><strong>Transitions d’état sur petits écrans</strong> : conserver une lecture claire d’un pipeline multi-étapes sur un écran mobile de 360px de large.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="solutions">
+        <span class="eyebrow">11 · Solutions apportées</span>
+        <h2>Hiérarchie typographique stricte et étapes repliables.</h2>
+        <ul>
+          <li><strong>Condensation des étapes terminées</strong> : une étape en cours affiche son détail actif, puis se condense en une ligne de statut discrète dès qu’elle est validée.</li>
+          <li><strong>Grille responsive fluide</strong> : empilement vertical propre sur mobile sans débordement horizontal des blocs de trace.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="tests">
+        <span class="eyebrow">12 · Tests et vérifications</span>
+        <h2>Vérification de la lisibilité, du responsive et des états d’interruption.</h2>
+        <p>Le prototype a été testé sur différentes tailles d’écran (mobile et desktop) en simulant des séquences courtes (2–3 étapes), des séquences longues et des interruptions à mi-parcours pour vérifier que l’étape en échec reste immédiatement identifiable.</p>
+      </section>
+
+      <section class="case-section" id="resultats">
+        <span class="eyebrow">13 · Résultats réellement obtenus</span>
+        <h2>Le chaînon direct entre mes interfaces web et l’agent terminal ZeroCode.</h2>
+        <p>Fable 5 a validé une conviction d’ingénierie essentielle : un bon outil d’assistance au développement doit montrer ce qu’il fait en temps réel et demander confirmation avant les actions critiques. C’est directement à partir de ce prototype que j’ai défini l’expérience utilisateur de <strong>ZeroCode</strong>.</p>
+      </section>
+
+      <section class="case-section" id="ameliorations">
+        <span class="eyebrow">14 · Améliorations futures</span>
+        <h2>Évolutions prévues.</h2>
+        <ul>
+          <li>Intégration d’un lecteur de traces JSON permettant de visualiser dans le navigateur une session exportée depuis <code>zerocode --json</code>.</li>
+          <li>Ajout des captures d’écran et de la vidéo de démonstration dans <code>media/projects/fable-5/</code>.</li>
+        </ul>
+      </section>
+
+      <section class="case-section case-result" id="ressources">
+        <span class="eyebrow">15 · Liens vers les ressources publiques</span>
+        <h2>Continuer l’exploration des projets.</h2>
+        <div class="case-actions">
+          <a class="button button-primary" href="./zerocode.html">Découvrir ZeroCode (Python CLI/TUI) <span>→</span></a>
+          <a class="button button-ghost" href="./diamond-block.html">Découvrir Diamond Block <span>→</span></a>
+          <a class="button button-ghost" href="../projects.html">Tous les projets <span>→</span></a>
+        </div>
+      </section>
+    </article>
+
+    <aside class="case-aside">
+      <div class="case-aside-card">
+        <span class="footer-label">Fiche technique</span>
+        <div class="case-proof-list">
+          <span class="case-proof-item">Rôle : Conception UX &amp; prototypage</span>
+          <span class="case-proof-item">Statut : Prototype de laboratoire</span>
+          <span class="case-proof-item">Messages progressifs &amp; états d’agent</span>
+          <span class="case-proof-item">Base conceptuelle de l’UI ZeroCode</span>
+        </div>
+      </div>
+      <div class="case-aside-card">
+        <span class="footer-label">Technologies</span>
+        <p class="case-stack">HTML5 · CSS3 · JavaScript ES6+ · Serverless · REST API</p>
+      </div>
+      <div class="case-aside-card">
+        <span class="footer-label">Sommaire de l’étude</span>
+        <nav class="case-toc" aria-label="Sections de l’étude de cas">
+          <a href="#presentation">01. Présentation</a>
+          <a href="#probleme">02. Problème</a>
+          <a href="#objectifs">03. Objectifs</a>
+          <a href="#contribution">04. Contribution</a>
+          <a href="#fonctionnalites">05. Fonctionnalités &amp; état</a>
+          <a href="#architecture">06. Architecture</a>
+          <a href="#captures">08. Captures (2)</a>
+          <a href="#video">09. Vidéo</a>
+          <a href="#difficultes">10–11. Défis &amp; solutions</a>
+          <a href="#tests">12. Vérifications</a>
+          <a href="#resultats">13. Résultats obtenus</a>
+        </nav>
+      </div>
+    </aside>
+  </section>
+
+  <section class="shell case-next">
+    <div><span class="footer-label">Boucler la visite des projets</span><h2>Revenir à l’étude de cas principale : ZeroCode.</h2></div>
+    <a class="button button-primary" href="./zerocode.html">Lire l’étude ZeroCode <span>→</span></a>
+  </section>
 </main>
 
 <footer class="site-footer">
   <div class="shell footer-grid">
     <div>
-      <a class="brand brand-footer" href="../index.html" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
-      <p class="footer-note">Drissa Diarra · H@CKERBOY — développeur web & mobile, IA et cybersécurité. Bamako, Mali.</p>
+      <a class="brand brand-footer" href="../" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="../images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
+      <p class="footer-note">Drissa Diarra · H@CKERBOY — développeur web full-stack, outils logiciels, IA et cybersécurité éthique. Bamako, Mali.</p>
     </div>
-    <div class="footer-column"><span class="footer-label">Navigation</span><a href="../index.html#projets">Projets</a><a href="../index.html#expertise">Expertise</a><a href="../index.html#articles">Journal</a><a href="../exploits.html">Exploits</a></div>
-    <div class="footer-column"><span class="footer-label">Me retrouver</span><a href="https://www.linkedin.com/in/drissa-diarra-4171ab430" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/hackerboy-223" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://wa.me/22384122222" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/hacker.boy.223" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://snapchat.com/add/lehackerboyduml" target="_blank" rel="noopener noreferrer">Snapchat</a></div>
+    <div class="footer-column"><span class="footer-label">Navigation</span><a href="../">Accueil</a><a href="../projects.html">Projets</a><a href="../#expertise">Compétences</a><a href="../exploits.html">Distinctions</a><a href="../about.html">À propos</a><a href="../cv.html">CV</a><a href="../lab.html">Laboratoire</a></div>
+    <div class="footer-column"><span class="footer-label">Me retrouver</span><a href="https://www.linkedin.com/in/drissa-diarra-4171ab430" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/hackerboy-223" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://wa.me/22384122222" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/hacker.boy.223" target="_blank" rel="noopener noreferrer">Instagram</a></div>
   </div>
-  <div class="shell footer-bottom"><span>© 2026 H@CKERBOY</span><span>Think. Build. Break. Learn. Repeat.</span></div>
+  <div class="shell footer-bottom"><span>© 2026 Drissa Diarra (H@CKERBOY)</span><span>Think. Build. Break. Learn. Repeat.</span></div>
 </footer>
 
-<script src="../js/site.js?v=11" defer></script>
-<script src="../js/experience.js?v=5" defer></script>
-<script src="../js/immersive.js?v=4" defer></script>
-</body></html>
+<script src="../js/site.js?v=14" defer></script>
+<script src="../js/experience.js?v=8" defer></script>
+<script src="../js/immersive.js?v=5" defer></script>
+</body>
+</html>
