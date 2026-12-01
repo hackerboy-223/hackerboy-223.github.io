@@ -681,3 +681,9 @@ button { font: inherit; }
   .article-content p,.article-content li { font-size:.9rem; }
   .article-end { align-items:flex-start; flex-direction:column; }
 }
+
+/* Consistent line icons across navigation cards and contact links. */
+.directory-icon,.contact-card-icon { display:grid; place-items:center; }
+.directory-icon svg,.contact-card-icon svg { display:block; width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+.directory-icon { width:30px; height:30px; }
+.contact-card-icon svg { width:20px; height:20px; }
