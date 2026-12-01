@@ -94,7 +94,7 @@
       [/zero.?code|terminal|python|cli|tui/, 'terminal'],
       [/diamond|boutique|e.?commerce|catalogue|vente|shopping/, 'shopping-bag'],
       [/fable|workflow|etapes|processus/, 'layers'],
-      [/hackerboy gpt|hope!?|assistant|intelligence artificielle|ia|agent/, 'brain'],
+      [/gpt|hope!?|assistant|intelligence artificielle|ia|agent/, 'brain'],
       [/distinction|medaille|award|certificat|palmares|recompense/, 'award'],
       [/formation|education|lycee|cours|apprentissage|genie electronique/, 'graduation'],
       [/securite|cyber|protection|defensif/, 'shield'],
