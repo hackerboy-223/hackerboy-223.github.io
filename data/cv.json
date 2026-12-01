@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-01",
   "identity": {
     "fullName": "Drissa Diarra",
     "handle": "H@CKERBOY",
@@ -28,24 +28,60 @@
   ],
   "skills": {
     "frontend": [
-      { "name": "HTML5 sémantique & Accessibilité", "level": "Utilisé en projet" },
-      { "name": "CSS3, Responsive Design & Design Systems", "level": "Utilisé en projet" },
-      { "name": "JavaScript (ES6+, DOM, Fetch API)", "level": "Utilisé en projet" },
-      { "name": "TypeScript, React & Next.js", "level": "Pratique régulière" }
+      {
+        "name": "HTML5 sémantique & Accessibilité",
+        "level": "Utilisé en projet"
+      },
+      {
+        "name": "CSS3, Responsive Design & Design Systems",
+        "level": "Utilisé en projet"
+      },
+      {
+        "name": "JavaScript (ES6+, DOM, Fetch API)",
+        "level": "Utilisé en projet"
+      },
+      {
+        "name": "TypeScript, React & Next.js",
+        "level": "Pratique régulière"
+      }
     ],
     "backend": [
-      { "name": "Python 3.10+ (CLI, TUI Textual, AST, pytest)", "level": "Utilisé en projet" },
-      { "name": "Conception & consommation d’API REST / JSON", "level": "Utilisé en projet" },
-      { "name": "PHP & Laravel", "level": "Pratique régulière" }
+      {
+        "name": "Python 3.10+ (CLI, TUI Textual, AST, pytest)",
+        "level": "Utilisé en projet"
+      },
+      {
+        "name": "Conception & consommation d’API REST / JSON",
+        "level": "Utilisé en projet"
+      },
+      {
+        "name": "PHP & Laravel",
+        "level": "Pratique régulière"
+      }
     ],
     "dataAndCloud": [
-      { "name": "PostgreSQL & Supabase", "level": "Utilisé en projet" },
-      { "name": "Git & GitHub", "level": "Utilisé en projet" },
-      { "name": "Linux, Vercel, Netlify & Render", "level": "Utilisé en projet" }
+      {
+        "name": "PostgreSQL & Supabase",
+        "level": "Utilisé en projet"
+      },
+      {
+        "name": "Git & GitHub",
+        "level": "Utilisé en projet"
+      },
+      {
+        "name": "Linux, Vercel, Netlify & Render",
+        "level": "Utilisé en projet"
+      }
     ],
     "specialized": [
-      { "name": "Intégration d’API IA & orchestration d’agents CLI", "level": "Utilisé en projet" },
-      { "name": "Cybersécurité éthique & bonnes pratiques OWASP", "level": "En approfondissement" }
+      {
+        "name": "Intégration d’API IA & orchestration d’agents CLI",
+        "level": "Utilisé en projet"
+      },
+      {
+        "name": "Cybersécurité éthique & bonnes pratiques OWASP",
+        "level": "En approfondissement"
+      }
     ]
   },
   "projects": [
@@ -54,7 +90,14 @@
       "category": "Outil développeur · Python CLI / TUI",
       "status": "Version 1.0.0 · Open source (MIT)",
       "role": "Créateur & développeur unique",
-      "technologies": ["Python 3.10+", "Textual", "Rich", "httpx", "pytest", "Ruff"],
+      "technologies": [
+        "Python 3.10+",
+        "Textual",
+        "Rich",
+        "httpx",
+        "pytest",
+        "Ruff"
+      ],
       "summary": "Agent de programmation autonome pour le terminal avec 18 outils intégrés, routage multi-fournisseurs, contrôle explicite des permissions, checkpoints /undo, diagnostics AST et 17 modules de tests pytest.",
       "repoUrl": "https://github.com/hackerboy-223/zerocode",
       "caseStudyUrl": "https://hackerboy-223.vercel.app/projects/zerocode.html"
@@ -64,7 +107,13 @@
       "category": "Plateforme e-commerce · Mobile-first",
       "status": "En production sur Vercel",
       "role": "Conception, développement full-stack & déploiement",
-      "technologies": ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Vercel"],
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "Vercel"
+      ],
       "summary": "Boutique en ligne pensée pour le marché ouest-africain avec catalogue dynamique, fiches produits, conversion directe via WhatsApp et fondation multi-vendeurs.",
       "liveUrl": "https://drissa-fashion.vercel.app/",
       "caseStudyUrl": "https://hackerboy-223.vercel.app/projects/diamond-block.html"
@@ -74,7 +123,14 @@
       "category": "Interface IA & PWA",
       "status": "Prototype public déployé sur Netlify",
       "role": "Conception UX/UI, intégration API & déploiement",
-      "technologies": ["JavaScript", "HTML5", "CSS3", "API IA", "PWA", "Netlify"],
+      "technologies": [
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "API IA",
+        "PWA",
+        "Netlify"
+      ],
       "summary": "Interface conversationnelle web et PWA dédiée à l’assistance au code, à la traduction technique et à l’expérimentation pédagogique autour des API d’IA.",
       "liveUrl": "https://hackerboy-gpt.netlify.app",
       "caseStudyUrl": "https://hackerboy-223.vercel.app/projects/hackerboy-gpt.html"
@@ -84,7 +140,13 @@
       "category": "Prototypes de laboratoire IA",
       "status": "Prototypes documentés",
       "role": "Conception & prototypage",
-      "technologies": ["JavaScript", "HTML5", "CSS3", "Serverless Functions", "REST API"],
+      "technologies": [
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Serverless Functions",
+        "REST API"
+      ],
       "summary": "Deux prototypes explorant le relais d’API IA côté serveur (zéro secret exposé au client), la continuité de l’historique et l’affichage progressif des étapes d’un agent.",
       "caseStudyUrl": "https://hackerboy-223.vercel.app/projects/hope.html"
     }
@@ -95,26 +157,41 @@
       "event": "MaliBots Challenge 2025",
       "date": "Septembre 2025",
       "location": "Bamako, Mali",
-      "proofUrl": "https://hackerboy-223.vercel.app/exploits.html"
+      "proofUrl": "https://hackerboy-223.vercel.app/certifications.html"
     }
   ],
   "certificates": [
     {
-      "title": "Certificat d’honneur — 1re place Développement Web",
-      "issuer": "MaliBots Challenge 2025 (RobotsMali)",
+      "title": "Certificat de reconnaissance — Médaille d’or, catégorie Développement Web",
+      "issuer": "MaliBots Challenge 2025 · DjoniFab × Université Bazo",
       "year": "2025",
-      "file": "images/certificate-honor-malibots-2025.jpg"
+      "file": "images/exploits/malibots-medaille-or.jpg"
     },
     {
-      "title": "Attestation de réussite — Formation Informatique & Électronique",
-      "issuer": "Programme de formation MaliBots / RobotsMali",
+      "title": "Certificat de classement — Parmi les trois premiers",
+      "issuer": "MaliBots Challenge 2025 · DjoniFab × Université Bazo",
       "year": "2025",
-      "file": "images/certificate-training-2025.jpg"
+      "file": "images/exploits/malibots-top-3.jpg"
+    },
+    {
+      "title": "Attestation de participation — Catégorie Développement Web",
+      "issuer": "MaliBots Challenge 2025 · DjoniFab × Université Bazo",
+      "year": "2025",
+      "file": "images/exploits/malibots-participation.jpg"
     }
   ],
   "languages": [
-    { "language": "Français", "proficiency": "Langue d’études, de rédaction technique et de travail" },
-    { "language": "Bambara", "proficiency": "Langue maternelle" },
-    { "language": "Anglais", "proficiency": "Lecture de documentation technique, code source et outils CLI" }
+    {
+      "language": "Français",
+      "proficiency": "Langue d’études, de rédaction technique et de travail"
+    },
+    {
+      "language": "Bambara",
+      "proficiency": "Langue maternelle"
+    },
+    {
+      "language": "Anglais",
+      "proficiency": "Lecture de documentation technique, code source et outils CLI"
+    }
   ]
 }

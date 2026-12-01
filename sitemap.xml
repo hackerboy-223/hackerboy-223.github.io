@@ -29,7 +29,6 @@
     <lastmod>2026-11-28</lastmod>
     <image:image><image:loc>https://hackerboy-223.vercel.app/images/portfolio-ai.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://hackerboy-223.vercel.app/exploits.html</loc><lastmod>2026-11-28</lastmod></url>
   <url>
     <loc>https://hackerboy-223.vercel.app/projects/diamond-block.html</loc>
     <lastmod>2026-11-28</lastmod>
@@ -87,4 +86,7 @@
     <loc>https://hackerboy-223.vercel.app/posts/post8.html</loc><lastmod>2026-11-09</lastmod>
     <image:image><image:loc>https://hackerboy-223.vercel.app/images/hacker.webp</image:loc></image:image>
   </url>
+  <url><loc>https://hackerboy-223.vercel.app/competences.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://hackerboy-223.vercel.app/certifications.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://hackerboy-223.vercel.app/contact.html</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>
