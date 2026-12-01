@@ -1,254 +1,62 @@
 <!doctype html>
-<html lang="fr" data-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projets de H@CKERBOY — Web, IA, e-commerce et logiciels</title>
-  <meta name="description" content="Découvrez les projets de H@CKERBOY : applications web, e-commerce, assistants IA et expérimentations logicielles, dont Diamond Block.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://hackerboy-223.vercel.app/projects.html">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Projets de H@CKERBOY — Web, IA, e-commerce et logiciels">
-  <meta property="og:description" content="Applications web, e-commerce, assistants IA et expérimentations logicielles de H@CKERBOY.">
-  <meta property="og:url" content="https://hackerboy-223.vercel.app/projects.html">
-  <meta property="og:image" content="https://hackerboy-223.vercel.app/images/portfolio-ai.jpg">
-  <meta property="og:image:width" content="1600">
-  <meta property="og:image:height" content="1200">
-  <meta property="og:image:alt" content="Illustration des projets d’intelligence artificielle de H@CKERBOY">
-  <meta name="twitter:image" content="https://hackerboy-223.vercel.app/images/portfolio-ai.jpg">
-  <meta name="twitter:image:alt" content="Illustration des projets d’intelligence artificielle de H@CKERBOY">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:site_name" content="H@CKERBOY">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#07110f">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://hackerboy-223.vercel.app/projects.html#webpage","url":"https://hackerboy-223.vercel.app/projects.html","name":"Projets de H@CKERBOY","description":"Portfolio de projets web, e-commerce, IA et logiciels.","inLanguage":"fr-FR","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://hackerboy-223.vercel.app/projects/zerocode.html","name":"ZeroCode"},{"@type":"ListItem","position":2,"url":"https://hackerboy-223.vercel.app/projects/diamond-block.html","name":"Diamond Block"},{"@type":"ListItem","position":3,"url":"https://hackerboy-223.vercel.app/projects/hackerboy-gpt.html","name":"H@CKERBOY GPT"},{"@type":"ListItem","position":4,"url":"https://hackerboy-223.vercel.app/projects/hope.html","name":"HOPE!"},{"@type":"ListItem","position":5,"url":"https://hackerboy-223.vercel.app/projects/fable-5.html","name":"Fable 5"}]}}</script>
-  <link rel="icon" href="images/hack8080.png">
-  
-  
-  
-  <link rel="stylesheet" href="styles/styles.css?v=17">
-  <style>
-    .smart-finder{margin:0 auto 34px;padding:clamp(22px,4vw,38px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,var(--surface),var(--bg-soft));box-shadow:var(--shadow);position:relative;overflow:hidden}
-    .smart-finder::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-120px;background:radial-gradient(circle,rgba(115,246,197,.13),transparent 68%);pointer-events:none}
-    .smart-finder-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(340px,1.15fr);gap:32px;align-items:end;position:relative;z-index:1}
-    .smart-finder h2{margin:10px 0 10px;font-size:clamp(1.7rem,3vw,3rem);letter-spacing:-.055em;line-height:1.06}
-    .smart-finder p{margin:0;color:var(--muted)}
-    .smart-query{display:flex;gap:8px;padding:7px;border:1px solid var(--line-strong);border-radius:14px;background:var(--bg);transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
-    .smart-query:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(115,246,197,.08)}
-    .smart-query input{min-width:0;flex:1;padding:9px 11px;border:0;outline:0;background:transparent;color:var(--text)}
-    .smart-query button{border:0;border-radius:10px;padding:0 16px;background:var(--accent);color:#071012;font-weight:800;cursor:pointer}
-    .smart-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-    .smart-chip{border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:transparent;color:var(--muted);font-size:.72rem;cursor:pointer;transition:.18s var(--ease)}
-    .smart-chip:hover,.smart-chip.is-active{border-color:var(--accent);color:var(--accent);background:rgba(115,246,197,.06)}
-    .smart-answer{min-height:24px;margin-top:14px;color:var(--muted);font-size:.8rem;line-height:1.6}
-    .smart-answer a{color:var(--accent);font-weight:700;text-decoration:none}
-    .project-card{transition:opacity .28s var(--ease),transform .28s var(--ease),border-color .28s var(--ease),box-shadow .28s var(--ease)}
-    .project-card.smart-muted{opacity:.32;transform:scale(.985)}
-    .project-card.smart-top{border-color:var(--accent);box-shadow:0 20px 55px rgba(0,0,0,.18),0 0 0 1px rgba(115,246,197,.08)}
-    @media(max-width:820px){.smart-finder-grid{grid-template-columns:1fr}.smart-query{flex-wrap:wrap}.smart-query button{min-height:42px}.smart-query input{min-height:42px;flex-basis:70%}}
-  </style>
-  <link rel="stylesheet" href="styles/experience.css?v=1">
-  <link rel="stylesheet" href="styles/immersive.css?v=5">
-  <link rel="stylesheet" href="styles/diamond-editorial.css?v=14">
-  <link rel="stylesheet" href="styles/brand-polish.css?v=1">
-</head>
-<body data-page="projects">
-<header class="site-header">
-  <div class="shell header-inner">
-    <a class="brand" href="./" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a>
-    <nav class="site-nav" id="site-nav" aria-label="Navigation principale"><a href="./">Accueil</a><a href="./projects.html" aria-current="page">Projets</a><a href="./#expertise">Compétences</a><a href="./exploits.html">Distinctions</a><a href="./about.html">À propos</a><a href="./cv.html">CV</a><a href="./lab.html">Laboratoire</a><a href="./#contact">Contact</a></nav>
-    <div class="header-actions"><a class="header-cta" href="./#contact">Me contacter <span>↗</span></a><button class="icon-button" id="theme-toggle" type="button" aria-label="Changer de thème">☼</button><button class="menu-button" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button></div>
-  </div>
-</header>
-<main class="projects-page">
-  <section class="shell page-intro portfolio-page-intro"><div class="eyebrow"><span class="status-dot"></span> Portfolio de travaux</div><h1>Des projets conçus et réalisés <em>de bout en bout</em>.</h1><p>Applications web, outils de développement et prototypes. Chaque étude de cas présente mon rôle, les choix techniques et l’état actuel du projet.</p></section>
-
-  <section class="shell smart-finder" aria-labelledby="smart-finder-title">
-    <div class="smart-finder-grid">
-      <div>
-        <span class="eyebrow">Navigation intelligente · locale</span>
-        <h2 id="smart-finder-title">Choisissez un projet à découvrir.</h2>
-        <p>Filtrez les projets par domaine ou saisissez un mot-clé. La recherche s’effectue directement dans votre navigateur.</p>
-      </div>
-      <div>
-        <form class="smart-query" id="smart-project-form">
-          <input id="smart-project-query" type="search" maxlength="160" autocomplete="off" placeholder="Ex. boutique en ligne, Python, interface web, IA…" aria-label="Décrire le type de projet recherché">
-          <button type="submit">Trouver</button>
-        </form>
-        <div class="smart-chips" aria-label="Intentions rapides">
-          <button class="smart-chip" type="button" data-smart-intent="je recrute un développeur web">Je recrute</button>
-          <button class="smart-chip" type="button" data-smart-intent="e-commerce production seo ux">E-commerce</button>
-          <button class="smart-chip" type="button" data-smart-intent="intelligence artificielle assistant api">IA</button>
-          <button class="smart-chip" type="button" data-smart-intent="frontend interface responsive javascript">Frontend</button>
-          <button class="smart-chip" type="button" data-smart-intent="projet deploye production public">Production</button>
-        </div>
-        <div class="smart-answer" id="smart-project-answer" role="status" aria-live="polite">Choisissez un domaine ou saisissez un mot-clé pour afficher les projets les plus pertinents.</div>
-      </div>
+<html lang="fr" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projets — Drissa Diarra (H@CKERBOY)</title><meta name="description" content="Applications web, outils de développement et prototypes conçus par Drissa Diarra, développeur à Bamako.">
+<meta name="author" content="Drissa Diarra"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hackerboy-223.vercel.app/projects.html">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website"><meta property="og:title" content="Projets — Drissa Diarra (H@CKERBOY)">
+<meta property="og:description" content="Applications web, outils de développement et prototypes conçus par Drissa Diarra, développeur à Bamako."><meta property="og:url" content="https://hackerboy-223.vercel.app/projects.html">
+<meta property="og:site_name" content="H@CKERBOY"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="./images/hack8080.png"><link rel="stylesheet" href="./styles/minimal.css?v=2">
+</head><body><a class="skip-link" href="#contenu">Aller au contenu</a><header class="site-header"><div class="container header-inner">
+  <a class="brand" href="./" aria-label="Drissa Diarra, accueil"><img src="images/hack8080.png" alt="" width="36" height="36"><span><strong>Drissa Diarra</strong><small>H@CKERBOY</small></span></a>
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+    <a href="./#projets" aria-current="page">Projets</a>
+    <a href="./#competences">Compétences</a>
+    <a href="./about.html">À propos</a>
+    <a href="./cv.html">CV</a>
+    <a href="./#contact">Contact</a>
+  </nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"/></svg></button>
+</div></header>
+<main id="contenu">
+  <section class="page-intro section-shell">
+    <p class="eyebrow">Projets sélectionnés</p>
+    <h1>Des idées transformées<br><span>en logiciels.</span></h1>
+    <p>Voici les projets sur lesquels j’ai travaillé. Chaque fiche présente le problème de départ, ma contribution et les choix techniques.</p>
+  </section>
+  <section class="section-shell projects-section" aria-label="Liste des projets">
+    <div class="project-grid project-grid-all">
+      <article class="project-card" data-reveal>
+        <a class="project-media terminal-preview" href="./projects/zerocode.html" aria-label="Étude de cas ZeroCode">
+          <div class="terminal-top"><span></span><span></span><span></span><small>zerocode — terminal</small></div>
+          <div class="terminal-body"><p><b>$</b> zerocode</p><p class="terminal-muted">workspace · tools · permissions</p><p><b>›</b> inspect project</p><p class="terminal-success">✓ structure analysée</p><p><b>›</b> run tests</p><p class="terminal-success">✓ tests passed</p></div>
+        </a>
+        <div class="project-info"><div class="project-topline"><span>Outil développeur</span><span class="status-tag">Open source</span></div><h3><a href="./projects/zerocode.html">ZeroCode</a></h3><p>Un assistant Python qui explore un dépôt, lit et modifie des fichiers et lance des vérifications depuis le terminal.</p><div class="tag-list"><span>Python</span><span>Textual</span><span>CLI / TUI</span><span>pytest</span></div><div class="project-links"><a href="./projects/zerocode.html">Étude de cas ↗</a><a href="https://github.com/hackerboy-223/zerocode" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
+      </article>
+      <article class="project-card" data-reveal>
+        <a class="project-media image-preview" href="./projects/diamond-block.html" aria-label="Étude de cas Diamond Block"><img src="./images/diamond-block-product.jpg" alt="Aperçu du catalogue Diamond Block" width="1344" height="768" loading="lazy" decoding="async"></a>
+        <div class="project-info"><div class="project-topline"><span>E-commerce</span><span class="status-tag status-live">En ligne</span></div><h3><a href="./projects/diamond-block.html">Diamond Block</a></h3><p>Une boutique de mode adaptée aux usages mobiles à Bamako, avec catalogue, fiches produits et commandes sur WhatsApp.</p><div class="tag-list"><span>Next.js</span><span>TypeScript</span><span>Supabase</span></div><div class="project-links"><a href="./projects/diamond-block.html">Étude de cas ↗</a><a href="https://drissa-fashion.vercel.app/" target="_blank" rel="noopener noreferrer">Voir le site ↗</a></div></div>
+      </article>
+      <article class="project-card" data-reveal>
+        <a class="project-media image-preview" href="./projects/hackerboy-gpt.html" aria-label="Étude de cas H@CKERBOY GPT"><img src="./images/portfolio-ai.jpg" alt="Illustration de H@CKERBOY GPT" width="1200" height="900" loading="lazy" decoding="async"></a>
+        <div class="project-info"><div class="project-topline"><span>Interface IA</span><span class="status-tag">Prototype public</span></div><h3><a href="./projects/hackerboy-gpt.html">H@CKERBOY GPT</a></h3><p>Une interface de discussion pour expérimenter l’intégration d’API d’IA, l’explication de code et l’apprentissage technique.</p><div class="tag-list"><span>JavaScript</span><span>API</span><span>PWA</span></div><div class="project-links"><a href="./projects/hackerboy-gpt.html">Étude de cas ↗</a><a href="https://hackerboy-gpt.netlify.app" target="_blank" rel="noopener noreferrer">Prototype ↗</a></div></div>
+      </article>
+      <article class="project-card" data-reveal>
+        <a class="project-media image-preview" href="./projects/hope.html" aria-label="Étude de cas HOPE!"><img src="./images/project-hope.jpg" alt="Illustration du projet HOPE!" width="1200" height="900" loading="lazy" decoding="async"></a>
+        <div class="project-info"><div class="project-topline"><span>Assistant de programmation</span><span class="status-tag">Expérimentation</span></div><h3><a href="./projects/hope.html">HOPE!</a></h3><p>Un prototype qui explore la séparation entre interface web et appels API côté serveur, avec historique de conversation.</p><div class="tag-list"><span>JavaScript</span><span>API</span><span>Serverless</span></div><div class="project-links"><a href="./projects/hope.html">Étude de cas ↗</a></div></div>
+      </article>
+      <article class="project-card" data-reveal>
+        <a class="project-media image-preview" href="./projects/fable-5.html" aria-label="Étude de cas Fable 5"><img src="./images/project-fable-5.jpg" alt="Illustration du projet Fable 5" width="1200" height="900" loading="lazy" decoding="async"></a>
+        <div class="project-info"><div class="project-topline"><span>Interface d’agents</span><span class="status-tag">Expérimentation</span></div><h3><a href="./projects/fable-5.html">Fable 5</a></h3><p>Une interface expérimentale qui rend visibles les étapes d’un agent logiciel : analyse, exécution et vérification.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-links"><a href="./projects/fable-5.html">Étude de cas ↗</a></div></div>
+      </article>
     </div>
   </section>
-
-  <section class="projects-section projects-page-section"><div class="shell"><div class="projects-grid" id="smart-project-grid">
-    <article class="project-card smart-top" id="zerocode" data-project-type="Agent de programmation" data-smart="zerocode agent coding assistant ia terminal python cli open source installation multi fournisseurs glm kilo openrouter groq gemini linux macos windows sécurité outils développeur">
-      <a class="project-visual" href="./projects/zerocode.html" aria-label="Lire l’étude de cas ZeroCode"><div class="zerocode-art zerocode-art-in-card" aria-hidden="true">
-  <div class="zerocode-window">
-    <div class="zerocode-titlebar"><span class="zerocode-dots"><i></i><i></i><i></i></span><span>ZeroCode / session</span><span class="zerocode-titlebar-label">APERÇU ILLUSTRATIF</span></div>
-    <div class="zerocode-terminal-layout">
-      <aside class="zerocode-sidebar"><span class="is-current">workspace</span><span>sessions</span><span>providers</span><span>tools</span></aside>
-      <div class="zerocode-terminal">
-        <div class="zerocode-command"><b>$</b><span>zerocode --classic</span></div>
-        <div class="zerocode-command-meta">mode: <span>assisted</span> · route: <span>auto</span></div>
-        <div class="zerocode-command"><b>›</b><span>inspect project structure</span></div>
-        <div class="zerocode-command-meta"><span>read</span> · <span>grep</span> · <span>symbols</span></div>
-        <div class="zerocode-command"><b>›</b><span>prepare a controlled edit</span></div>
-        <div class="zerocode-consent"><i></i>approval required for write actions</div>
-      </div>
-    </div>
-    <div class="zerocode-statusbar"><span>Python · CLI / TUI</span><span>Multi-provider agent</span></div>
-  </div>
-</div><span class="project-status">Projet phare · Python</span></a>
-      <div class="project-content"><div class="project-meta"><span>Agent de programmation</span><span>Python · CLI/TUI · IA</span></div><h3><a href="./projects/zerocode.html">ZeroCode</a></h3><p>Agent de codage pour le terminal : exploration de dépôt, édition de fichiers, exécution de tests, interface TUI et routage multi-fournisseurs.</p><div class="project-proof"><span>Multi-modèles</span><span>Outils réels</span><span>Permissions configurables</span></div><div class="project-actions"><a class="project-link" href="./projects/zerocode.html">Voir l’étude de cas <span>↗</span></a><a class="project-link project-link-live" href="https://github.com/hackerboy-223/zerocode" target="_blank" rel="noopener noreferrer">Dépôt GitHub <span>↗</span></a></div></div>
-    </article>
-    <article class="project-card" id="diamond-block" data-project-type="E-commerce" data-smart="ecommerce e-commerce boutique commerce nextjs react typescript supabase seo ux mobile whatsapp multi vendeurs fullstack frontend backend production public deploye architecture">
-      <a class="project-visual" href="./projects/diamond-block.html" aria-label="Lire l’étude de cas Diamond Block"><img src="images/diamond-block-product.jpg" alt="Aperçu des produits de la marketplace Diamond Block" loading="lazy" decoding="async" width="1344" height="768"><span class="project-status">En production</span></a>
-      <div class="project-content"><div class="project-meta"><span>E-commerce</span><span>Next.js · TypeScript · Supabase · Vercel</span></div><h3><a href="./projects/diamond-block.html">Diamond Block</a></h3><p>Boutique mode pensée comme un vrai produit : catalogue, pages produit, vendeurs, commande WhatsApp, SEO technique et expérience mobile.</p><div class="project-proof"><span>Produit public</span><span>SEO & sitemap</span><span>Multi-vendeurs</span></div><div class="project-actions"><a class="project-link" href="./projects/diamond-block.html">Voir l’étude de cas <span>↗</span></a><a class="project-link project-link-live" href="https://drissa-fashion.vercel.app/" target="_blank" rel="noopener noreferrer">Voir le site <span>↗</span></a></div></div>
-    </article>
-    <article class="project-card" data-project-type="Intelligence artificielle" data-smart="ia ai intelligence artificielle assistant pwa api web education traduction prototype public deploye interface produit">
-      <a class="project-visual" href="./projects/hackerboy-gpt.html" aria-label="Lire l’étude de cas H@CKERBOY GPT"><img src="images/portfolio-ai.jpg" alt="Réseau conversationnel et code lumineux représentant H@CKERBOY GPT" loading="lazy" decoding="async" width="1200" height="900"><span class="project-status">Déployé</span></a>
-      <div class="project-content"><div class="project-meta"><span>Intelligence artificielle</span><span>IA · PWA · API · Web</span></div><h3><a href="./projects/hackerboy-gpt.html">H@CKERBOY GPT</a></h3><p>Interface conversationnelle pour l’assistance au développement, l’éducation, la traduction et l’expérimentation autour des API d’IA.</p><div class="project-proof"><span>Prototype public</span><span>API IA intégrée</span></div><div class="project-actions"><a class="project-link" href="./projects/hackerboy-gpt.html">Voir l’étude de cas <span>↗</span></a><a class="project-link project-link-live" href="https://hackerboy-gpt.netlify.app" target="_blank" rel="noopener noreferrer">Ouvrir la démo <span>↗</span></a></div></div>
-    </article>
-    <article class="project-card" data-project-type="Assistant IA" data-smart="ia ai assistant javascript api serverless programmation code historique backend experimentation">
-      <a class="project-visual" href="./projects/hope.html" aria-label="Lire l’étude de cas HOPE!"><img src="images/project-hope.jpg" alt="Interface conversationnelle représentant HOPE!" loading="lazy" decoding="async" width="1200" height="900"><span class="project-status">Expérimentation</span></a>
-      <div class="project-content"><div class="project-meta"><span>Assistant IA</span><span>JavaScript · API · Serverless</span></div><h3><a href="./projects/hope.html">HOPE!</a></h3><p>Assistant conversationnel orienté programmation avec historique, état réel du service et appels API côté serveur.</p><div class="project-proof"><span>Assistant orienté code</span><span>Historique</span></div><div class="project-actions"><a class="project-link" href="./projects/hope.html">Voir l’étude de cas <span>↗</span></a></div></div>
-    </article>
-    <article class="project-card" data-project-type="Agent de programmation" data-smart="agent ia ai frontend html css javascript api serverless responsive interface experimentation programmation">
-      <a class="project-visual" href="./projects/fable-5.html" aria-label="Lire l’étude de cas Fable 5"><img src="images/project-fable-5.jpg" alt="Chemins de logique représentant Fable 5" loading="lazy" decoding="async" width="1200" height="900"><span class="project-status">Expérimentation</span></a>
-      <div class="project-content"><div class="project-meta"><span>Agent de programmation</span><span>HTML · CSS · JavaScript · API</span></div><h3><a href="./projects/fable-5.html">Fable 5</a></h3><p>Interface responsive qui explore les agents de programmation, les messages progressifs et les fonctions serverless.</p><div class="project-proof"><span>Interface responsive</span><span>Messages progressifs</span></div><div class="project-actions"><a class="project-link" href="./projects/fable-5.html">Voir l’étude de cas <span>↗</span></a></div></div>
-    </article>
-  </div></div></section>
-  <section class="shell method-section"><div><span class="eyebrow">Ma méthode</span><h2>Idée → prototype → bug → compréhension → version suivante.</h2></div><p>Je construis, je teste, je corrige et j’améliore chaque version. Les difficultés techniques font partie du processus.</p></section>
 </main>
-<footer class="site-footer"><div class="shell footer-grid"><div><a class="brand brand-footer" href="./" aria-label="H@CKERBOY, accueil"><span class="brand-mark"><img src="images/hack8080.png" alt="Logo H@CKERBOY" width="44" height="44"></span><span class="brand-copy"><strong>H@CKERBOY</strong><small>Drissa Diarra · portfolio</small></span></a><p class="footer-note">Drissa Diarra · H@CKERBOY — développeur web full-stack, outils logiciels, IA et cybersécurité éthique. Bamako, Mali.</p></div><div class="footer-column"><span class="footer-label">Navigation</span><a href="./">Accueil</a><a href="./projects.html">Projets</a><a href="./#expertise">Compétences</a><a href="./exploits.html">Distinctions</a><a href="./about.html">À propos</a><a href="./cv.html">CV</a><a href="./lab.html">Laboratoire</a></div><div class="footer-column"><span class="footer-label">Me retrouver</span><a href="https://www.linkedin.com/in/drissa-diarra-4171ab430" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/hackerboy-223" target="_blank" rel="me noopener noreferrer">GitHub</a><a href="https://wa.me/22384122222" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/hacker.boy.223" target="_blank" rel="noopener noreferrer">Instagram</a></div></div><div class="shell footer-bottom"><span>© 2026 Drissa Diarra (H@CKERBOY)</span><span>Think. Build. Break. Learn. Repeat.</span></div></footer>
-<script src="js/site.js?v=14" defer></script>
-<script>
-(() => {
-  const form = document.querySelector('#smart-project-form');
-  const input = document.querySelector('#smart-project-query');
-  const answer = document.querySelector('#smart-project-answer');
-  const grid = document.querySelector('#smart-project-grid');
-  const cards = grid ? [...grid.querySelectorAll('.project-card')] : [];
-  const chips = [...document.querySelectorAll('[data-smart-intent]')];
-  if (!form || !input || !answer || !grid || !cards.length) return;
-
-  const normalize = value => String(value || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  const stop = new Set(['je','un','une','des','de','du','la','le','les','pour','avec','et','ou','dans','sur','cherche','veux','besoin']);
-  const aliases = {
-    ecommerce:['e-commerce','boutique','commerce','nextjs','seo','ux'],
-    'e-commerce':['ecommerce','boutique','commerce','nextjs','seo','ux'],
-    ia:['ai','intelligence','artificielle','assistant','api'],
-    ai:['ia','intelligence','artificielle','assistant','api'],
-    frontend:['interface','responsive','javascript','react','html','css'],
-    recrute:['production','public','deploye','fullstack','frontend','backend','ux','seo'],
-    recrutement:['production','public','deploye','fullstack','frontend','backend','ux','seo'],
-    client:['production','public','deploye','produit','ux','seo'],
-    production:['public','deploye','vercel','produit']
-  };
-
-  const tokensFor = raw => {
-    const base = normalize(raw).split(' ').filter(token => token.length > 1 && !stop.has(token));
-    return [...new Set(base.flatMap(token => [token, ...(aliases[token] || [])]))];
-  };
-
-  const scoreCard = (card, query) => {
-    const haystack = normalize(`${card.dataset.smart || ''} ${card.dataset.projectType || ''} ${card.textContent || ''}`);
-    const words = haystack.split(' ');
-    const tokens = tokensFor(query);
-    let score = 0;
-    tokens.forEach(token => {
-      if (haystack.includes(token)) score += 5;
-      if (words.includes(token)) score += 4;
-      if (words.some(word => word.startsWith(token) || token.startsWith(word))) score += 2;
-    });
-    const q = normalize(query);
-    if (/recrut|recruit|embauch|hire/.test(q) && /production|public|deploye|fullstack/.test(haystack)) score += 12;
-    if (/client|mission|freelance/.test(q) && /production|ux|seo|produit/.test(haystack)) score += 9;
-    if (/e ?commerce|boutique|vente/.test(q) && /diamond block/.test(haystack)) score += 18;
-    if (/ia|ai|intelligence artificielle/.test(q) && /h@ckerboy gpt|hope|fable/.test(haystack)) score += 8;
-    if (/frontend|interface|ui|responsive/.test(q) && /diamond block|fable/.test(haystack)) score += 7;
-    return score;
-  };
-
-  const resetClasses = () => cards.forEach(card => card.classList.remove('smart-muted', 'smart-top'));
-
-  const apply = raw => {
-    const query = raw.trim();
-    chips.forEach(chip => chip.classList.toggle('is-active', normalize(chip.dataset.smartIntent) === normalize(query)));
-    if (!query) {
-      resetClasses();
-      cards.forEach(card => grid.appendChild(card));
-      answer.textContent = 'Commencez par une intention : les cartes les plus pertinentes remonteront automatiquement.';
-      try { sessionStorage.removeItem('hb-project-intent-v1'); } catch (_) { /* Storage unavailable. */ }
-      return;
-    }
-
-    const ranked = cards
-      .map((card, index) => ({ card, index, score: scoreCard(card, query) }))
-      .sort((a, b) => b.score - a.score || a.index - b.index);
-
-    ranked.forEach(({ card }) => grid.appendChild(card));
-    resetClasses();
-    ranked.forEach(({ card, score }, index) => {
-      if (score <= 0) card.classList.add('smart-muted');
-      if (index === 0 && score > 0) card.classList.add('smart-top');
-    });
-
-    const best = ranked[0];
-    if (!best || best.score <= 0) {
-      answer.textContent = 'Je ne trouve pas de projet parfaitement aligné. Essaie « e-commerce », « IA », « frontend » ou « production ».';
-    } else {
-      const titleLink = best.card.querySelector('h3 a');
-      const title = titleLink?.textContent?.trim() || 'ce projet';
-      answer.replaceChildren();
-      answer.append(`Meilleure preuve pour « ${query} » : ${title}. `);
-      if (titleLink) {
-        const link = document.createElement('a');
-        link.href = titleLink.getAttribute('href');
-        link.textContent = 'Voir pourquoi ↗';
-        answer.appendChild(link);
-      }
-    }
-    try { sessionStorage.setItem('hb-project-intent-v1', query.slice(0, 160)); } catch (_) { /* Storage unavailable. */ }
-  };
-
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    apply(input.value);
-  });
-
-  input.addEventListener('input', () => {
-    if (!input.value.trim()) apply('');
-  });
-
-  chips.forEach(chip => chip.addEventListener('click', () => {
-    const value = chip.dataset.smartIntent || '';
-    input.value = value;
-    apply(value);
-  }));
-
-  let saved = null;
-  try { saved = sessionStorage.getItem('hb-project-intent-v1'); } catch (_) { /* Storage unavailable. */ }
-  if (saved) {
-    input.value = saved;
-    apply(saved);
-  }
-})();
-</script>
-<script src="js/experience.js?v=10" defer></script>
-<script src="js/immersive.js?v=6" defer></script>
-</body></html>
+<footer class="site-footer"><div class="container footer-inner">
+  <a class="brand footer-brand" href="./"><img src="images/hack8080.png" alt="" width="32" height="32"><span><strong>Drissa Diarra</strong><small>H@CKERBOY · Bamako, Mali</small></span></a>
+  <nav class="footer-nav" aria-label="Liens complémentaires"><a href="./lab.html">Laboratoire</a><a href="./exploits.html">Distinctions</a><a href="./cv-drissa-diarra.pdf" download>CV PDF</a></nav>
+  <p>© <span data-year>2026</span> Drissa Diarra.</p>
+</div></footer><script src="./js/minimal.js?v=1" defer></script></body></html>
