@@ -536,12 +536,12 @@ body.site-redesign {
 }
 
 /* Entrance and hover motion — automatically disabled for reduced-motion users. */
-.site-redesign.motion-ready [data-reveal] {
+html.motion-ready body.site-redesign [data-reveal] {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity .55s ease, transform .55s cubic-bezier(.2,.75,.25,1);
 }
-.site-redesign.motion-ready [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+html.motion-ready body.site-redesign [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 .site-redesign :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 
 @media (max-width: 980px) {
@@ -605,7 +605,7 @@ body.site-redesign {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
-  .site-redesign.motion-ready [data-reveal] { opacity: 1; transform: none; }
+  html.motion-ready body.site-redesign [data-reveal] { opacity: 1; transform: none; }
 }
 :root[data-theme="light"] body.site-redesign {
   background:
