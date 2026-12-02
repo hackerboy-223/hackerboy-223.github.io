@@ -27,7 +27,7 @@
     "author": "Drissa Diarra (H@CKERBOY)",
     "category": "programmation",
     "excerpt": "Apprendre les bases du HTML, les balises sémantiques et la structure d’une page web accessible et bien organisée.",
-    "image": "images/program.png"
+    "image": "images/program.webp"
   },
   {
     "id": "post4",
@@ -37,7 +37,7 @@
     "author": "Drissa Diarra (H@CKERBOY)",
     "category": "programmation",
     "excerpt": "Découvrir le CSS, les couleurs, la mise en page, les composants et les principes d’un design responsive.",
-    "image": "images/program.png"
+    "image": "images/program.webp"
   },
   {
     "id": "post5",
@@ -67,7 +67,7 @@
     "author": "Drissa Diarra (H@CKERBOY)",
     "category": "apropos",
     "excerpt": "Découvrir le parcours, les projets, la vision et les passions de H@CKERBOY, créateur de ce carnet tech.",
-    "image": "images/hack8080.jpg"
+    "image": "images/hack8080.png"
   },
   {
     "id": "post7",
@@ -77,7 +77,7 @@
     "author": "Drissa Diarra (H@CKERBOY)",
     "category": "programmation",
     "excerpt": "Une méthode concrète pour créer un site statique moderne, le versionner avec Git et le publier avec GitHub Pages.",
-    "image": "images/program.png"
+    "image": "images/program.webp"
   },
   {
     "id": "post8",

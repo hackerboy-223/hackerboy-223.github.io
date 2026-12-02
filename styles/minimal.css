@@ -850,3 +850,22 @@ button,.button,.menu-toggle,.theme-toggle { min-height:44px; }
 .contact-page-card-email .contact-card-copy { color:var(--text); text-decoration:none; }
 .contact-page-card-email .contact-card-copy:hover { color:var(--accent); }
 .contact-page-card-email .copy-email { flex:0 0 auto; }
+
+/* Progressive enhancement: menu stays available when scripts fail. */
+@media(max-width:980px) {
+  .site-header .menu-toggle { display:none!important; }
+  .site-header .site-nav { position:static!important; display:flex!important; flex:1 1 100%; order:4; flex-direction:row; flex-wrap:wrap; align-items:center; max-height:none; overflow:visible; padding:0 0 12px; border:0; border-radius:0; background:transparent; box-shadow:none; opacity:1!important; visibility:visible!important; pointer-events:auto!important; transform:none!important; }
+  .site-header .site-nav a { display:inline-flex; min-height:44px; align-items:center; padding:8px 10px; }
+  html.js-enabled .site-header .menu-toggle { display:flex!important; margin-left:auto; }
+  html.js-enabled .site-header .site-nav { position:absolute!important; top:calc(100% + 8px)!important; left:16px!important; right:16px!important; z-index:120; display:flex!important; flex-direction:column!important; align-items:stretch!important; flex:initial!important; max-height:min(70dvh,540px)!important; padding:10px!important; overflow-y:auto!important; border:1px solid var(--line)!important; border-radius:16px!important; background:var(--surface)!important; box-shadow:var(--shadow-raised)!important; opacity:0!important; visibility:hidden!important; pointer-events:none!important; transform:translateY(-6px)!important; transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out),visibility var(--dur-base)!important; }
+  html.js-enabled .site-header .site-nav.is-open { opacity:1!important; visibility:visible!important; pointer-events:auto!important; transform:translateY(0)!important; }
+  html.js-enabled .site-header .site-nav a { display:flex!important; min-height:44px!important; padding:10px 13px!important; }
+}
+@media(max-width:680px) {
+  :root:not(.js-enabled) .site-header .header-inner { flex-wrap:wrap!important; }
+  :root:not(.js-enabled) .site-header .site-nav { flex-basis:100%!important; }
+}
+.project-role { margin:7px 0 0!important; color:var(--subtle)!important; font-size:.76rem!important; line-height:1.55!important; }
+@media(prefers-reduced-motion:reduce) {
+  html.js-enabled .site-header .site-nav { transition:none!important; transform:none!important; }
+}

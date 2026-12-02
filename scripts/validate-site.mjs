@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {Script} from 'node:vm';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const pages=['index.html','about.html','cv.html','projects.html','lab.html','404.html',
+const pages=['index.html','competences.html','certifications.html','contact.html','about.html','cv.html','projects.html','lab.html','404.html',
  'projects/diamond-block.html','projects/hackerboy-gpt.html','projects/hope.html','projects/fable-5.html','projects/zerocode.html',
  ...Array.from({length:8},(_,i)=>'posts/post'+(i+1)+'.html'),'posts/hackerboy.html'];
 const caseStudyPages=['projects/zerocode.html','projects/diamond-block.html','projects/hackerboy-gpt.html','projects/hope.html','projects/fable-5.html'];
@@ -62,8 +62,9 @@ async function imageSignatureMatches(file){
 for(const path of pages){
  const html=await read(path),prefix=path.includes('/')?'../':'';
  check(html.includes('hack8080.png'),path+': original H@CKERBOY logo is present');
+ check(html.includes('class="skip-link"'),path+': keyboard skip link is present');
  check(!html.includes('hackerboy-mark.svg'),path+': no temporary replacement logo remains');
- check(html.includes('styles/minimal.css?v=7')||html.includes('/styles/minimal.css?v=7'),path+': local minimal stylesheet');
+ check(html.includes('styles/minimal.css?v=8')||html.includes('/styles/minimal.css?v=8'),path+': local minimal stylesheet');
  check(!/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(html),path+': no external web fonts');
  check(html.includes(prefix+'images/hack8080.png')||html.includes('/images/hack8080.png'),path+': original H@CKERBOY favicon');
  check(html.includes('js/minimal.js')||html.includes('js/site.js'),path+': local UI script');
@@ -136,6 +137,7 @@ for(let i=1;i<=8;i++){
 
 const home=await read('index.html');
 check(home.includes('directory-grid'),'home: directory of the portfolio sections');
+check(home.includes('featured-work'),'home: selected projects are featured on the homepage');
 check(home.includes('latest-section'),'home: latest publications strip');
 check(home.includes('href="./cv.html"'),'home: direct CV link');
 check(home.includes('href="./cv-drissa-diarra.pdf"'),'home: direct PDF CV download link');
@@ -171,6 +173,9 @@ check(existsSync(join(root,'icon/hack8080.ico')),'Brand: original ICO icon asset
 // Deprecated routes redirect cleanly to their replacement pages.
 const exploits=await read('exploits.html');
 check(exploits.includes('url=./certifications.html')&&exploits.includes('certifications.html'),'exploits: redirect stub points to certifications');
+const contactPage=await read('contact.html');
+check(contactPage.includes('data-composer-mailto'),'contact: direct email action exists');
+check(!/<a class="contact-page-card" href="mailto:[\\s\\S]*?<button/.test(contactPage),'contact: interactive copy button is not nested inside a link');
 
 // Structured data files parse as JSON.
 for(const jsonPath of ['data/cv.json','data/posts.json']){

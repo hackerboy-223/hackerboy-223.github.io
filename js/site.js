@@ -3,6 +3,7 @@
 
   const root = document.documentElement;
   const body = document.body;
+  root.classList.add('js-enabled');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const imageContainers = '.project-visual, .card-image, .case-cover, .article-cover, .db-story-visual, .db-story-mobile, .about-image, .vision-image, .certificate-stack, .certificate-gallery, .brand-mark';
 
@@ -85,32 +86,61 @@
 
   const menu = document.querySelector('#site-nav');
   const menuButton = document.querySelector('#menu-toggle');
-  function closeMenu() {
+  let menuPreviousFocus = null;
+  const menuFocusables = () => [
+    menuButton,
+    ...(menu ? [...menu.querySelectorAll('a[href]')] : []),
+    document.querySelector('#theme-toggle')
+  ].filter(node => node && !node.hasAttribute('disabled'));
+
+  function closeMenu(restoreFocus = false) {
     if (!menu || !menuButton) return;
     menu.classList.remove('is-open');
     menuButton.classList.remove('is-open');
     menuButton.setAttribute('aria-expanded', 'false');
     body.classList.remove('menu-open');
+    if (restoreFocus) (menuPreviousFocus || menuButton).focus();
+    menuPreviousFocus = null;
   }
+
   menuButton?.addEventListener('click', () => {
     if (!menu) return;
-    const open = menu.classList.toggle('is-open');
-    menuButton.classList.toggle('is-open', open);
-    menuButton.setAttribute('aria-expanded', String(open));
-    body.classList.toggle('menu-open', open);
+    const open = !menu.classList.contains('is-open');
+    if (open) {
+      menuPreviousFocus = document.activeElement;
+      menu.classList.add('is-open');
+      menuButton.classList.add('is-open');
+      menuButton.setAttribute('aria-expanded', 'true');
+      body.classList.add('menu-open');
+      menu.querySelector('a[href]')?.focus();
+    } else closeMenu(false);
   });
-  menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu(false)));
   window.matchMedia('(min-width: 981px)').addEventListener?.('change', event => {
-    if (event.matches) closeMenu();
+    if (event.matches) closeMenu(false);
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu?.classList.contains('is-open')) {
-      closeMenu();
-      menuButton?.focus();
+    if (!menu?.classList.contains('is-open')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMenu(true);
+      return;
+    }
+    if (event.key === 'Tab') {
+      const focusables = menuFocusables();
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !focusables.includes(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
   document.addEventListener('click', event => {
-    if (menu?.classList.contains('is-open') && !menu.contains(event.target) && !menuButton?.contains(event.target)) closeMenu();
+    if (menu?.classList.contains('is-open') && !menu.contains(event.target) && !menuButton?.contains(event.target)) closeMenu(false);
   });
 
   const cards = [...document.querySelectorAll('.post-card')];
