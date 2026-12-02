@@ -7,10 +7,17 @@ import {fileURLToPath} from 'node:url';
 import {Script} from 'node:vm';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const pages=['index.html','about.html','cv.html','projects.html','exploits.html','lab.html','404.html',
+const pages=['index.html','about.html','cv.html','projects.html','lab.html','404.html',
  'projects/diamond-block.html','projects/hackerboy-gpt.html','projects/hope.html','projects/fable-5.html','projects/zerocode.html',
  ...Array.from({length:8},(_,i)=>'posts/post'+(i+1)+'.html'),'posts/hackerboy.html'];
 const caseStudyPages=['projects/zerocode.html','projects/diamond-block.html','projects/hackerboy-gpt.html','projects/hope.html','projects/fable-5.html'];
+const caseStudyPublicLinks={
+ 'projects/zerocode.html':'https://github.com/hackerboy-223/zerocode',
+ 'projects/diamond-block.html':'https://drissa-fashion.vercel.app/',
+ 'projects/hackerboy-gpt.html':'https://hackerboy-gpt.netlify.app',
+ 'projects/hope.html':'#server',
+ 'projects/fable-5.html':'#server'
+};
 const issues=[];
 let checks=0;
 const read=path=>readFile(join(root,path),'utf8');
@@ -56,33 +63,35 @@ for(const path of pages){
  const html=await read(path),prefix=path.includes('/')?'../':'';
  check(html.includes('hack8080.png'),path+': original H@CKERBOY logo is present');
  check(!html.includes('hackerboy-mark.svg'),path+': no temporary replacement logo remains');
- const markup=html.replace(/<(pre|code)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
- check(html.includes(prefix+'styles/styles.css?v=16')||html.includes('/styles/styles.css?v=16'),path+': local system-font stylesheet');
+ check(html.includes('styles/minimal.css?v=7')||html.includes('/styles/minimal.css?v=7'),path+': local minimal stylesheet');
  check(!/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(html),path+': no external web fonts');
  check(html.includes(prefix+'images/hack8080.png')||html.includes('/images/hack8080.png'),path+': original H@CKERBOY favicon');
- check(html.includes(prefix+'styles/diamond-editorial.css')||html.includes('/styles/diamond-editorial.css'),path+': theme stylesheet');
- check(html.includes(prefix+'js/experience.js')||html.includes('/js/experience.js'),path+': UI controls');
- check(html.includes(prefix+'js/immersive.js')||html.includes('/js/immersive.js'),path+': scrolling');
- check((markup.match(/<\/html>/gi)||[]).length===1,path+': closing HTML tag');
+ check(html.includes('js/minimal.js')||html.includes('js/site.js'),path+': local UI script');
+ check((markupCount(html,'</html>'))===1,path+': closing HTML tag');
  if(path!=='404.html'){
-  check(html.includes('lab.html'),path+': 8-item navigation includes Laboratoire (lab.html)');
+  check(html.includes('lab.html'),path+': navigation includes Laboratoire (lab.html)');
+  check(html.includes('application/rss+xml'),path+': RSS feed declared in the head');
  }
- for(const m of markup.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi))
+ for(const m of html.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi))
    check(/\brel=["'][^"']*\bnoopener\b/.test(m[0]),path+': safe external link');
- for(const match of markup.matchAll(/<img\b[^>]*>/gi)){
+ for(const match of html.matchAll(/<img\b[^>]*>/gi)){
   const tag=match[0],src=tag.match(/\bsrc=["']([^"']+)["']/i)?.[1]||'';
   check(/\balt=["'][^"']*["']/i.test(tag),path+': image alt text');
   check(/\bwidth=["']?\d+["']?/i.test(tag)&&/\bheight=["']?\d+["']?/i.test(tag),path+': image dimensions');
   check(!/^https?:\/\//i.test(src),path+': local image source');
  }
- const socialImage=markup.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i)?.[1];
+ // JSON-LD blocks must parse as valid JSON
+ for(const match of html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)){
+  try{JSON.parse(match[1]);checks++;}catch(error){issues.push(path+': invalid JSON-LD block');}
+ }
+ const socialImage=html.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i)?.[1];
  if(socialImage){
   check(/^https:\/\//i.test(socialImage),path+': absolute Open Graph image URL');
   check(/\.(?:png|jpe?g|webp)(?:[?#].*)?$/i.test(socialImage),path+': raster social preview');
-  check((markup.match(/property=["']og:image:alt["']/gi)||[]).length===1,path+': one Open Graph image description');
-  check((markup.match(/property=["']og:image:width["']/gi)||[]).length<=1,path+': unique Open Graph image width');
-  check((markup.match(/property=["']og:image:height["']/gi)||[]).length<=1,path+': unique Open Graph image height');
-  check((markup.match(/name=["']twitter:image["']/gi)||[]).length===1,path+': Twitter image');
+  check((html.match(/property=["']og:image:alt["']/gi)||[]).length===1,path+': one Open Graph image description');
+  check((html.match(/property=["']og:image:width["']/gi)||[]).length<=1,path+': unique Open Graph image width');
+  check((html.match(/property=["']og:image:height["']/gi)||[]).length<=1,path+': unique Open Graph image height');
+  check((html.match(/name=["']twitter:image["']/gi)||[]).length===1,path+': Twitter image');
   try{
    const socialUrl=new URL(socialImage);
    if(socialUrl.hostname==='hackerboy-223.vercel.app'){
@@ -92,6 +101,7 @@ for(const path of pages){
    }
   }catch(error){issues.push(path+': invalid Open Graph image URL');}
  }
+ const markup=html.replace(/<(pre|code)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
  for(const match of markup.matchAll(/(?<![-\w])(?:href|src|data-fallback)=["']([^"']+)["']/gi)){
   const uri=match[1];
   if(!uri||uri[0]==='#'||/^(https?:|mailto:|tel:|data:|javascript:)/i.test(uri))continue;
@@ -103,20 +113,19 @@ for(const path of pages){
   if(found&&['.png','.jpg','.jpeg','.jfif','.webp','.svg','.pdf'].includes(extname(dest).toLowerCase()))
    check(await imageSignatureMatches(dest),path+': asset bytes match extension '+uri);
  }
- // Verify [data-media-slot] target directories exist inside media/
- for(const match of markup.matchAll(/\bdata-media-(?:src|poster)=["']([^"']+)["']/gi)){
-  const mediaRel=match[1].replace(/^\.?\//,'');
-  const mediaDir=dirname(join(root,mediaRel));
-  check(existsSync(mediaDir),path+': media slot directory exists for '+mediaRel);
- }
 }
 
-// Verify all 5 case studies follow the 15-section engineering template & include media slots
+function markupCount(html,needle){
+ return html.replace(/<(pre|code)\b[^>]*>[\s\S]*?<\/\1>/gi,'').split(needle).length-1;
+}
+
+// Verify all 5 case studies follow the 15-section engineering template & expose public evidence
 for(const csPath of caseStudyPages){
  const csHtml=await read(csPath);
  check(csHtml.includes('01 · Présentation')&&csHtml.includes('15 · Liens vers les ressources publiques'),csPath+': 15-section case study structure');
- check(csHtml.includes('data-media-slot="screenshot"'),csPath+': screenshot media slots prepared');
- check(csHtml.includes('data-media-slot="video"'),csPath+': video media slot prepared');
+ check(csHtml.includes('href="./cv.html"')||csHtml.includes('href="../cv.html"')||csHtml.includes('cv.html'),csPath+': link back to the CV');
+ const publicLink=caseStudyPublicLinks[csPath];
+ if(publicLink&&publicLink[0]!=='#')check(csHtml.includes(publicLink),csPath+': public demo or repository link present');
 }
 
 for(let i=1;i<=8;i++){
@@ -126,15 +135,13 @@ for(let i=1;i<=8;i++){
 }
 
 const home=await read('index.html');
-check(home.includes('id="apprendre"'),'home: Espace B lab gateway');
-check(home.includes('lab-gateway-card'),'home: streamlined lab gateway card');
-check(home.includes('data-hb3d-scroll'),'home: Apple product stage showcase');
-check(home.includes('styles/immersive-3d.css'),'home: stage showcase stylesheet');
-check(home.includes('js/immersive-3d.js'),'home: stage showcase script');
-check(home.includes('images/diamond-block-product.jpg'),'home: local Diamond Block product image');
-check(home.includes('images/hack8080.png'),'home: original H@CKERBOY brand mark');
+check(home.includes('directory-grid'),'home: directory of the portfolio sections');
+check(home.includes('latest-section'),'home: latest publications strip');
 check(home.includes('href="./cv.html"'),'home: direct CV link');
 check(home.includes('href="./cv-drissa-diarra.pdf"'),'home: direct PDF CV download link');
+check(home.includes('hack8080.png'),'home: original H@CKERBOY brand mark');
+check(home.includes('"@type":"Person"')&&home.includes('"@type":"WebSite"'),'home: Person and WebSite structured data');
+check(home.includes('codé à la main'),'home: human-made footer note');
 
 const lab=await read('lab.html');
 check(lab.includes('id="apprendre"')&&lab.includes('id="ateliers"')&&lab.includes('id="articles"'),'lab: Espace B sections present');
@@ -142,7 +149,9 @@ check(lab.includes('images/javascript-learning.svg'),'lab: JavaScript article ar
 check(lab.includes('images/python-learning.svg'),'lab: Python article artwork');
 
 const about=await read('about.html');
-check(about.includes('data-media-slot="portrait"'),'about: reserved portrait media slot');
+check(about.includes('In English')&&about.includes('gold medal'),'about: English summary present');
+check(about.includes('Colophon')&&about.includes('sans framework'),'about: colophon explains how the site is hand-built');
+check(about.includes('github.com/hackerboy-223/hackerboy-223.github.io'),'about: open-source repository link');
 
 const cv=await read('cv.html');
 check(cv.includes('id="cv-print"'),'CV: print and save as PDF action');
@@ -150,6 +159,7 @@ check(cv.includes('href="./cv-drissa-diarra.pdf"'),'CV: direct PDF download butt
 check(cv.includes('ZeroCode')&&cv.includes('Diamond Block'),'CV: selected project evidence');
 check(cv.includes('Lycée Technique de Bamako'),'CV: education');
 check(cv.includes('MaliBots Challenge 2025'),'CV: verified distinction');
+check(cv.includes('Profile in English'),'CV: English summary present');
 
 check(existsSync(join(root,'data/cv.json')),'CV: structured data/cv.json exists');
 check(existsSync(join(root,'cv-drissa-diarra.pdf'))&&await imageSignatureMatches(join(root,'cv-drissa-diarra.pdf')),'CV: valid A4 PDF file cv-drissa-diarra.pdf exists');
@@ -157,9 +167,15 @@ check(existsSync(join(root,'media/README.md')),'Media: media/README.md guide exi
 check(existsSync(join(root,'media/portrait/README.md')),'Media: media/portrait/README.md guide exists');
 check(existsSync(join(root,'images/hack8080.png')),'Brand: original PNG logo asset');
 check(existsSync(join(root,'icon/hack8080.ico')),'Brand: original ICO icon asset');
-check(existsSync(join(root,'images/diamond-block-product.jpg')),'Diamond Block: local product image');
-check(existsSync(join(root,'images/javascript-learning.svg')),'JavaScript: local article artwork');
-check(existsSync(join(root,'images/python-learning.svg')),'Python: local article artwork');
+
+// Deprecated routes redirect cleanly to their replacement pages.
+const exploits=await read('exploits.html');
+check(exploits.includes('url=./certifications.html')&&exploits.includes('certifications.html'),'exploits: redirect stub points to certifications');
+
+// Structured data files parse as JSON.
+for(const jsonPath of ['data/cv.json','data/posts.json']){
+ try{JSON.parse(await read(jsonPath));checks++;}catch(error){issues.push(jsonPath+': invalid JSON');}
+}
 
 const legacyCss=await read('styles/legacy.css');
 check(!/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(legacyCss),'legacy CSS: no external font import');
@@ -184,13 +200,10 @@ for(const match of sitemap.matchAll(/<image:loc>(https:\/\/hackerboy-223\.vercel
  if(existsSync(imageFile))check(await imageSignatureMatches(imageFile),'sitemap: image bytes match extension '+imageUrl.pathname);
 }
 
-const immersive=await read('js/immersive-3d.js');
-check(immersive.includes("!('IntersectionObserver' in window)"),'immersive: observer fallback');
-check(immersive.includes("card.removeAttribute('tabindex')"),'immersive: static keyboard access');
-for(const file of ['js/site.js','js/experience.js','js/immersive.js','js/immersive-3d.js']){
+for(const file of ['js/site.js','js/experience.js','js/immersive.js','js/minimal.js']){
  try{new Script(await read(file),{filename:file});checks++;}catch(e){issues.push(file+': '+e.message);}
 }
-for(const file of ['styles/legacy.css','styles/apple.css','styles/components.css','styles/course.css','styles/cohesion.css','styles/experience.css','styles/diamond-editorial.css','styles/immersive.css','styles/immersive-3d.css']){
+for(const file of ['styles/legacy.css','styles/apple.css','styles/components.css','styles/course.css','styles/cohesion.css','styles/experience.css','styles/diamond-editorial.css','styles/immersive.css','styles/minimal.css','styles/brand-polish.css']){
  const css=await read(file);
  check((css.match(/{/g)||[]).length===(css.match(/}/g)||[]).length,file+': balanced braces');
 }

@@ -36,14 +36,14 @@ Le site conserve une architecture **100 % statique, rapide et sans dépendance d
 |---|---|
 | `index.html` | **Espace A** — Hero professionnel, présentation personnelle, projets hiérarchisés, matrice de compétences honnête (5 catégories), distinctions MaliBots 2025, parcours/CV, passerelle vers le Laboratoire et contact. |
 | `projects.html` & `projects/*.html` | Catalogue filtrable des réalisations et les **5 études de cas en 15 sections**. |
-| `exploits.html` | Documentation vérifiable de la **Médaille d’or au MaliBots Challenge 2025** (catégorie Développement Web) avec certificats officiels et photos. |
+| `exploits.html` | Ancienne adresse de la documentation MaliBots 2025 — redirige désormais vers `certifications.html` (certificats officiels et photos). |
 | `about.html` | Histoire personnelle, formation en génie électronique au Lycée Technique de Bamako, méthode de travail et emplacement portrait (`media/portrait/`). |
 | `cv.html`, `data/cv.json` & `cv-drissa-diarra.pdf` | Page CV dédiée en 10 sections avec mise en page d’impression A4, source de données structurée JSON et fichier **PDF A4 téléchargeable** généré via `scripts/generate-cv-pdf.mjs`. |
 | `lab.html` & `posts/*.html` | **Espace B (Laboratoire Technique)** — Sous-navigation dédiée, parcours débutant en 8 modules, 4 mini-laboratoires interactifs, quiz et 9 articles techniques. |
 | `media/` & `media/README.md` | Arborescence prête à accueillir les captures d’écran (`.webp`), démonstrations vidéo (`.mp4` + poster `.webp`) et le portrait professionnel (`media/portrait/drissa-diarra.webp`). |
 | `styles/styles.css` & `styles/diamond-editorial.css` | Système de design sombre/clair, typographie fluide, composants `[data-media-slot]`, navigation principale à 8 entrées et feuille d’impression A4 (`@media print`). |
 | `js/site.js` & `js/experience.js` | Thème sombre/clair, recherche/filtres, palette de commandes (`Ctrl/⌘ + K`), icônes SVG, moteur intelligent `[data-media-slot]` (zéro erreur 404 quand un média est absent, lightbox/lecteur vidéo automatique dès qu’il est présent) et progression locale des cours. |
-| `scripts/validate-site.mjs` | Suite de validation hors-ligne (plus de 1 650 assertions sur les 21 pages HTML, liens, images, JSON-LD, CSS, JS, études de cas, médias et PDF). |
+| `scripts/validate-site.mjs` | Suite de validation hors-ligne (plus de 1 500 assertions sur les 20 pages HTML, liens, images, JSON-LD, flux RSS, CSS, JS, études de cas, médias et PDF). |
 | `scripts/generate-cv-pdf.mjs` | Générateur sans dépendance du fichier `cv-drissa-diarra.pdf` au format A4 à partir de `data/cv.json`. |
 
 ---

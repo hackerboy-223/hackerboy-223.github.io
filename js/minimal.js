@@ -69,6 +69,86 @@
     node.textContent = String(new Date().getFullYear());
   });
 
+  /* Certificats : visionneuse en page, navigation clavier. */
+  const gallery = [...document.querySelectorAll('[data-lightbox]')];
+  if (gallery.length) {
+    const overlay = document.createElement('div');
+    overlay.className = 'lightbox';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Visionneuse de documents');
+    overlay.innerHTML =
+      '<button class="lightbox-close" type="button" aria-label="Fermer la visionneuse"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
+      '<button class="lightbox-nav lightbox-prev" type="button" aria-label="Document précédent"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>' +
+      '<div class="lightbox-stage"><img src="" alt=""><p class="lightbox-caption"></p></div>' +
+      '<button class="lightbox-nav lightbox-next" type="button" aria-label="Document suivant"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>';
+    document.body.appendChild(overlay);
+    const img = overlay.querySelector('img');
+    const caption = overlay.querySelector('.lightbox-caption');
+    let index = 0;
+    let lastFocus = null;
+
+    const render = () => {
+      const link = gallery[index];
+      img.src = link.dataset.lightbox || link.getAttribute('href');
+      img.alt = link.dataset.caption || link.querySelector('img')?.alt || '';
+      caption.textContent = link.dataset.caption || img.alt || '';
+    };
+    const open = (i) => {
+      index = i;
+      lastFocus = document.activeElement;
+      render();
+      overlay.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      overlay.querySelector('.lightbox-close').focus();
+    };
+    const close = () => {
+      overlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    };
+    const move = (step) => {
+      index = (index + step + gallery.length) % gallery.length;
+      render();
+    };
+
+    gallery.forEach((link, i) => link.addEventListener('click', (event) => {
+      event.preventDefault();
+      open(i);
+    }));
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay || event.target.closest('.lightbox-close')) close();
+      else if (event.target.closest('.lightbox-prev')) move(-1);
+      else if (event.target.closest('.lightbox-next')) move(1);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (!overlay.classList.contains('is-open')) return;
+      if (event.key === 'Escape') close();
+      else if (event.key === 'ArrowLeft') move(-1);
+      else if (event.key === 'ArrowRight') move(1);
+    });
+  }
+
+  /* Contact : rédacteur de message WhatsApp prérempli. */
+  const composer = document.querySelector('[data-composer]');
+  if (composer) {
+    const output = composer.querySelector('[data-composer-link]');
+    const fields = [...composer.querySelectorAll('input, select, textarea')];
+    const update = () => {
+      const name = composer.querySelector('[data-composer-name]')?.value.trim();
+      const topic = composer.querySelector('[data-composer-topic]')?.value;
+      const message = composer.querySelector('[data-composer-message]')?.value.trim() || '';
+      const parts = [];
+      if (name) parts.push(`Bonjour, je m’appelle ${name}.`);
+      if (topic && topic !== 'autre') parts.push(`Sujet : ${topic}.`);
+      if (message) parts.push(message);
+      const text = parts.join(' ') || 'Bonjour Drissa, je souhaite échanger au sujet d’un projet.';
+      output.href = `https://wa.me/22384122222?text=${encodeURIComponent(text)}`;
+    };
+    fields.forEach((field) => field.addEventListener('input', update));
+    update();
+  }
+
   if (!reducedMotion && 'IntersectionObserver' in window) {
     const targets = [...document.querySelectorAll('[data-reveal]')];
     if (targets.length) {
@@ -81,6 +161,18 @@
         });
       }, { threshold: 0.08, rootMargin: '0px 0px 40px 0px' });
       targets.forEach(target => observer.observe(target));
+      // Filet de sécurité : ce qui est déjà dans le viewport est révélé immédiatement.
+      requestAnimationFrame(() => {
+        targets.forEach(target => {
+          if (!target.classList.contains('is-visible')) {
+            const rect = target.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+              target.classList.add('is-visible');
+              observer.unobserve(target);
+            }
+          }
+        });
+      });
     }
   }
 })();
