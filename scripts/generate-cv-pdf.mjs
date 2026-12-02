@@ -90,7 +90,7 @@ drawText('CURRICULUM VITÆ · BAMAKO, MALI', MARGIN_X, PAGE_H - 24, 'F2', 7.5, 0
 drawText(`${cvData.identity.fullName}  (${cvData.identity.handle})`, MARGIN_X, PAGE_H - 46, 'F2', 20, 0.95, 0.97, 1.0);
 drawText(cvData.identity.role, MARGIN_X, PAGE_H - 63, 'F1', 9.5, 0.78, 0.84, 0.92);
 drawText(
-  `Portfolio : ${cvData.identity.portfolioUrl}   |   GitHub : github.com/hackerboy-223   |   LinkedIn : drissa-diarra-4171ab430   |   WhatsApp : +223 84 12 22 22`,
+  `Portfolio : ${cvData.identity.portfolioUrl}   | Email : ${cvData.identity.email}  |   GitHub : github.com/hackerboy-223   |   LinkedIn : drissa-diarra-4171ab430   |   WhatsApp : +223 84 12 22 22`,
   MARGIN_X,
   PAGE_H - 81,
   'F1',
@@ -181,7 +181,7 @@ for (const line of wrapText(langLine, 102)) {
   y -= 10.5;
 }
 y -= 2;
-for (const line of wrapText('Contact direct : LinkedIn (linkedin.com/in/drissa-diarra-4171ab430) · GitHub (github.com/hackerboy-223) · WhatsApp (+223 84 12 22 22) · Localisation : Bamako, Mali', 98)) {
+for (const line of wrapText('Contact direct : email (dd1700711@gmail.com) · LinkedIn (linkedin.com/in/drissa-diarra-4171ab430) · GitHub (github.com/hackerboy-223) · WhatsApp (+223 84 12 22 22) · Localisation : Bamako, Mali', 98)) {
   drawText(line, MARGIN_X, y, 'F2', 8.1, 0.08, 0.11, 0.16);
   y -= 10.5;
 }

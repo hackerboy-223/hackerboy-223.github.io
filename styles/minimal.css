@@ -748,6 +748,17 @@ button { font: inherit; }
 .composer-hint { margin: 0; color: var(--subtle); font-size: .75rem; }
 @media (max-width: 680px) { .composer-fields { grid-template-columns: 1fr; } }
 
+/* Copy-to-clipboard email button. */
+.copy-email { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: inherit; font-size: .7rem; font-weight: 650; cursor: pointer; transition: border-color .2s, color .2s, transform .2s; }
+.copy-email:hover { border-color: var(--accent); color: var(--text); transform: translateY(-1px); }
+.copy-email svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.copy-email.is-copied { border-color: var(--accent); color: var(--accent); }
+
+/* Portrait block on the about page. */
+.portrait-figure { margin: 0 0 18px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.portrait-figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+.portrait-figure figcaption { padding: 10px 14px; border-top: 1px solid var(--line); color: var(--subtle); font-size: .72rem; }
+
 /* Consistent line icons across navigation cards and contact links. */
 .directory-icon,.contact-card-icon { display:grid; place-items:center; }
 .directory-icon svg,.contact-card-icon svg { display:block; width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }

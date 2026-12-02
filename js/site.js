@@ -579,7 +579,7 @@
      with a one-click path copy button and triggers zero 404 requests.
    - When a file is present in HB_AVAILABLE_MEDIA, screenshots/portraits mount lazy-loaded images
      with click-to-zoom lightbox, and video slots mount a deferred HTML5 video player. */
-window.HB_AVAILABLE_MEDIA = [];
+window.HB_AVAILABLE_MEDIA = ["media/portrait/drissa-diarra.webp"];
 
 (() => {
   'use strict';

@@ -129,6 +129,41 @@
     });
   }
 
+  /* Contact : copie de l’adresse e-mail en un clic. */
+  document.querySelectorAll('[data-copy-email]').forEach(button => {
+    button.addEventListener('click', async (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const label = button.querySelector('.copy-email-label');
+      const previous = label ? label.textContent : '';
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyEmail);
+        if (label) label.textContent = 'Copié ✓';
+        button.classList.add('is-copied');
+      } catch (error) {
+        const scratch = document.createElement('textarea');
+        scratch.value = button.dataset.copyEmail;
+        scratch.setAttribute('readonly', '');
+        scratch.style.position = 'fixed';
+        scratch.style.opacity = '0';
+        document.body.appendChild(scratch);
+        scratch.select();
+        const ok = document.execCommand('copy');
+        scratch.remove();
+        if (ok) {
+          if (label) label.textContent = 'Copié ✓';
+          button.classList.add('is-copied');
+        } else {
+          window.location.href = 'mailto:' + button.dataset.copyEmail;
+        }
+      }
+      setTimeout(() => {
+        if (label) label.textContent = previous;
+        button.classList.remove('is-copied');
+      }, 2000);
+    });
+  });
+
   /* Contact : rédacteur de message WhatsApp prérempli. */
   const composer = document.querySelector('[data-composer]');
   if (composer) {
