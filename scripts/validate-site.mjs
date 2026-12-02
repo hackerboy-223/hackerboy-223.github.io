@@ -151,7 +151,7 @@ for(let i=1;i<=8;i++){
 }
 
 const home=await read('index.html');
-check(home.includes('directory-grid'),'home: directory of the portfolio sections');
+check(home.includes('directory-list'),'home: directory of the portfolio sections');
 check(home.includes('featured-work'),'home: selected projects are featured on the homepage');
 check(home.includes('latest-section'),'home: latest publications strip');
 check(home.includes('href="./cv.html"'),'home: direct CV link');
