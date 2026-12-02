@@ -11,6 +11,7 @@ const pages=['index.html','competences.html','certifications.html','contact.html
  'projects/diamond-block.html','projects/hackerboy-gpt.html','projects/hope.html','projects/fable-5.html','projects/zerocode.html',
  ...Array.from({length:8},(_,i)=>'posts/post'+(i+1)+'.html'),'posts/hackerboy.html'];
 const caseStudyPages=['projects/zerocode.html','projects/diamond-block.html','projects/hackerboy-gpt.html','projects/hope.html','projects/fable-5.html'];
+const refreshPages = ['index.html','projects.html','competences.html','certifications.html','about.html','contact.html', ...caseStudyPages];
 const caseStudyPublicLinks={
  'projects/zerocode.html':'https://github.com/hackerboy-223/zerocode',
  'projects/diamond-block.html':'https://drissa-fashion.vercel.app/',
@@ -65,6 +66,11 @@ for(const path of pages){
  check(html.includes('class="skip-link"'),path+': keyboard skip link is present');
  check(!html.includes('hackerboy-mark.svg'),path+': no temporary replacement logo remains');
  check(html.includes('styles/minimal.css?v=8')||html.includes('/styles/minimal.css?v=8'),path+': local minimal stylesheet');
+ if(refreshPages.includes(path))check(html.includes('portfolio-refresh.css?v=1'),path+': portfolio refresh stylesheet');
+ if(path==='index.html'){
+  check(html.includes('hero-next-photo')&&html.includes('images/drissa-diarra.webp'),'index.html: redesigned portrait hero is present');
+  check(html.includes('tech-ribbon'),'index.html: technology ribbon is present');
+ }
  check(!/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(html),path+': no external web fonts');
  check(html.includes(prefix+'images/hack8080.png')||html.includes('/images/hack8080.png'),path+': original H@CKERBOY favicon');
  check(html.includes('js/minimal.js')||html.includes('js/site.js'),path+': local UI script');
