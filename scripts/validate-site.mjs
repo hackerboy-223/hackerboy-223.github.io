@@ -88,6 +88,13 @@ for(const path of pages){
  check(html.includes('js/minimal.js')||html.includes('js/site.js'),path+': local UI script');
  check((markupCount(html,'</html>'))===1,path+': closing HTML tag');
  if(path!=='404.html'){
+  check(/<title>[^<]{8,}<\/title>/i.test(html),path+': descriptive page title');
+  check(/<meta\\s+name=["']description["']\\s+content=["'][^"']{70,180}["']/i.test(html),path+': useful meta description');
+  check(/<link\\s+rel=["']canonical["']\\s+href=["']https:\\/\\/hackerboy-223\\.vercel\\.app\\//i.test(html),path+': absolute canonical URL');
+  check(/<script\\s+type=["']application\\/ld\\+json["']>/i.test(html),path+': structured data is present');
+  check(/<meta\\s+property=["']og:image["']\\s+content=["']https:\\/\\//i.test(html),path+': social preview image is present');
+ }
+ if(path!=='404.html'){
   check(html.includes('lab.html'),path+': navigation includes Laboratoire (lab.html)');
   check(html.includes('application/rss+xml'),path+': RSS feed declared in the head');
  }
@@ -211,6 +218,11 @@ check((await read('posts/post6.html')).includes('python-learning.svg'),'Python: 
 
 const sitemap=await read('sitemap.xml');
 check(sitemap.includes('https://hackerboy-223.vercel.app/lab.html'),'sitemap: Espace B lab.html listed');
+for(const pagePath of pages.filter(page=>page!=='404.html')){
+ const sitemapUrl='https://hackerboy-223.vercel.app/'+(pagePath==='index.html'?'':pagePath);
+ check(sitemap.includes('<loc>'+sitemapUrl+'</loc>'),'sitemap: indexable page '+pagePath+' is listed');
+}
+check(sitemap.includes('<loc>https://hackerboy-223.vercel.app/cv-drissa-diarra.pdf</loc>'),'sitemap: downloadable CV PDF is listed');
 check(sitemap.includes('images/diamond-block-product.jpg'),'sitemap: local Diamond Block image');
 check(!sitemap.includes('drissa-fashion.vercel.app/hero-fashion.png'),'sitemap: no external Diamond Block image');
 check(sitemap.includes('images/program.webp'),'sitemap: correctly named WebP artwork');
