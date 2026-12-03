@@ -3,7 +3,7 @@
 
   const root = document.documentElement;
   const body = document.body;
-  root.classList.add('js-enabled');
+  root.classList.add('js', 'js-enabled');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const imageContainers = '.project-visual, .card-image, .case-cover, .article-cover, .db-story-visual, .db-story-mobile, .about-image, .vision-image, .certificate-stack, .certificate-gallery, .brand-mark';
 
@@ -291,14 +291,15 @@
   updateScrollState();
 
   const navSections = [...document.querySelectorAll('main section[id]')];
-  const navLinks = [...document.querySelectorAll('.site-nav a')];
-  if (navSections.length && navLinks.length && 'IntersectionObserver' in window) {
+  const inPageLinks = [...document.querySelectorAll('.lab-subnav a[href^="#"], .site-nav a[href^="#"]')];
+  if (navSections.length && inPageLinks.length && 'IntersectionObserver' in window) {
     const sectionObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        navLinks.forEach(link => {
+        inPageLinks.forEach(link => {
           const href = new URL(link.href, window.location.href);
           const active = href.hash === `#${entry.target.id}`;
+          link.classList.toggle('is-active', active);
           link.classList.toggle('is-current', active);
           if (active) link.setAttribute('aria-current', 'location');
           else link.removeAttribute('aria-current');

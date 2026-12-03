@@ -118,15 +118,17 @@
     if (!body || !main) return;
     if (!main.id) main.id = 'main-content';
 
-    const skip = document.createElement('a');
-    skip.className = 'skip-to-content';
-    skip.href = '#' + main.id;
-    skip.textContent = 'Aller au contenu';
-    body.insertBefore(skip, body.firstChild);
+    if (!document.querySelector('.skip-link, .skip-to-content')) {
+      const skip = document.createElement('a');
+      skip.className = 'skip-to-content';
+      skip.href = '#' + main.id;
+      skip.textContent = 'Aller au contenu';
+      body.insertBefore(skip, body.firstChild);
+    }
 
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta && typeof MutationObserver !== 'undefined') {
-      const sync = () => meta.setAttribute('content', document.documentElement.dataset.theme === 'light' ? '#f8f9fc' : '#131a24');
+      const sync = () => meta.setAttribute('content', document.documentElement.dataset.theme === 'light' ? '#fbfbfd' : '#0b0c0f');
       sync();
       new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }

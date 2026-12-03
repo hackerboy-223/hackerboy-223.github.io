@@ -67,7 +67,7 @@ for(const path of pages){
  check(!html.includes('hackerboy-mark.svg'),path+': no temporary replacement logo remains');
  check(html.includes('styles/minimal.css?v=8')||html.includes('/styles/minimal.css?v=8'),path+': local minimal stylesheet');
  if(refreshPages.includes(path))check(html.includes('portfolio-refresh.css?v=3'),path+': portfolio refresh stylesheet');
- check(html.includes('site-unification.css?v=1'),path+': shared design system is loaded');
+ check(html.includes('site-unification.css?v=2'),path+': shared design system is loaded');
  if(path==='index.html'){
   check(html.includes('hero-studio-portrait')&&html.includes('images/drissa-diarra.webp'),'index.html: personal portrait hero is present');
   check(html.includes('tools-strip'),'index.html: technologies are listed');

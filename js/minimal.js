@@ -2,11 +2,12 @@
   'use strict';
 
   const root = document.documentElement;
+  const currentScriptSrc = document.currentScript?.src || '';
   const themeButton = document.querySelector('#theme-toggle');
   const menuButton = document.querySelector('#menu-toggle');
   const menu = document.querySelector('#site-nav');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  root.classList.add('js-enabled');
+  root.classList.add('js', 'js-enabled');
 
   const icon = (kind) => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -27,7 +28,7 @@
     themeButton.setAttribute('aria-label', dark ? 'Activer le thème clair' : 'Activer le thème sombre');
     themeButton.title = dark ? 'Passer au thème clair' : 'Passer au thème sombre';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = dark ? '#0b0d12' : '#f7f8fa';
+    if (meta) meta.content = dark ? '#0b0c0f' : '#fbfbfd';
   };
 
   let savedTheme = null;
@@ -51,6 +52,7 @@
   const closeMenu = (restoreFocus = false) => {
     if (!menu || !menuButton) return;
     menu.classList.remove('is-open');
+    menuButton.classList.remove('is-open');
     menuButton.setAttribute('aria-expanded', 'false');
     menuButton.setAttribute('aria-label', 'Ouvrir le menu');
     document.body.classList.remove('menu-open');
@@ -64,6 +66,7 @@
     if (open) {
       menuPreviousFocus = document.activeElement;
       menu.classList.add('is-open');
+      menuButton.classList.add('is-open');
       menuButton.setAttribute('aria-expanded', 'true');
       menuButton.setAttribute('aria-label', 'Fermer le menu');
       document.body.classList.add('menu-open');
@@ -85,7 +88,7 @@
   document.addEventListener('click', event => {
     if (menu?.classList.contains('is-open') && !menu.contains(event.target) && !menuButton?.contains(event.target)) closeMenu(false);
   });
-  window.addEventListener('resize', () => { if (window.innerWidth > 980) closeMenu(false); }, { passive:true });
+  window.addEventListener('resize', () => { if (window.innerWidth > 980) closeMenu(false); }, { passive: true });
 
   document.querySelectorAll('[data-year]').forEach(node => {
     node.textContent = String(new Date().getFullYear());
@@ -194,7 +197,7 @@
     });
   });
 
-  /* Contact : rédacteur de message WhatsApp prérempli. */
+  /* Contact : rédacteur de message WhatsApp & e-mail prérempli. */
   const composer = document.querySelector('[data-composer]');
   if (composer) {
     const output = composer.querySelector('[data-composer-link]');
@@ -209,7 +212,7 @@
       if (message) parts.push(message);
       const text = parts.join(' ') || 'Bonjour Drissa, je souhaite échanger au sujet d’un projet.';
       const topicLabel = topic && topic !== 'autre' ? topic : 'prise de contact';
-      output.href = `https://wa.me/22384122222?text=${encodeURIComponent(text)}`;
+      if (output) output.href = `https://wa.me/22384122222?text=${encodeURIComponent(text)}`;
       const mailLink = composer.querySelector('[data-composer-mailto]');
       if (mailLink) mailLink.href = `mailto:dd1700711@gmail.com?subject=${encodeURIComponent(`Contact professionnel — ${topicLabel}`)}&body=${encodeURIComponent(text)}`;
     };
@@ -217,24 +220,27 @@
     update();
   }
 
+  /* Native IntersectionObserver scroll reveal (threshold 0.15, stagger max 5 siblings by 80ms) */
   if (!reducedMotion && 'IntersectionObserver' in window) {
     const targets = [...document.querySelectorAll('[data-reveal]')];
     if (targets.length) {
-      root.classList.add('motion-ready');
+      document.body.classList.add('motion-ready');
+      targets.forEach((target, index) => {
+        target.style.setProperty('--reveal-delay', `${(index % 5) * 80}ms`);
+      });
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
           entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         });
-      }, { threshold: 0.08, rootMargin: '0px 0px 40px 0px' });
+      }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
       targets.forEach(target => observer.observe(target));
-      // Filet de sécurité : ce qui est déjà dans le viewport est révélé immédiatement.
       requestAnimationFrame(() => {
         targets.forEach(target => {
           if (!target.classList.contains('is-visible')) {
             const rect = target.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom > 0) {
+            if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
               target.classList.add('is-visible');
               observer.unobserve(target);
             }
@@ -244,7 +250,7 @@
     }
   }
 
-  /* GSAP is loaded only when motion is allowed; content remains visible without it. */
+  /* GSAP + ScrollTrigger editorial motion loaded only when motion is allowed; content remains visible without it. */
   if (!reducedMotion) {
     const loadScript = (src) => new Promise((resolve, reject) => {
       const script = document.createElement('script');
@@ -255,9 +261,13 @@
       document.head.appendChild(script);
     });
 
+    const motionUrl = currentScriptSrc
+      ? new URL('./gsap-motion.js?v=2', currentScriptSrc).href
+      : './js/gsap-motion.js?v=2';
+
     loadScript('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js')
       .then(() => loadScript('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js'))
-      .then(() => loadScript('./js/gsap-motion.js'))
+      .then(() => loadScript(motionUrl))
       .catch(() => {
         /* Keep the page fully usable if the animation CDN is unavailable. */
       });
