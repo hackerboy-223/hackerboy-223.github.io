@@ -125,7 +125,6 @@
 
 
     /* A restrained cluster of squares tracks the pointer over the portrait. */
-    const portrait = document.querySelector('.hero-studio-portrait');
     if (portrait && desktop && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       const field = document.createElement('div');
       field.className = 'portrait-cursor-field';
