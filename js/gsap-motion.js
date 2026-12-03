@@ -123,6 +123,77 @@
       });
     });
 
+
+    /* A restrained cluster of squares tracks the pointer over the portrait. */
+    const portrait = document.querySelector('.hero-studio-portrait');
+    if (portrait && desktop && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const field = document.createElement('div');
+      field.className = 'portrait-cursor-field';
+      field.setAttribute('aria-hidden', 'true');
+      portrait.insertBefore(field, portrait.querySelector('figcaption'));
+
+      const offsets = [
+        [-35, -28], [-10, -38], [18, -31], [39, -12],
+        [32, 16], [8, 34], [-21, 29], [-43, 9],
+        [-5, -7], [20, 5], [-24, -12], [12, 22]
+      ];
+
+      const particles = offsets.map(([offsetX, offsetY], index) => {
+        const square = document.createElement('span');
+        square.className = 'portrait-cursor-square';
+        square.style.setProperty('--square-size', `${8 + (index % 4) * 3}px`);
+        field.appendChild(square);
+
+        const moveX = gsap.quickTo(square, 'x', {
+          duration: 0.42 + (index % 4) * 0.09,
+          ease: 'power3.out'
+        });
+        const moveY = gsap.quickTo(square, 'y', {
+          duration: 0.48 + (index % 3) * 0.1,
+          ease: 'power3.out'
+        });
+
+        return { square, offsetX, offsetY, moveX, moveY, index };
+      });
+
+      let active = false;
+      portrait.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const bounds = field.getBoundingClientRect();
+        const x = event.clientX - bounds.left;
+        const y = event.clientY - bounds.top;
+
+        particles.forEach(({ square, offsetX, offsetY, moveX, moveY, index }) => {
+          moveX(x + offsetX - 6);
+          moveY(y + offsetY - 6);
+          gsap.to(square, {
+            opacity: 0.48 + (index % 4) * 0.13,
+            rotation: (index % 2 ? 1 : -1) * (8 + index * 2),
+            scale: 1,
+            duration: 0.32 + (index % 3) * 0.06,
+            ease: 'power2.out',
+            overwrite: 'auto'
+          });
+        });
+        active = true;
+      }, { passive: true });
+
+      portrait.addEventListener('pointerleave', () => {
+        if (!active) return;
+        particles.forEach(({ square, index }) => {
+          gsap.to(square, {
+            opacity: 0,
+            scale: 0.72,
+            rotation: 0,
+            duration: 0.38 + (index % 4) * 0.055,
+            ease: 'power2.out',
+            overwrite: 'auto'
+          });
+        });
+        active = false;
+      });
+    }
+
     ScrollTrigger.refresh();
   });
 
