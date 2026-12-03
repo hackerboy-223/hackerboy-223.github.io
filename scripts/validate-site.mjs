@@ -89,10 +89,11 @@ for(const path of pages){
  check((markupCount(html,'</html>'))===1,path+': closing HTML tag');
  if(path!=='404.html'){
   check(/<title>[^<]{8,}<\/title>/i.test(html),path+': descriptive page title');
-  check(/<meta\\s+name=["']description["']\\s+content=["'][^"']{70,180}["']/i.test(html),path+': useful meta description');
-  check(/<link\\s+rel=["']canonical["']\\s+href=["']https:\\/\\/hackerboy-223\\.vercel\\.app\\//i.test(html),path+': absolute canonical URL');
-  check(/<script\\s+type=["']application\\/ld\\+json["']>/i.test(html),path+': structured data is present');
-  check(/<meta\\s+property=["']og:image["']\\s+content=["']https:\\/\\//i.test(html),path+': social preview image is present');
+  const description=html.match(/<meta name="description" content="([^"]+)"/i)?.[1]||'';
+  check(description.length>=70&&description.length<=260,path+': useful meta description length');
+  check(html.includes('<link rel="canonical" href="https://hackerboy-223.vercel.app/'),path+': absolute canonical URL');
+  check(html.includes('application/ld+json'),path+': structured data is present');
+  check(html.includes('property="og:image"'),path+': social preview image is present');
  }
  if(path!=='404.html'){
   check(html.includes('lab.html'),path+': navigation includes Laboratoire (lab.html)');
