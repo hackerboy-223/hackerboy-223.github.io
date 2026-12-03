@@ -605,3 +605,41 @@ body.site-redesign {
   border-top: 1px solid rgba(255,255,255,.18);
   font-size: .76rem;
 }
+
+
+/* Cursor-following square field around the home portrait. */
+.site-redesign .hero-studio-portrait { isolation: isolate; }
+.site-redesign .portrait-cursor-field {
+  position: absolute;
+  z-index: 3;
+  inset: 8px 8px 51px;
+  overflow: hidden;
+  border-radius: 7px;
+  pointer-events: none;
+  contain: layout paint;
+}
+.site-redesign .portrait-cursor-square {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--square-size, 13px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(105, 171, 255, .78);
+  background: rgba(105, 171, 255, .055);
+  box-shadow: 0 0 18px rgba(75, 145, 255, .12);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.site-redesign .portrait-cursor-square:nth-child(3n) {
+  border-color: rgba(220, 235, 255, .72);
+  background: rgba(220, 235, 255, .035);
+}
+.site-redesign .portrait-cursor-square:nth-child(4n) {
+  border-radius: 2px;
+}
+@media (hover: none), (pointer: coarse), (max-width: 680px) {
+  .site-redesign .portrait-cursor-field { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-redesign .portrait-cursor-field { display: none; }
+}
