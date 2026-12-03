@@ -11,7 +11,7 @@ const pages=['index.html','competences.html','certifications.html','contact.html
  'projects/diamond-block.html','projects/hackerboy-gpt.html','projects/hope.html','projects/fable-5.html','projects/zerocode.html',
  ...Array.from({length:8},(_,i)=>'posts/post'+(i+1)+'.html'),'posts/hackerboy.html'];
 const caseStudyPages=['projects/zerocode.html','projects/diamond-block.html','projects/hackerboy-gpt.html','projects/hope.html','projects/fable-5.html'];
-const refreshPages = ['index.html','projects.html','competences.html','certifications.html','about.html','contact.html','cv.html','lab.html','404.html', ...caseStudyPages];
+const refreshPages = pages;
 const caseStudyPublicLinks={
  'projects/zerocode.html':'https://github.com/hackerboy-223/zerocode',
  'projects/diamond-block.html':'https://drissa-fashion.vercel.app/',
@@ -66,11 +66,13 @@ for(const path of pages){
  check(html.includes('class="skip-link"'),path+': keyboard skip link is present');
  check(!html.includes('hackerboy-mark.svg'),path+': no temporary replacement logo remains');
  check(html.includes('styles/minimal.css?v=8')||html.includes('/styles/minimal.css?v=8'),path+': local minimal stylesheet');
- if(refreshPages.includes(path))check(html.includes('portfolio-refresh.css?v=2'),path+': portfolio refresh stylesheet');
+ if(refreshPages.includes(path))check(html.includes('portfolio-refresh.css?v=3'),path+': portfolio refresh stylesheet');
  if(path==='index.html'){
-  check(html.includes('hero-plain-photo')&&html.includes('images/drissa-diarra.webp'),'index.html: redesigned portrait hero is present');
-  check(html.includes('stack-note'),'index.html: technology stack note is present');
-  check(!html.includes('featured-terminal'),'index.html: no simulated terminal artwork remains');
+  check(html.includes('hero-studio-portrait')&&html.includes('images/drissa-diarra.webp'),'index.html: personal portrait hero is present');
+  check(html.includes('tools-strip'),'index.html: technologies are listed');
+  check(html.includes('work-feature'),'index.html: featured project section is present');
+  check(!html.includes('featured-terminal')&&!html.includes('terminal-preview'),'index.html: no simulated application preview remains');
+  check(!html.includes('directory-list')||!/>0[1-7]</.test(html),'index.html: no decorative sequence numbers');
  }
  if(path==='projects.html'){
   check(html.includes('project-wordmark'),'projects.html: ZeroCode uses a plain project wordmark');
@@ -151,9 +153,9 @@ for(let i=1;i<=8;i++){
 }
 
 const home=await read('index.html');
-check(home.includes('directory-list'),'home: directory of the portfolio sections');
-check(home.includes('featured-work'),'home: selected projects are featured on the homepage');
-check(home.includes('latest-section'),'home: latest publications strip');
+check(home.includes('site-map-links'),'home: direct links to portfolio sections');
+check(home.includes('work-section'),'home: projects are featured on the homepage');
+check(home.includes('notes-section'),'home: latest articles are listed');
 check(home.includes('href="./cv.html"'),'home: direct CV link');
 check(home.includes('href="./cv-drissa-diarra.pdf"'),'home: direct PDF CV download link');
 check(home.includes('hack8080.png'),'home: original H@CKERBOY brand mark');
