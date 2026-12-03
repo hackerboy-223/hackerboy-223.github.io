@@ -57,7 +57,7 @@
         y: -8,
         opacity: 0,
         duration: 0.26,
-        stagger: 0.045,
+        stagger: 0.025,
         delay: 0.03,
         ease: 'power2.out',
         clearProps: 'all'
