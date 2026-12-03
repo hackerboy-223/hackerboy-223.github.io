@@ -29,10 +29,10 @@
         gsap.from(introItems, {
           y: 22,
           opacity: 0,
-          duration: 0.8,
-          stagger: 0.09,
+          duration: 0.42,
+          stagger: 0.025,
           ease: 'power3.out',
-          delay: 0.12,
+          delay: 0.04,
           clearProps: 'all'
         });
       }
@@ -41,11 +41,11 @@
     const portrait = document.querySelector('.hero-studio-portrait');
     if (portrait) {
       gsap.from(portrait, {
-        y: 28,
+        y: 16,
         opacity: 0,
         scale: 0.975,
-        duration: 1.05,
-        delay: 0.18,
+        duration: 0.58,
+        delay: 0.06,
         ease: 'power3.out',
         clearProps: 'all'
       });
@@ -56,9 +56,9 @@
       gsap.from(navLinks, {
         y: -8,
         opacity: 0,
-        duration: 0.45,
-        stagger: 0.045,
-        delay: 0.08,
+        duration: 0.26,
+        stagger: 0.025,
+        delay: 0.03,
         ease: 'power2.out',
         clearProps: 'all'
       });
@@ -96,11 +96,11 @@
 
     revealItems.forEach((element) => {
       gsap.fromTo(element,
-        { y: context.conditions.mobile ? 18 : 26, opacity: 0 },
+        { y: context.conditions.mobile ? 10 : 14, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.72,
+          duration: 0.38,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
@@ -117,7 +117,7 @@
     mediaImages.forEach((image) => {
       gsap.fromTo(image, { scale: 1.045 }, {
         scale: 1,
-        duration: 1.1,
+        duration: 0.58,
         ease: 'power2.out',
         scrollTrigger: { trigger: image, start: 'top 92%', once: true }
       });
@@ -144,11 +144,11 @@
         field.appendChild(square);
 
         const moveX = gsap.quickTo(square, 'x', {
-          duration: 0.42 + (index % 4) * 0.09,
+          duration: 0.22 + (index % 4) * 0.045,
           ease: 'power3.out'
         });
         const moveY = gsap.quickTo(square, 'y', {
-          duration: 0.48 + (index % 3) * 0.1,
+          duration: 0.24 + (index % 3) * 0.05,
           ease: 'power3.out'
         });
 
@@ -169,7 +169,7 @@
             opacity: 0.48 + (index % 4) * 0.13,
             rotation: (index % 2 ? 1 : -1) * (8 + index * 2),
             scale: 1,
-            duration: 0.32 + (index % 3) * 0.06,
+            duration: 0.2 + (index % 3) * 0.035,
             ease: 'power2.out',
             overwrite: 'auto'
           });
@@ -184,7 +184,7 @@
             opacity: 0,
             scale: 0.72,
             rotation: 0,
-            duration: 0.38 + (index % 4) * 0.055,
+            duration: 0.22 + (index % 4) * 0.035,
             ease: 'power2.out',
             overwrite: 'auto'
           });
