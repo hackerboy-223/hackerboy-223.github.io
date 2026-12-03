@@ -243,4 +243,23 @@
       });
     }
   }
+
+  /* GSAP is loaded only when motion is allowed; content remains visible without it. */
+  if (!reducedMotion) {
+    const loadScript = (src) => new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.defer = true;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+
+    loadScript('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js')
+      .then(() => loadScript('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js'))
+      .then(() => loadScript('./js/gsap-motion.js'))
+      .catch(() => {
+        /* Keep the page fully usable if the animation CDN is unavailable. */
+      });
+  }
 })();
