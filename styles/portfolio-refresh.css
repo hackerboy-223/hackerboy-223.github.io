@@ -576,3 +576,32 @@ body.site-redesign {
     animation-iteration-count: 1 !important;
   }
 }
+
+
+.site-redesign .zerocode-cover-plain {
+  display: flex;
+  min-height: 315px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  padding: clamp(24px,4vw,38px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #1d3044;
+  color: #f1f5f8;
+}
+.site-redesign .zerocode-cover-plain .eyebrow { color: #b6cbe0; }
+.site-redesign .zerocode-cover-plain strong {
+  font-size: clamp(2.8rem,5.2vw,4.2rem);
+  font-weight: 680;
+  line-height: 1;
+  letter-spacing: -.075em;
+}
+.site-redesign .zerocode-cover-plain > span { color: #c0cedb; font-size: .86rem; }
+.site-redesign .zerocode-cover-plain .zerocode-cover-stack {
+  margin-top: 8px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255,255,255,.18);
+  font-size: .76rem;
+}
