@@ -67,6 +67,7 @@ for(const path of pages){
  check(!html.includes('hackerboy-mark.svg'),path+': no temporary replacement logo remains');
  check(html.includes('styles/minimal.css?v=8')||html.includes('/styles/minimal.css?v=8'),path+': local minimal stylesheet');
  if(refreshPages.includes(path))check(html.includes('portfolio-refresh.css?v=3'),path+': portfolio refresh stylesheet');
+ check(html.includes('site-unification.css?v=1'),path+': shared design system is loaded');
  if(path==='index.html'){
   check(html.includes('hero-studio-portrait')&&html.includes('images/drissa-diarra.webp'),'index.html: personal portrait hero is present');
   check(html.includes('tools-strip'),'index.html: technologies are listed');
@@ -222,10 +223,10 @@ for(const match of sitemap.matchAll(/<image:loc>(https:\/\/hackerboy-223\.vercel
  if(existsSync(imageFile))check(await imageSignatureMatches(imageFile),'sitemap: image bytes match extension '+imageUrl.pathname);
 }
 
-for(const file of ['js/site.js','js/experience.js','js/immersive.js','js/minimal.js']){
+for(const file of ['js/site.js','js/experience.js','js/immersive.js','js/minimal.js','js/gsap-motion.js']){
  try{new Script(await read(file),{filename:file});checks++;}catch(e){issues.push(file+': '+e.message);}
 }
-for(const file of ['styles/legacy.css','styles/apple.css','styles/components.css','styles/course.css','styles/cohesion.css','styles/experience.css','styles/diamond-editorial.css','styles/immersive.css','styles/minimal.css','styles/brand-polish.css']){
+for(const file of ['styles/legacy.css','styles/apple.css','styles/components.css','styles/course.css','styles/cohesion.css','styles/experience.css','styles/diamond-editorial.css','styles/immersive.css','styles/minimal.css','styles/brand-polish.css','styles/portfolio-refresh.css','styles/site-unification.css']){
  const css=await read(file);
  check((css.match(/{/g)||[]).length===(css.match(/}/g)||[]).length,file+': balanced braces');
 }
