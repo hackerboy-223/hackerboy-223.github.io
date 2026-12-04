@@ -651,3 +651,34 @@ body.site-redesign:not(:has(.home-page)) :is(img, video) {
     scroll-behavior: auto !important;
   }
 }
+
+/* Site-wide background artwork */
+body.site-redesign {
+  background-color: var(--page-bg);
+  background-image:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--page-bg) 80%, transparent) 0%,
+      color-mix(in srgb, var(--page-bg) 90%, transparent) 100%
+    ),
+    url("../images/background.jpeg");
+  background-repeat: no-repeat, no-repeat;
+  background-position: center top, center center;
+  background-size: cover, cover;
+  background-attachment: fixed, fixed;
+}
+
+body.site-redesign:not(:has(.home-page)) {
+  background-color: var(--page-bg) !important;
+  background-image:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--page-bg) 80%, transparent) 0%,
+      color-mix(in srgb, var(--page-bg) 90%, transparent) 100%
+    ),
+    url("../images/background.jpeg") !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: center top, center center !important;
+  background-size: cover, cover !important;
+  background-attachment: fixed, fixed !important;
+}
