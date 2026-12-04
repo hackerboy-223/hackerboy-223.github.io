@@ -682,3 +682,67 @@ body.site-redesign:not(:has(.home-page)) {
   background-size: cover, cover !important;
   background-attachment: fixed, fixed !important;
 }
+
+/* Boot screen: types H@CKERBOY, then reveals the page */
+html.boot-lock,
+html.boot-lock body {
+  overflow: hidden;
+}
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--page-bg, #0b0c0f);
+  color: var(--page-ink, #f5f5f7);
+  opacity: 1;
+  transition: opacity 600ms ease, visibility 600ms ease;
+}
+.boot-screen--done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.boot-inner {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+}
+.boot-word {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  font-size: clamp(2.2rem, 9vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+.boot-typed {
+  color: var(--page-blue, #52a8ff);
+}
+.boot-caret {
+  display: inline-block;
+  width: 0.12em;
+  height: 0.95em;
+  margin-left: 0.08em;
+  background: currentColor;
+  vertical-align: -0.08em;
+  animation: boot-blink 800ms steps(1) infinite;
+}
+.boot-sub {
+  margin: 0;
+  color: var(--page-faint, #94949a);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+@keyframes boot-blink {
+  50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot-caret { animation: none; }
+  .boot-screen { transition-duration: 1ms; }
+}
