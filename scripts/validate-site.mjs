@@ -86,7 +86,7 @@ for(const path of pages){
  check(!/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(html),path+': no external web fonts');
  check(html.includes(prefix+'images/hack8080.png')||html.includes('/images/hack8080.png'),path+': original H@CKERBOY favicon');
  check(html.includes('js/minimal.js')||html.includes('js/site.js'),path+': local UI script');
- if(path!=='404.html') check(html.includes('portfolio-pages.css?v=1'),path+': shared visual system is loaded');
+ if(path!=='404.html') check(html.includes('portfolio-pages.css?v=2'),path+': shared visual system is loaded');
  check((markupCount(html,'</html>'))===1,path+': closing HTML tag');
  if(path!=='404.html'){
   check(/<title>[^<]{8,}<\/title>/i.test(html),path+': descriptive page title');
