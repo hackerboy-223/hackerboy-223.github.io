@@ -17,6 +17,10 @@
   <link rel="stylesheet" href="./styles/portfolio-refresh.css?v=3">
   <link rel="stylesheet" href="./styles/site-unification.css?v=2">
   <link rel="stylesheet" href="./styles/portfolio-pages.css?v=2">
+  <link rel="stylesheet" href="./styles/enhance.css?v=1">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./images/icon-192.png">
+  <script>try{if(sessionStorage.getItem('hb-booted')==='1')document.documentElement.classList.add('hb-skip-boot')}catch(e){}</script>
 </head><body class="site-redesign"><div id="boot-screen" class="boot-screen" aria-hidden="true"><div class="boot-inner"><p class="boot-word"><span class="boot-typed"></span><span class="boot-caret"></span></p><p class="boot-sub">Initialisation du portfolio</p></div></div><a class="skip-link" href="#contenu">Aller au contenu</a><header class="site-header"><div class="container header-inner">
   <a class="brand" href="./" aria-label="Drissa Diarra, accueil">
     <img src="./images/hack8080.png" alt="" width="36" height="36">
@@ -63,27 +67,32 @@
     </a>
   </section>
   <section class="section-shell composer-section" aria-labelledby="composer-title">
-    <div class="composer-card" data-composer>
+    <form class="composer-card hb-contact-form" data-contact-form action="https://formsubmit.co/ajax/dd1700711@gmail.com" method="POST">
       <p class="eyebrow">Écrire maintenant</p>
-      <h2 id="composer-title">Prépare ton message, envoie-le en un clic.</h2>
-      <p>Renseigne le contexte et ton besoin : le message est préparé ici et s’ouvre dans WhatsApp ou ton application e-mail, prêt à envoyer. Aucune donnée n’est transmise à ce site.</p>
+      <h2 id="composer-title">Envoie-moi un message directement.</h2>
+      <p>Renseigne le contexte et ton besoin. Le message m’est transmis par e-mail et je te réponds rapidement.</p>
+      <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input class="hb-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="composer-fields">
-        <div class="composer-field"><label for="composer-name">Ton nom</label><input id="composer-name" data-composer-name type="text" placeholder="Ex. : Awa Traoré" autocomplete="name"></div>
-        <div class="composer-field"><label for="composer-topic">Sujet</label><select id="composer-topic" data-composer-topic>
+        <div class="composer-field"><label for="contact-name">Ton nom</label><input id="contact-name" name="name" type="text" required autocomplete="name" placeholder="Ex. : Awa Traoré"></div>
+        <div class="composer-field"><label for="contact-email">Ton e-mail</label><input id="contact-email" name="email" type="email" required autocomplete="email" placeholder="awa@example.com"></div>
+        <div class="composer-field composer-field--full"><label for="contact-topic">Sujet</label><select id="contact-topic" name="topic">
           <option value="stage">Stage</option>
           <option value="collaboration">Collaboration technique</option>
           <option value="site web">Création d’un site web</option>
           <option value="application">Application ou outil logiciel</option>
           <option value="autre">Autre</option>
         </select></div>
-        <div class="composer-field composer-field--full"><label for="composer-message">Message</label><textarea id="composer-message" data-composer-message placeholder="Présente brièvement le contexte, le besoin et les délais."></textarea></div>
+        <div class="composer-field composer-field--full"><label for="contact-message">Message</label><textarea id="contact-message" name="message" required minlength="10" placeholder="Présente brièvement le contexte, le besoin et les délais."></textarea></div>
       </div>
       <div class="composer-actions">
-        <a class="button button-primary" data-composer-link href="https://wa.me/22384122222" target="_blank" rel="noopener noreferrer">Envoyer via WhatsApp <span aria-hidden="true">↗</span></a>
-        <a class="button button-secondary" data-composer-mailto href="mailto:dd1700711@gmail.com">Envoyer par e-mail <span aria-hidden="true">↗</span></a>
-        <p class="composer-hint">Le message part directement de ton application, sans passer par ce site.</p>
+        <button class="button button-primary hb-form-submit" type="submit" data-contact-submit>Envoyer le message <span aria-hidden="true">↗</span></button>
+        <a class="button button-secondary" href="https://wa.me/22384122222" target="_blank" rel="noopener noreferrer">Ou via WhatsApp <span aria-hidden="true">↗</span></a>
+        <p class="composer-hint hb-form-status" data-contact-status role="status" aria-live="polite">Réponse sous 24–48 h. Aucune donnée n’est stockée sur ce site.</p>
       </div>
-    </div>
+    </form>
   </section>
   <section class="section-shell contact-details">
     <div><p class="eyebrow">Localisation</p><h2>Bamako, Mali</h2><p>Disponible pour discuter de projets web, de stages et de collaborations techniques.</p></div>
@@ -95,4 +104,4 @@
   <nav class="footer-nav" aria-label="Liens complémentaires">
     <a href="./projects.html">Projets</a><a href="./certifications.html">Certifications</a><a href="./lab.html">Laboratoire</a><a href="./cv-drissa-diarra.pdf" download>CV PDF</a><a href="./rss.xml">Flux RSS</a></nav>
   <p>© <span data-year>2026</span> Drissa Diarra · Site conçu et codé à la main à Bamako.</p>
-</div></footer><script src="./js/preloader.js?v=1" defer></script><script src="./js/minimal.js?v=4" defer></script></body></html>
+</div></footer><script src="./js/preloader.js?v=2" defer></script><script src="./js/minimal.js?v=4" defer></script><script src="./js/enhance.js?v=1" defer></script></body></html>
