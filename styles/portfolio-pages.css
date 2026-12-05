@@ -895,3 +895,38 @@ body.site-redesign:not(:has(.home-page)) ::selection {
     background-attachment: scroll, scroll !important;
   }
 }
+
+
+/* Evidence labels used on the homepage project cards. */
+body.site-redesign .work-proof {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 11px 0 2px;
+  padding: 7px 11px;
+  border: 1px solid rgba(195, 38, 50, .34);
+  border-radius: 999px;
+  background: rgba(137, 20, 30, .14);
+  color: #e5b9b5 !important;
+  font-size: .72rem;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: .005em;
+}
+body.site-redesign .work-product-copy .work-links {
+  margin-top: 10px;
+  gap: 8px 18px;
+}
+body.site-redesign .work-product-copy .work-links a {
+  color: #d95a62 !important;
+}
+body.site-redesign .work-product-copy .work-links a:hover {
+  color: #f0d8d4 !important;
+}
+@media (max-width: 520px) {
+  body.site-redesign .work-proof {
+    border-radius: 12px;
+    white-space: normal;
+  }
+}
