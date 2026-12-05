@@ -1307,3 +1307,11 @@ html.js-enabled body.site-redesign.motion-ready [data-reveal].is-visible {
     transform: none !important;
   }
 }
+
+
+/* La photographie du hero reste visible en permanence, avec un voile sombre pour préserver la lisibilité. */
+.site-redesign .portfolio-hero-image {
+  display: block !important;
+  visibility: visible !important;
+  opacity: .34 !important;
+}
