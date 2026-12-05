@@ -67,7 +67,7 @@ for(const path of pages){
  check(!html.includes('hackerboy-mark.svg'),path+': no temporary replacement logo remains');
  check(html.includes('styles/minimal.css?v=8')||html.includes('/styles/minimal.css?v=8'),path+': local minimal stylesheet');
  if(refreshPages.includes(path))check(html.includes('portfolio-refresh.css?v=3'),path+': portfolio refresh stylesheet');
- check(/<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["'][^"']*site-unification\.css(?:\?v=2)?["'])[^>]*>/i.test(html),path+': shared design system is loaded');
+ check(/<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["'][^"']*site-unification\.css(?:\?v=3)?["'])[^>]*>/i.test(html),path+': shared design system is loaded');
  if(path==='index.html'){
   check(html.includes('hero-studio-portrait')&&html.includes('images/drissa-diarra.webp'),'index.html: personal portrait hero is present');
   check(html.includes('tools-strip'),'index.html: technologies are listed');
@@ -86,7 +86,7 @@ for(const path of pages){
  check(!/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(html),path+': no external web fonts');
  check(html.includes(prefix+'images/hack8080.png')||html.includes('/images/hack8080.png'),path+': original H@CKERBOY favicon');
  check(html.includes('js/minimal.js')||html.includes('js/site.js'),path+': local UI script');
- if(path!=='404.html') check(/portfolio-pages\.css\?v=[12]/.test(html),path+': shared visual system is loaded');
+ if(path!=='404.html') check(/portfolio-pages\.css\?v=3/.test(html),path+': shared visual system is loaded');
  check((markupCount(html,'</html>'))===1,path+': closing HTML tag');
  if(path!=='404.html'){
   check(/<title>[^<]{8,}<\/title>/i.test(html),path+': descriptive page title');
@@ -240,7 +240,7 @@ for(const match of sitemap.matchAll(/<image:loc>(https:\/\/hackerboy-223\.vercel
 for(const file of ['js/site.js','js/experience.js','js/immersive.js','js/minimal.js','js/gsap-motion.js']){
  try{new Script(await read(file),{filename:file});checks++;}catch(e){issues.push(file+': '+e.message);}
 }
-for(const file of ['styles/legacy.css','styles/apple.css','styles/components.css','styles/course.css','styles/cohesion.css','styles/experience.css','styles/diamond-editorial.css','styles/immersive.css','styles/minimal.css','styles/brand-polish.css','styles/portfolio-refresh.css','styles/site-unification.css']){
+for(const file of ['styles/legacy.css','styles/apple.css','styles/components.css','styles/course.css','styles/cohesion.css','styles/experience.css','styles/diamond-editorial.css','styles/immersive.css','styles/minimal.css','styles/brand-polish.css','styles/portfolio-refresh.css','styles/site-unification.css','styles/portfolio-pages.css']){
  const css=await read(file);
  check((css.match(/{/g)||[]).length===(css.match(/}/g)||[]).length,file+': balanced braces');
 }
