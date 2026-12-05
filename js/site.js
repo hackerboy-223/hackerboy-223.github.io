@@ -47,50 +47,19 @@
     return svg;
   }
 
-  function setTheme(theme, persist = true) {
-    root.dataset.theme = theme;
-    root.style.colorScheme = theme;
-    if (persist) { try { localStorage.setItem('hb-theme', theme); } catch (_) { /* Storage may be disabled. */ } }
-    const button = document.querySelector('#theme-toggle');
-    if (button) {
-      const isDark = theme === 'dark';
-      const icon = isDark
-        ? buildSvgIcon([
-            ['circle', { cx: 12, cy: 12, r: 4 }],
-            ['path', { d: 'M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41' }]
-          ])
-        : buildSvgIcon([['path', { d: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z' }]]);
-      button.replaceChildren(icon);
-      button.setAttribute('aria-label', isDark ? 'Activer le thème clair' : 'Activer le thème sombre');
-      button.title = isDark ? 'Passer au thème clair' : 'Passer au thème sombre';
-      if (persist && !reducedMotion) {
-        button.classList.remove('is-switching');
-        void button.offsetWidth;
-        button.classList.add('is-switching');
-      }
-    }
-  }
-
-  const colorPreference = window.matchMedia('(prefers-color-scheme: dark)');
-  let savedTheme = null;
-  try { savedTheme = localStorage.getItem('hb-theme'); } catch (_) { /* Private browsing. */ }
-  setTheme(savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : (colorPreference.matches ? 'dark' : 'light'), false);
-  colorPreference.addEventListener?.('change', event => {
-    let override = null;
-    try { override = localStorage.getItem('hb-theme'); } catch (_) {}
-    if (override !== 'dark' && override !== 'light') setTheme(event.matches ? 'dark' : 'light', false);
-  });
-  document.querySelector('#theme-toggle')?.addEventListener('click', () => {
-    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
-  });
+  // Thème sombre permanent : aucune préférence système ou ancienne sauvegarde ne peut le modifier.
+  root.dataset.theme = 'dark';
+  root.style.colorScheme = 'dark';
+  try { localStorage.removeItem('hb-theme'); } catch (_) { /* Storage may be disabled. */ }
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.content = '#0b0c0f';
 
   const menu = document.querySelector('#site-nav');
   const menuButton = document.querySelector('#menu-toggle');
   let menuPreviousFocus = null;
   const menuFocusables = () => [
     menuButton,
-    ...(menu ? [...menu.querySelectorAll('a[href]')] : []),
-    document.querySelector('#theme-toggle')
+    ...(menu ? [...menu.querySelectorAll('a[href]')] : [])
   ].filter(node => node && !node.hasAttribute('disabled'));
 
   function closeMenu(restoreFocus = false) {
