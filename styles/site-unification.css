@@ -331,3 +331,8 @@ body.site-redesign :focus-visible {
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Thème sombre permanent : le contrôle de bascule est retiré sur toutes les pages. */
+:root { color-scheme: dark !important; }
+#theme-toggle, .theme-toggle { display: none !important; }
