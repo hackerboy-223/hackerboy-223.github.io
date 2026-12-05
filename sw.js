@@ -1,5 +1,5 @@
 /* H@CKERBOY service worker — offline shell and static asset caching. */
-const VERSION = 'hb-v3';
+const VERSION = 'hb-v4';
 
 const CORE = [
   '/',
