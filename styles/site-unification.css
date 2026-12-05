@@ -336,3 +336,122 @@ body.site-redesign :focus-visible {
 /* Thème sombre permanent : le contrôle de bascule est retiré sur toutes les pages. */
 :root { color-scheme: dark !important; }
 #theme-toggle, .theme-toggle { display: none !important; }
+
+
+/* DEATH NOTE — visual direction globale : papier noir, encre et rouge carmin. */
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"] {
+  color-scheme: dark !important;
+  --bg: #080707 !important;
+  --bg-soft: rgba(13, 10, 10, .88) !important;
+  --surface: rgba(17, 13, 13, .88) !important;
+  --surface-2: rgba(25, 17, 17, .9) !important;
+  --surface-raised: rgba(34, 19, 20, .94) !important;
+  --text: #f1ece8 !important;
+  --muted: #b8aaa5 !important;
+  --subtle: #897a76 !important;
+  --line: rgba(224, 205, 195, .13) !important;
+  --line-strong: rgba(190, 40, 48, .38) !important;
+  --accent: #c32632 !important;
+  --accent-strong: #941b25 !important;
+  --hb-page-bg: #080707 !important;
+  --hb-page-surface: rgba(17, 13, 13, .88) !important;
+  --hb-page-raised: rgba(34, 19, 20, .94) !important;
+  --hb-page-text: #f1ece8 !important;
+  --hb-page-muted: #b8aaa5 !important;
+  --hb-page-subtle: #897a76 !important;
+  --hb-page-line: rgba(224, 205, 195, .13) !important;
+  --hb-page-blue: #d23a43 !important;
+  --hb-page-blue-strong: #a51e29 !important;
+  --hb-page-blue-hover: #c32632 !important;
+}
+
+/* L'image de fond reste présente pendant toute la navigation et le défilement. */
+html, body.site-redesign {
+  min-height: 100%;
+  background: #080707 !important;
+}
+body.site-redesign {
+  position: relative;
+  isolation: isolate;
+  background-image:
+    linear-gradient(180deg, rgba(5, 4, 4, .78) 0%, rgba(7, 5, 5, .84) 48%, rgba(5, 4, 4, .94) 100%),
+    url("../images/background.jpeg") !important;
+  background-position: center top, center center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-size: cover, cover !important;
+  background-attachment: fixed, fixed !important;
+}
+body.site-redesign::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(120, 18, 25, .16), transparent 58%),
+    linear-gradient(90deg, rgba(0, 0, 0, .18), transparent 24%, transparent 76%, rgba(0, 0, 0, .18));
+}
+body.site-redesign :is(main, .site-footer) {
+  background: transparent !important;
+}
+body.site-redesign :is(.site-header, .site-footer) {
+  background: rgba(7, 6, 6, .78) !important;
+  border-color: rgba(190, 40, 48, .24) !important;
+  backdrop-filter: blur(18px) saturate(75%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(75%) !important;
+}
+body.site-redesign :is(.work-feature, .work-product, .project-card, .post-card, .skill-card, .proof-card, .certification-card, .certificate-card, .lab-module, .case-aside-card, .case-section, .directory-card, .learning-item, .guided-lab, .contact-page-card, .contact-panel, .about-facts, .hb-gh-stat) {
+  background: rgba(12, 9, 9, .78) !important;
+  border-color: rgba(224, 205, 195, .15) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .24) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+body.site-redesign :is(h1, h2, h3, h4, .brand strong, .site-nav a[aria-current="page"]) {
+  color: #f5eeea !important;
+}
+body.site-redesign :is(.section-kicker, .work-type, .award-mark, .site-nav a:hover, .site-map-links a:hover strong, .notes-list a > span, .case-kicker a, .project-meta span:first-child) {
+  color: #d0444d !important;
+}
+body.site-redesign :is(.button-primary, .btn-primary, .complete-lesson, .header-cta) {
+  color: #fff !important;
+  background: linear-gradient(145deg, #bd2934, #79131c) !important;
+  border-color: #c13a43 !important;
+  box-shadow: 0 8px 26px rgba(151, 20, 31, .24) !important;
+}
+body.site-redesign :is(a:hover, .work-text-link, .notes-more, .project-links a, .text-link) {
+  text-decoration-color: rgba(211, 55, 65, .7);
+}
+body.site-redesign .hero-studio-portrait {
+  border: 1px solid rgba(195, 38, 50, .55);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .48), 0 0 42px rgba(148, 27, 37, .13);
+}
+body.site-redesign .hero-studio-portrait figcaption {
+  background: rgba(8, 6, 6, .82);
+  border-top: 1px solid rgba(195, 38, 50, .28);
+}
+body.site-redesign :is(.site-map-section, .tools-strip, .notes-section, .work-section, .hb-gh) {
+  background: transparent !important;
+}
+body.site-redesign .site-nav a[aria-current="page"] {
+  color: #f5eeea !important;
+  border-bottom: 1px solid #b92a35;
+}
+body.site-redesign ::selection {
+  color: #fff;
+  background: rgba(174, 29, 40, .72);
+}
+@media (max-width: 980px) {
+  body.site-redesign .site-header .site-nav {
+    background: rgba(9, 7, 7, .97) !important;
+    border-color: rgba(190, 40, 48, .32) !important;
+  }
+}
+@media (max-width: 700px) {
+  body.site-redesign {
+    background-attachment: scroll, scroll !important;
+    background-position: center top, 54% top !important;
+  }
+}
