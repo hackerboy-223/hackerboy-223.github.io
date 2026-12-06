@@ -1,5 +1,5 @@
 /* H@CKERBOY service worker — offline shell and static asset caching. */
-const VERSION = 'hb-v6';
+const VERSION = 'hb-v7';
 
 const CORE = [
   '/',
@@ -18,7 +18,7 @@ const CORE = [
   '/styles/portfolio-refresh.css?v=3',
   '/styles/site-unification.css?v=3',
   '/styles/portfolio-pages.css?v=3',
-  '/styles/enhance.css?v=1',
+  '/styles/enhance.css?v=2',
   '/styles/styles.css?v=17',
   '/styles/experience.css?v=1',
   '/styles/immersive.css?v=5',
