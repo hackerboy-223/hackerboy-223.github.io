@@ -646,3 +646,222 @@ body.site-redesign :where(.project-grid-all, .certificate-grid,
     padding-inline: 13px;
   }
 }
+
+
+/* ================================================================
+   DEATH NOTE — final palette lock.
+   Loaded last to neutralize legacy hard-coded blue/cyan/violet rules
+   and body-scoped blue tokens that a :root override cannot replace.
+   ================================================================ */
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"],
+body.site-redesign {
+  color-scheme: dark !important;
+  --bg: #080707 !important;
+  --bg-soft: #100c0d !important;
+  --panel: #120d0e !important;
+  --surface: #160f10 !important;
+  --surface-2: #211315 !important;
+  --surface-raised: #281619 !important;
+  --text: #f3ece8 !important;
+  --muted: #b9aaa5 !important;
+  --subtle: #8f7e79 !important;
+  --dim: #8f7e79 !important;
+  --line: rgba(230, 207, 198, .14) !important;
+  --line-strong: rgba(190, 40, 48, .38) !important;
+  --hairline: rgba(230, 207, 198, .13) !important;
+  --accent: #c32632 !important;
+  --accent-2: #e05a62 !important;
+  --accent-strong: #941b25 !important;
+  --accent-hover: #d0444d !important;
+  --warm-detail: #c8a99b !important;
+  --ui-primary: #a51e29 !important;
+  --ui-primary-hover: #c32632 !important;
+  --page-blue: #d0444d !important;
+  --page-blue-strong: #a51e29 !important;
+  --page-blue-hover: #c32632 !important;
+  --page-blue-soft: rgba(195, 38, 50, .13) !important;
+  --hb-page-blue: #d0444d !important;
+  --hb-page-blue-strong: #a51e29 !important;
+  --hb-page-blue-hover: #c32632 !important;
+  --hb-cinema-blue: #d95a62 !important;
+  --hb-cinema-violet: #a13a43 !important;
+}
+body.site-redesign {
+  background-color: #080707 !important;
+  color: #f3ece8 !important;
+}
+
+/* Accent-bearing controls and active states. */
+body.site-redesign :is(
+  a:hover, .eyebrow, .section-kicker, .proof-label, .case-kicker a,
+  .article-kicker a, .cv-kicker, .text-link, .project-links a,
+  .project-link, .project-actions .project-link, .contact-card-arrow,
+  .directory-icon, .skill-number, .learning-number,
+  .learning-item-bottom > span:last-child, .guided-label,
+  .guided-resources .learning-resource, .case-next a,
+  .article-content a, .toc a.is-current, .hero-discovery a span
+) {
+  color: #d0444d !important;
+}
+body.site-redesign :is(
+  .button-primary, a.button-primary, .btn-primary, .header-cta,
+  .complete-lesson, .smart-query button, .project-actions .project-link:first-child
+) {
+  background: linear-gradient(145deg, #bd2934, #79131c) !important;
+  border-color: #c13a43 !important;
+  color: #fff !important;
+  box-shadow: 0 8px 26px rgba(151, 20, 31, .24) !important;
+}
+body.site-redesign :is(
+  .button-primary, a.button-primary, .btn-primary, .header-cta,
+  .complete-lesson, .smart-query button, .project-actions .project-link:first-child
+):hover {
+  background: #c32632 !important;
+  border-color: #d0444d !important;
+  color: #fff !important;
+}
+body.site-redesign :is(
+  .filter-button.is-active, .smart-chip.is-active,
+  .site-nav .is-current, .site-nav a[aria-current="page"],
+  .menu-button.is-open, .site-header .site-nav a[aria-current="page"]
+) {
+  background: rgba(145, 24, 34, .22) !important;
+  border-color: rgba(208, 68, 77, .48) !important;
+  color: #f3ece8 !important;
+}
+body.site-redesign :is(
+  .button-secondary:hover, .button-ghost:hover, .btn-secondary:hover,
+  .filter-button:hover, .smart-chip:hover, .learning-return:hover,
+  .project-actions .project-link:hover
+) {
+  border-color: rgba(208, 68, 77, .62) !important;
+  background: rgba(132, 22, 31, .20) !important;
+  color: #f3ece8 !important;
+}
+body.site-redesign :is(input, select, textarea):focus {
+  border-color: #c32632 !important;
+  outline-color: rgba(195, 38, 50, .25) !important;
+}
+
+/* Replace the old blue/cyan cinematic glow and featured-project treatment. */
+body.site-redesign .portfolio-hero::after {
+  background: radial-gradient(ellipse, rgba(165, 30, 41, .22), rgba(120, 18, 25, .07) 52%, transparent 72%) !important;
+}
+body.site-redesign .portfolio-hero h1 em {
+  color: #d0444d !important;
+  background: none !important;
+  -webkit-text-fill-color: #d0444d !important;
+}
+body.site-redesign .project-featured {
+  border-color: rgba(190, 40, 48, .42) !important;
+}
+body.site-redesign .project-featured .project-visual {
+  background: linear-gradient(135deg, #100a0b, #45151a, #151012) !important;
+}
+body.site-redesign .project-featured .project-status,
+body.site-redesign :is(.project-status, .project-card.project-featured .project-status) {
+  background: rgba(13, 8, 9, .92) !important;
+  color: #f3ece8 !important;
+  border-color: rgba(230, 207, 198, .20) !important;
+}
+body.site-redesign .featured-work-tag {
+  background: rgba(195, 38, 50, .14) !important;
+  color: #e05a62 !important;
+  border-color: rgba(195, 38, 50, .30) !important;
+}
+body.site-redesign :is(.project-visual, .card-image, .db-story-visual, .db-story-mobile) {
+  background: #130d0e !important;
+}
+body.site-redesign :is(.project-card, .post-card):is(:hover, :focus-within) {
+  border-color: rgba(190, 40, 48, .42) !important;
+}
+body.site-redesign .smart-finder {
+  background: linear-gradient(145deg, #211315, #120d0e) !important;
+  border-color: rgba(190, 40, 48, .32) !important;
+}
+body.site-redesign .db-story {
+  background: linear-gradient(180deg, #1c1012 0%, #0b0809 76%) !important;
+}
+body.site-redesign :is(.db-story-heading h2 em, .manifesto-scene h2 em) {
+  color: #d0444d !important;
+}
+body.site-redesign :is(.proof-strip, .signal-strip, .exploits-section) {
+  background: rgba(12, 8, 9, .78) !important;
+}
+
+/* The manifesto section previously carried a large blue/violet atmosphere. */
+body.site-redesign .manifesto-scene {
+  background: #090607 !important;
+  color: #f3ece8 !important;
+}
+body.site-redesign .manifesto-scene::before {
+  background:
+    radial-gradient(ellipse at 88% 20%, rgba(145, 24, 34, .24), transparent 47%),
+    radial-gradient(ellipse at 8% 89%, rgba(75, 12, 18, .18), transparent 48%) !important;
+}
+body.site-redesign .manifesto-scene :is(h2, p, .manifesto-link) {
+  color: #f3ece8 !important;
+}
+body.site-redesign .manifesto-scene .eyebrow,
+body.site-redesign .manifesto-scene h2 em {
+  color: #d0444d !important;
+}
+body.site-redesign .manifesto-index {
+  color: rgba(208, 68, 77, .10) !important;
+}
+body.site-redesign .manifesto-link {
+  border-bottom-color: rgba(208, 68, 77, .55) !important;
+}
+
+/* Console, code previews and ZeroCode artwork: charcoal, paper and crimson. */
+body.site-redesign :is(
+  .terminal-preview, .case-main pre, .code-window, .zerocode-art,
+  .featured-terminal, .guided-code, .article-content pre,
+  .hero-console, .hero-console .console-bar, .hero-console .console-tabs,
+  .hero-console .console-body, .hb3d-device
+) {
+  background-color: #100c0d !important;
+  border-color: rgba(230, 207, 198, .14) !important;
+}
+body.site-redesign :is(
+  .terminal-body b, .zerocode-command b, .featured-terminal-body b,
+  .console-body .cyan, .console-body .prompt, .hero-console .console-body .cyan,
+  .hb3d-device-term b
+) {
+  color: #e05a62 !important;
+}
+body.site-redesign .zerocode-sidebar .is-current {
+  background: rgba(145, 24, 34, .20) !important;
+  color: #f1c9c7 !important;
+}
+body.site-redesign .zerocode-consent {
+  border-color: rgba(195, 38, 50, .34) !important;
+  color: #e5b9b5 !important;
+}
+body.site-redesign .zerocode-consent i {
+  background: #c32632 !important;
+}
+body.site-redesign .hero-console .console-tab.is-active {
+  background: #a51e29 !important;
+  border-color: #c32632 !important;
+  color: #fff !important;
+}
+
+/* Article and learning surfaces should never fall back to navy-blue panels. */
+body.site-redesign :is(
+  .article-content blockquote, .palette-result:is(:hover, .is-active, :focus-visible),
+  .back-to-top, .palette-dialog, .site-header .site-nav,
+  .cv-section, .cv-side-card, .case-aside-card, .case-section,
+  .learning-item, .guided-lab, .exercise-card, .reference-box
+) {
+  background-color: rgba(17, 11, 12, .90) !important;
+}
+body.site-redesign .site-header .site-nav {
+  border-color: rgba(190, 40, 48, .30) !important;
+}
+body.site-redesign ::selection {
+  color: #fff !important;
+  background: rgba(174, 29, 40, .72) !important;
+}
